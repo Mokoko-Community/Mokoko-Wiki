@@ -1,31 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Augments · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Augments · Mokoko! Community Wiki</title>
+  <meta name="description" content="Custom PyroFishingPro rod enchantments crafted with entropy on the Mokoko Minecraft server — browse all 13 augments, required levels, craft costs, Hot Spot, and Call of the Storm.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO AUGMENTS — WATER CAULDRON & ROD INFUSION FORGE UI
+       Same Cocoa & Candlelight palette, unique Cauldron Brewing
+       & Augment Directory architecture scoped under .mk-augments.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(165, 201, 217, .16), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 10% 95%, rgba(242, 184, 87, .14), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(179, 158, 235, .13), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-augments,
+    .mk-augments *,
+    .mk-augments *::before,
+    .mk-augments *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-augments button,
+    .mk-augments input,
+    .mk-augments select {
+      font-family: inherit;
+    }
+
+    .mk-augments button {
+      cursor: pointer;
+    }
+
+    .mk-augments h1,
+    .mk-augments h2,
+    .mk-augments h3,
+    .mk-augments .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-augments h1,
+    .mk-augments h2,
+    .mk-augments h3,
+    .mk-augments p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-augments .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-augments .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-augments .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-augments .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Cauldron Forge Hero */
+    .mk-forge-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 58% 60% at 84% 50%, rgba(105, 200, 207, .18), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .16), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #69c8cf 38%, #ffd479 72%, #b39eeb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(105, 200, 207, .38)) drop-shadow(0 0 28px rgba(242, 184, 87, .24));
+    }
+
+    /* Animated Cauldron Bubbles & Entropy Glow */
+    .mk-cauldron-bubble {
+      animation: mkBubbleRise 2.4s ease-out infinite;
+    }
+    .mk-cauldron-bubble:nth-child(2) { animation-delay: -0.8s; }
+    .mk-cauldron-bubble:nth-child(3) { animation-delay: -1.6s; }
+    .mk-cauldron-brewed .mk-cauldron-bubble {
+      animation-duration: .65s;
+    }
+    @keyframes mkBubbleRise {
+      0% { opacity: 0; transform: translateY(0) scale(.65); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.15); }
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* Range & Search Reset */
+    .mk-augments input[type="range"] {
+      accent-color: #69c8cf;
+    }
+    #aug-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-augments *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-augments [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-augments .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-augments .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-augments .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-forge-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-augments .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-augments .text-slate-200,
+    [data-theme="light"] .mk-augments .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-augments .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-augments .bg-night-950,
+    [data-theme="light"] .mk-augments .bg-night-950\/65,
+    [data-theme="light"] .mk-augments .bg-night-950\/70,
+    [data-theme="light"] .mk-augments .bg-night-950\/75,
+    [data-theme="light"] .mk-augments .bg-night-950\/80,
+    [data-theme="light"] .mk-augments .bg-night-950\/85,
+    [data-theme="light"] .mk-augments .bg-night-950\/90,
+    [data-theme="light"] .mk-augments .bg-night-900,
+    [data-theme="light"] .mk-augments .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #1b5c66 0%, #9c6114 45%, #6344a6 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-augments .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-augments .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-augments .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-augments .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,41 +369,722 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Fishing</div>
-    <h1>Augments</h1>
-    <p class="lede">Custom rod enchantments crafted with entropy &mdash; browse them with /fish augments, apply with /fish augment.</p>
+    <div class="mk-augments font-sans antialiased selection:bg-ice/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🪄 Augments are custom rod enchantments crafted with entropy in a cauldron of water — browse them with <strong>/fish augments</strong> and apply with <strong>/fish augment</strong>.
+        </p>
+      </noscript>
 
-<h2>How augments work</h2>
-<p>Augments are crafted using entropy plus a material recipe (combined in a cauldron of water), then applied to your rod through <code class="inline">/fish augment</code> or the main menu. Removing every augment from a rod at once costs entropy too, so plan before you strip a rod down.</p>
-<div class="table-wrap">
-<table>
-  <tr><th>Augment</th><th>Required Level</th><th>Max Level</th><th>Cost per Craft</th></tr>
-  <tr><td>Hot Spot</td><td>10</td><td>13</td><td>5000</td></tr>
-  <tr><td>Call of the Storm</td><td>12</td><td>5</td><td>4000</td></tr>
-  <tr><td>Saturate</td><td>12</td><td>5</td><td>3500</td></tr>
-  <tr><td>Sage</td><td>12</td><td>10</td><td>5750</td></tr>
-  <tr><td>Biome Disruption</td><td>16</td><td>3</td><td>6000</td></tr>
-  <tr><td>Precision Cutting</td><td>22</td><td>8</td><td>7000</td></tr>
-  <tr><td>Crab Bait</td><td>25</td><td>5</td><td>4000</td></tr>
-  <tr><td>Intellect</td><td>25</td><td>10</td><td>5000</td></tr>
-  <tr><td>Perception</td><td>28</td><td>7</td><td>7500</td></tr>
-  <tr><td>Trophy</td><td>35</td><td>6</td><td>6000</td></tr>
-  <tr><td>Solar Rage</td><td>35</td><td>5</td><td>7500</td></tr>
-  <tr><td>Master Fisherman</td><td>45</td><td>20</td><td>12000</td></tr>
-  <tr><td>Snow Globe</td><td>n/a</td><td>5</td><td>n/a &mdash; not craftable</td></tr>
-</table>
-</div>
-<h2>Two to know early</h2>
-<h3>Hot Spot</h3>
-<p>Gives a chance to catch a second fish on the same cast &mdash; any tier, biome-dependent. Doesn't work in the rain, and won't always trigger even when active (roughly an 80% chance to actually land the bonus fish at default settings). Usually the first augment worth crafting, since more fish means more gutting income.</p>
-<h3>Call of the Storm</h3>
-<p>The rainy-weather counterpart to Hot Spot &mdash; same bonus-fish effect, but only while it's raining.</p>
-<div class="callout">Levels, costs and recipes above are plugin defaults and can be changed by server staff &mdash; check <code class="inline">/fish augments</code> in-game to confirm current values.</div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../fishing/selling"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">How to Sell Fish</span></a><a class="pagenav-card next" href="../fishing/baits"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Baits</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#how-augments-work" data-section="how-augments-work" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪄 How It Works</a>
+          <a href="#augments-table" data-section="augments-table" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 All 13 Augments</a>
+          <a href="#two-to-know" data-section="two-to-know" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⭐ Two to Know Early</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            title="Search augments (press /)"
+            aria-label="Search augments"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CAULDRON FORGE HERO + INTERACTIVE WATER CAULDRON SIMULATOR          -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-forge-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-ice mb-1.5">PyroFishingPro · Rod Infusions</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Augments</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Custom rod enchantments crafted with entropy — browse them with <button type="button" onclick="copyText('/fish augments', 'Copied /fish augments')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish augments</button>, apply with <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded hover:bg-ice/20 transition-colors">/fish augment</button>.
+              </p>
+
+              <!-- 3 Action Pills -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyText('/fish augments', 'Copied /fish augments')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                >
+                  <span>📖</span>
+                  <span class="font-mono font-bold">/fish augments</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish augment', 'Copied /fish augment')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-all"
+                >
+                  <span>🪄</span>
+                  <span class="font-mono font-bold">/fish augment</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish entropy', 'Copied /fish entropy')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-all"
+                >
+                  <span>✨</span>
+                  <span class="font-mono font-bold">/fish entropy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Enchanter's Water Cauldron -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-ice/30 p-4 text-center shadow-2xl">
+                <svg id="cauldron-svg" viewBox="0 0 180 148" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <!-- Glowing Entropy Water Aura -->
+                  <ellipse cx="90" cy="64" rx="54" ry="18" fill="#69c8cf" opacity=".2"/>
+                  <!-- Rising Entropy Bubbles -->
+                  <g fill="#69c8cf">
+                    <circle class="mk-cauldron-bubble" cx="72" cy="54" r="3.5"/>
+                    <circle class="mk-cauldron-bubble" cx="92" cy="50" r="4.5" fill="#f2b857"/>
+                    <circle class="mk-cauldron-bubble" cx="108" cy="55" r="3"/>
+                  </g>
+                  <!-- Cauldron Rim & Glowing Water -->
+                  <rect x="44" y="54" width="92" height="10" rx="3" fill="#3a3d45" stroke="#1f2126" stroke-width="2"/>
+                  <rect x="52" y="57" width="76" height="5" rx="2" fill="#4fd1c5"/>
+                  <!-- Iron Cauldron Body & Legs -->
+                  <path d="M48 64 H132 V106 C132 114 126 118 118 118 H62 C54 118 48 114 48 106 Z" fill="#2c2f36" stroke="#181a1f" stroke-width="2"/>
+                  <rect x="56" y="118" width="12" height="14" rx="2" fill="#23252b"/>
+                  <rect x="112" y="118" width="12" height="14" rx="2" fill="#23252b"/>
+                  <!-- Cauldron Rivets -->
+                  <circle cx="58" cy="74" r="2.2" fill="#687080"/>
+                  <circle cx="122" cy="74" r="2.2" fill="#687080"/>
+                  <circle cx="58" cy="102" r="2.2" fill="#687080"/>
+                  <circle cx="122" cy="102" r="2.2" fill="#687080"/>
+                  <!-- Snowy Ground -->
+                  <rect x="22" y="130" width="136" height="9" rx="4.5" fill="#fff4e2"/>
+                </svg>
+
+                <button
+                  type="button"
+                  id="brew-cauldron-btn"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 font-mono text-xs font-bold text-ice transition-all"
+                >
+                  🧪 Drop Recipe in Water Cauldron
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HOW AUGMENTS WORK (3-STEP CRAFT & APPLY WORKFLOW)        -->
+      <!-- =================================================================== -->
+      <section id="how-augments-work" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">Crafting &amp; Slotting</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🪄 How Augments Work</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Augments are crafted using <strong class="text-ice">entropy</strong> plus a <strong class="text-white">material recipe</strong> (combined in a <strong class="text-ice">cauldron of water</strong>), then applied to your rod through <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded">/fish augment</button> or the main menu. Removing every augment from a rod at once costs entropy too, so plan before you strip a rod down.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <span class="text-xs font-mono text-ice bg-ice/10 px-2.5 py-0.5 rounded-lg">Water Cauldron</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Craft in a Cauldron</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Combine the required <strong class="text-ice">entropy</strong> and <strong class="text-white">material recipe</strong> inside a cauldron filled with water to craft the augment tome.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <button type="button" onclick="copyText('/fish augment', 'Copied /fish augment')" class="text-xs font-mono text-gold bg-gold/10 hover:bg-gold/20 px-2.5 py-0.5 rounded-lg transition-colors">Copy /fish augment</button>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Apply to Your Rod</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Open <span class="font-mono text-gold">/fish augment</span> (or use the main fishing menu) to slot the crafted augment onto your fishing rod.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5 border-crimson/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-crimson bg-crimson/10 px-2.5 py-0.5 rounded-lg">Costs Entropy</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Plan Before Stripping</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Removing every augment from a rod at once costs <strong class="text-crimson">entropy</strong> too, so plan your build before stripping a rod down.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: ALL 13 ROD AUGMENTS TABLE + LEVEL UNLOCK FILTER          -->
+      <!-- =================================================================== -->
+      <section id="augments-table" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">13 Augments</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Augment Crafting Reference</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Search & Fishing Level Unlock Filter Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 shadow-xl mb-4 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <!-- Search Input -->
+            <div class="relative lg:col-span-6">
+              <input
+                id="aug-search"
+                type="search"
+                placeholder="🔍 Filter augments (e.g. Hot Spot, Storm, Precision Cutting, Snow Globe)…"
+                aria-label="Filter rod augments"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="aug-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="aug-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+              >✕</button>
+            </div>
+
+            <!-- Interactive Fishing Level Slider -->
+            <div class="lg:col-span-6 rounded-xl bg-night-950/75 border border-ice/20 px-4 py-2.5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <label for="fish-lvl-slider" class="font-mono font-bold uppercase tracking-wider text-ice">Your Fishing Level:</label>
+                <div class="flex items-center gap-2">
+                  <span id="fish-lvl-val" class="font-mono text-sm font-extrabold text-white tabular-nums">Lv 45 (All)</span>
+                  <button type="button" id="fish-lvl-reset" class="px-2 py-0.5 rounded bg-night-900 border border-gold/20 font-mono text-[10px] text-slate-300 hover:text-gold">Max</button>
+                </div>
+              </div>
+              <input id="fish-lvl-slider" type="range" min="1" max="45" value="45" class="w-full cursor-pointer">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-gold/10 text-xs">
+            <span id="aug-count" class="font-mono text-slate-400" aria-live="polite">Showing 13 of 13 augments</span>
+            <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" id="only-unlocked" class="w-4 h-4 rounded accent-[#7dbf8a] cursor-pointer">
+              <span>Show only augments unlocked at my level</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Styled Augments Table Card -->
+        <div class="mk-glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-5">Augment</th>
+                  <th class="py-3.5 px-4">Required Level</th>
+                  <th class="py-3.5 px-4">Max Level</th>
+                  <th class="py-3.5 px-4">Cost per Craft</th>
+                  <th class="py-3.5 px-5 text-right hidden sm:table-cell">Status</th>
+                </tr>
+              </thead>
+              <tbody id="aug-tbody" class="divide-y divide-gold/10 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: TWO TO KNOW EARLY + SERVER DEFAULTS CALLOUT              -->
+      <!-- =================================================================== -->
+      <section id="two-to-know" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Starter Picks</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⭐ Two to Know Early</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+          <!-- Hot Spot -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-gold/35 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-xl">☀️</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-gold">Lv 10 · 5,000 Entropy · Max Lv 13</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Hot Spot</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine">Best 1st Craft</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                Gives a chance to catch a second fish on the same cast — any tier, biome-dependent. Doesn't work in the rain, and won't always trigger even when active (roughly an 80% chance to actually land the bonus fish at default settings). Usually the first augment worth crafting, since more fish means more gutting income.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gold/10 flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-gold/20 text-gold">Clear weather only</span>
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-pine/20 text-pine">~80% trigger rate</span>
+            </div>
+          </div>
+
+          <!-- Call of the Storm -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 border-ice/35 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl">⛈️</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-ice">Lv 12 · 4,000 Entropy · Max Lv 5</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Call of the Storm</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-ice/15 border border-ice/35 font-mono text-xs font-bold text-ice">Rain Counterpart</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                The rainy-weather counterpart to Hot Spot — same bonus-fish effect, but only while it's raining.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-gold/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-night-950/80 border border-ice/20 text-ice">Active during rain</span>
+              <a href="../gameplay/tv" class="text-gold hover:underline">Tip: Start rain with /tv storm →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Server Defaults Callout (Verbatim Preserved) -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 border-gold/30 flex items-start sm:items-center gap-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-base shrink-0">📋</span>
+          <span>
+            Levels, costs and recipes above are plugin defaults and can be changed by server staff — check <button type="button" onclick="copyText('/fish augments', 'Copied /fish augments')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish augments</button> in-game to confirm current values.
+          </span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../fishing/selling">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">How to Sell Fish</span>
+      </a>
+      <a class="pagenav-card next" href="../fishing/baits">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Baits</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT AUGMENTS DATA (ALL 13 ROWS PRESERVED VERBATIM)
+  // =========================================================================
+  const AUGMENTS = [
+    { name: "Hot Spot",         req: 10,   reqText: "10",  max: 13, cost: 5000,  costText: "5000",               craftable: true,  icon: "☀️" },
+    { name: "Call of the Storm",req: 12,   reqText: "12",  max: 5,  cost: 4000,  costText: "4000",               craftable: true,  icon: "⛈️" },
+    { name: "Saturate",         req: 12,   reqText: "12",  max: 5,  cost: 3500,  costText: "3500",               craftable: true,  icon: "🍖" },
+    { name: "Sage",             req: 12,   reqText: "12",  max: 10, cost: 5750,  costText: "5750",               craftable: true,  icon: "📖" },
+    { name: "Biome Disruption", req: 16,   reqText: "16",  max: 3,  cost: 6000,  costText: "6000",               craftable: true,  icon: "🧭" },
+    { name: "Precision Cutting",req: 22,   reqText: "22",  max: 8,  cost: 7000,  costText: "7000",               craftable: true,  icon: "🔪" },
+    { name: "Crab Bait",        req: 25,   reqText: "25",  max: 5,  cost: 4000,  costText: "4000",               craftable: true,  icon: "🦀" },
+    { name: "Intellect",        req: 25,   reqText: "25",  max: 10, cost: 5000,  costText: "5000",               craftable: true,  icon: "✨" },
+    { name: "Perception",       req: 28,   reqText: "28",  max: 7,  cost: 7500,  costText: "7500",               craftable: true,  icon: "👁️" },
+    { name: "Trophy",           req: 35,   reqText: "35",  max: 6,  cost: 6000,  costText: "6000",               craftable: true,  icon: "🏆" },
+    { name: "Solar Rage",       req: 35,   reqText: "35",  max: 5,  cost: 7500,  costText: "7500",               craftable: true,  icon: "🔥" },
+    { name: "Master Fisherman", req: 45,   reqText: "45",  max: 20, cost: 12000, costText: "12000",              craftable: true,  icon: "👑" },
+    { name: "Snow Globe",       req: null, reqText: "n/a", max: 5,  cost: null,  costText: "n/a — not craftable", craftable: false, icon: "❄️" }
+  ];
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // Interactive Cauldron Brew Button
+  const cauldronSvg = $("cauldron-svg");
+  let brewTimer = null;
+  $("brew-cauldron-btn").onclick = () => {
+    cauldronSvg.classList.add("mk-cauldron-brewed");
+    clearTimeout(brewTimer);
+    brewTimer = setTimeout(() => cauldronSvg.classList.remove("mk-cauldron-brewed"), 1800);
+    showToast("🧪 Entropy & recipe infused in water cauldron!");
+  };
+
+  // =========================================================================
+  // 3. AUGMENTS TABLE & LEVEL UNLOCK FILTER
+  // =========================================================================
+  const lvlSlider = $("fish-lvl-slider");
+  const onlyUnlocked = $("only-unlocked");
+
+  function renderAugments() {
+    const rawQ = $("aug-search").value;
+    const q = rawQ.toLowerCase().trim();
+    const myLvl = Number(lvlSlider.value) || 45;
+    const filterUnlocked = onlyUnlocked.checked;
+
+    $("aug-clear").hidden = rawQ.length === 0;
+    $("aug-kbd").hidden = rawQ.length > 0;
+    $("fish-lvl-val").textContent = myLvl >= 45 ? "Lv 45 (All)" : `Lv ${myLvl}`;
+
+    const filtered = AUGMENTS.filter(a => {
+      if (filterUnlocked && (a.req === null || a.req > myLvl)) return false;
+      if (!q) return true;
+      return a.name.toLowerCase().includes(q) || a.reqText.toLowerCase().includes(q) || a.costText.toLowerCase().includes(q);
+    });
+
+    $("aug-count").textContent = `Showing ${filtered.length} of ${AUGMENTS.length} augments`;
+
+    const tbody = $("aug-tbody");
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No augments match your filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(a => {
+      const unlocked = a.req !== null && myLvl >= a.req;
+      const statusHtml = !a.craftable
+        ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-crimson/15 text-crimson border-crimson/35">Special / Non-craftable</span>`
+        : unlocked
+          ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-pine/15 text-pine border-pine/35">✓ Unlocked</span>`
+          : `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border bg-night-950/80 text-slate-400 border-gold/20">Needs Lv ${a.req}</span>`;
+
+      return `
+        <tr class="hover:bg-gold/5 transition-colors">
+          <td class="py-3.5 px-5 font-display font-bold text-white whitespace-nowrap">
+            <span class="inline-flex items-center gap-2 text-base">
+              <span>${a.icon}</span>
+              <span>${esc(a.name)}</span>
+            </span>
+          </td>
+          <td class="py-3.5 px-4 font-mono font-bold tabular-nums whitespace-nowrap">
+            ${a.req !== null
+              ? `<span class="px-2.5 py-0.5 rounded-lg bg-night-950/85 border border-ice/25 text-ice">${esc(a.reqText)}</span>`
+              : `<span class="text-slate-400">${esc(a.reqText)}</span>`}
+          </td>
+          <td class="py-3.5 px-4 font-mono font-bold text-gold tabular-nums whitespace-nowrap">${a.max}</td>
+          <td class="py-3.5 px-4 font-mono font-bold tabular-nums whitespace-nowrap">
+            ${a.craftable
+              ? `<span class="text-pine">${esc(a.costText)}</span>`
+              : `<span class="font-sans text-xs font-semibold text-crimson">${esc(a.costText)}</span>`}
+          </td>
+          <td class="py-3.5 px-5 text-right hidden sm:table-cell whitespace-nowrap">${statusHtml}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  lvlSlider.addEventListener("input", renderAugments);
+  onlyUnlocked.addEventListener("change", renderAugments);
+  $("fish-lvl-reset").onclick = () => {
+    lvlSlider.value = 45;
+    onlyUnlocked.checked = false;
+    renderAugments();
+  };
+
+  $("aug-search").addEventListener("input", renderAugments);
+  $("aug-clear").addEventListener("click", () => {
+    $("aug-search").value = "";
+    $("aug-search").focus();
+    renderAugments();
+  });
+
+  // =========================================================================
+  // 4. SNOWFALL, KEYBOARD SHORTCUTS & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", resizeSnow);
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("augments-table").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("aug-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("augments-table").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("aug-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape" && document.activeElement === $("aug-search")) {
+      $("aug-search").value = "";
+      $("aug-search").blur();
+      renderAugments();
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initAugmentsPage() {
+    renderAugments();
+    initScrollSpy();
+    resizeSnow();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initAugmentsPage();
+  } else {
+    window.addEventListener("load", initAugmentsPage);
+  }
+})();
+</script>
 </body>
 </html>
