@@ -1,31 +1,367 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Baits · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Baits · Mokoko! Community Wiki</title>
+  <meta name="description" content="How fishing baits work as keys on the Mokoko Minecraft server — drag-and-drop bait onto your rod, open the bait store with /fish bait, and check /fish codex.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO BAITS — TACKLE BOX & BAIT-KEY APOTHECARY UI
+       Same Cocoa & Candlelight palette, unique Tackle-Box
+       Key-Lock & Rod Slot Simulator scoped under .mk-baits.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 10% 95%, rgba(125, 191, 138, .13), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(165, 201, 217, .12), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-baits,
+    .mk-baits *,
+    .mk-baits *::before,
+    .mk-baits *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-baits button,
+    .mk-baits input,
+    .mk-baits select {
+      font-family: inherit;
+    }
+
+    .mk-baits button {
+      cursor: pointer;
+    }
+
+    .mk-baits h1,
+    .mk-baits h2,
+    .mk-baits h3,
+    .mk-baits .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-baits h1,
+    .mk-baits h2,
+    .mk-baits h3,
+    .mk-baits p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-baits .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-baits .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-baits .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-baits .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Tackle-Box Hero */
+    .mk-tackle-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 58% 60% at 84% 50%, rgba(242, 184, 87, .18), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(125, 191, 138, .15), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 38%, #7dbf8a 72%, #a5c9d9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(125, 191, 138, .24));
+    }
+
+    /* Floating Bait Key Emblem */
+    .mk-key-float {
+      transform-origin: center;
+      animation: mkKeyHover 3.4s ease-in-out infinite alternate;
+    }
+    @keyframes mkKeyHover {
+      from { transform: translateY(0) rotate(-3deg); }
+      to { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    /* Minecraft Inventory Slot Styling */
+    .mk-inv-slot {
+      background: #1b1310;
+      border: 2px solid #4a3525;
+      box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .75), inset -2px -2px 0 rgba(255, 244, 226, .08);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+    }
+    .mk-inv-slot.drag-over {
+      border-color: #f2b857;
+      box-shadow: inset 0 0 16px rgba(242, 184, 87, .35), 0 0 14px rgba(242, 184, 87, .4);
+      transform: scale(1.03);
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    .mk-baits *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-baits [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-baits .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-baits .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-baits .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-tackle-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-inv-slot {
+      background: #efe3d0;
+      border-color: rgba(166, 114, 28, 0.45);
+      box-shadow: inset 2px 2px 0 rgba(60, 40, 20, .14);
+    }
+    [data-theme="light"] .mk-baits .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-baits .text-slate-200,
+    [data-theme="light"] .mk-baits .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-baits .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-baits .bg-night-950,
+    [data-theme="light"] .mk-baits .bg-night-950\/70,
+    [data-theme="light"] .mk-baits .bg-night-950\/75,
+    [data-theme="light"] .mk-baits .bg-night-950\/80,
+    [data-theme="light"] .mk-baits .bg-night-950\/85,
+    [data-theme="light"] .mk-baits .bg-night-950\/90,
+    [data-theme="light"] .mk-baits .bg-night-900,
+    [data-theme="light"] .mk-baits .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 45%, #2b6a3d 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-baits .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-baits .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-baits .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-baits .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,20 +371,621 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Fishing</div>
-    <h1>Baits</h1>
-    <p class="lede">Bait works as a key &mdash; some fish can only be caught while you're using the right one.</p>
+    <div class="mk-baits font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🪱 Bait works as a key — drag-and-drop the required bait onto your fishing rod first, or open the bait store with <strong>/fish bait</strong>.
+        </p>
+      </noscript>
 
-<h2>What bait does</h2>
-<p>Right now, bait's job is simple: it acts as a key. If a fish is set to require bait, the only way to catch it is by drag-and-dropping that specific bait onto your fishing rod first.</p>
-<h2>Getting bait</h2>
-<p>Open the bait store from the main fishing menu, or run <code class="inline">/fish bait</code> directly. Each bait can carry its own cost, permission, and minimum fishing level to purchase &mdash; and not every bait is guaranteed to be listed in the shop, so ask staff if you're hunting for one you can't find.</p>
-<div class="callout">Not sure which bait unlocks a fish you're after? Check the fish codex, or ask a staff member.</div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../fishing/augments"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Augments</span></a><a class="pagenav-card next" href="../tycoon/restaurant-tycoon"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Restaurant Tycoon</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#what-bait-does" data-section="what-bait-does" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🔑 What Bait Does</a>
+          <a href="#rod-attacher" data-section="rod-attacher" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎣 Rod &amp; Bait Demo</a>
+          <a href="#getting-bait" data-section="getting-bait" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🏪 Getting Bait</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Quick Copy /fish bait -->
+          <button
+            type="button"
+            onclick="copyText('/fish bait', 'Copied /fish bait')"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-mono font-bold transition-all"
+            title="Copy /fish bait"
+          >
+            <span>📋</span>
+            <span>/fish bait</span>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TACKLE BOX HERO + BAIT-KEY APOTHECARY SHOWCASE                      -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-tackle-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-gold mb-1.5">PyroFishingPro · Unlock Rare Catches</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Baits</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Bait works as a key — some fish can only be caught while you're using the right one.
+              </p>
+
+              <!-- 3 Crisp Action & Info Pills -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyText('/fish bait', 'Copied /fish bait')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                >
+                  <span>🏪</span>
+                  <span class="font-mono font-bold">/fish bait</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish codex', 'Copied /fish codex')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-all"
+                >
+                  <span>📖</span>
+                  <span class="font-mono font-bold">/fish codex</span>
+                </button>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-pine/35 text-xs font-semibold text-pine">
+                  <span>🔑</span>
+                  <span>Acts as a Catch Key</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Tackle Box & Golden Bait-Key Emblem -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
+                <svg viewBox="0 0 180 144" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <!-- Soft Gold Glow -->
+                  <ellipse cx="90" cy="76" rx="56" ry="38" fill="#f2b857" opacity=".14"/>
+
+                  <!-- Floating Golden Bait-Key above Tackle Box -->
+                  <g class="mk-key-float">
+                    <circle cx="72" cy="34" r="10" fill="none" stroke="#f2b857" stroke-width="3.5"/>
+                    <circle cx="72" cy="34" r="3" fill="#fff4e2"/>
+                    <rect x="81" y="32" width="34" height="4.5" rx="2" fill="#f2b857"/>
+                    <rect x="103" y="36" width="4" height="7" rx="1" fill="#f2b857"/>
+                    <rect x="110" y="36" width="4" height="9" rx="1" fill="#f2b857"/>
+                  </g>
+
+                  <!-- Wooden Tackle Box Chest -->
+                  <rect x="34" y="68" width="112" height="54" rx="7" fill="#7a5236" stroke="#472e1d" stroke-width="2"/>
+                  <rect x="34" y="68" width="112" height="16" rx="5" fill="#9b703c" stroke="#472e1d" stroke-width="2"/>
+                  <!-- Brass Corners & Latch -->
+                  <rect x="83" y="79" width="14" height="12" rx="2.5" fill="#f2b857" stroke="#593b1a" stroke-width="1.5"/>
+                  <circle cx="90" cy="85" r="2" fill="#23160f"/>
+                  <!-- Tackle Box Handle -->
+                  <path d="M72 68 V60 H108 V68" fill="none" stroke="#f2b857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Snowy Ground -->
+                  <rect x="20" y="122" width="140" height="9" rx="4.5" fill="#fff4e2"/>
+                </svg>
+                <div class="text-[11px] font-mono text-gold font-bold mt-1">🔑 Bait = Key to Bait-Locked Fish</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: WHAT BAIT DOES (3-STEP KEY MECHANIC)                     -->
+      <!-- =================================================================== -->
+      <section id="what-bait-does" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Core Mechanic</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🔑 What Bait Does</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+          Right now, bait's job is simple: <strong class="text-gold">it acts as a key</strong>. If a fish is set to require bait, the only way to catch it is by <strong class="text-white">drag-and-dropping that specific bait onto your fishing rod first</strong>.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-ice/15 border border-ice/35 text-ice font-mono text-xs font-bold flex items-center justify-center">01</span>
+              <button type="button" onclick="copyText('/fish codex', 'Copied /fish codex')" class="text-xs font-mono text-ice bg-ice/10 hover:bg-ice/20 px-2.5 py-0.5 rounded-lg transition-colors">/fish codex</button>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Check the Codex</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Open <span class="font-mono text-ice">/fish codex</span> to see if the fish you're hunting requires a specific bait key to unlock.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono text-xs font-bold flex items-center justify-center">02</span>
+              <span class="text-xs font-mono text-gold bg-gold/10 px-2.5 py-0.5 rounded-lg">Inventory</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Drag &amp; Drop onto Rod</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              In your inventory, pick up the bait and <strong class="text-white">drag-and-drop it directly onto your fishing rod</strong> before casting.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-xl bg-pine/15 border border-pine/35 text-pine font-mono text-xs font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-pine bg-pine/10 px-2.5 py-0.5 rounded-lg">Unlocked</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Cast &amp; Catch</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              With the matching bait attached, that bait-locked fish is now added to your catch pool!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: INTERACTIVE DRAG-AND-DROP ROD & BAIT DEMO                -->
+      <!-- =================================================================== -->
+      <section id="rod-attacher" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Interactive Demo</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🎣 Drag-and-Drop Rod &amp; Bait Demo</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-7 border-gold/25">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Left: Bait Selector Pills (Draggable or Tap-to-Attach) -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="text-xs font-mono uppercase tracking-wider text-slate-400">1. Drag a Bait onto the Rod Slot (or tap to attach)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="bait-sample-list">
+                <button
+                  type="button"
+                  draggable="true"
+                  data-bait-id="worm"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-gold/15 border border-gold/25 hover:border-gold text-left transition-all"
+                >
+                  <div class="text-xl mb-1">🪱</div>
+                  <div class="font-display font-bold text-sm text-white">Bait Key A</div>
+                  <div class="text-[11px] font-mono text-slate-400">Drag or tap</div>
+                </button>
+
+                <button
+                  type="button"
+                  draggable="true"
+                  data-bait-id="shrimp"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-ice/15 border border-ice/25 hover:border-ice text-left transition-all"
+                >
+                  <div class="text-xl mb-1">🦐</div>
+                  <div class="font-display font-bold text-sm text-white">Bait Key B</div>
+                  <div class="text-[11px] font-mono text-slate-400">Drag or tap</div>
+                </button>
+
+                <button
+                  type="button"
+                  draggable="true"
+                  data-bait-id="glow"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-pine/15 border border-pine/25 hover:border-pine text-left transition-all"
+                >
+                  <div class="text-xl mb-1">✨</div>
+                  <div class="font-display font-bold text-sm text-white">Bait Key C</div>
+                  <div class="text-[11px] font-mono text-slate-400">Drag or tap</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Minecraft Inventory Rod Target Slot -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl bg-night-950/85 border border-gold/20 p-4 sm:p-5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
+                  <span>INVENTORY PREVIEW</span>
+                  <button type="button" id="rod-clear-bait" class="text-crimson hover:underline">Remove Bait</button>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div
+                    id="rod-drop-slot"
+                    class="mk-inv-slot w-20 h-20 rounded-xl flex flex-col items-center justify-center shrink-0 select-none"
+                    aria-label="Fishing rod inventory slot"
+                  >
+                    <span class="text-3xl">🎣</span>
+                    <span id="rod-slot-badge" class="mt-1 px-1.5 py-0.2 rounded bg-night-900 font-mono text-[10px] font-bold text-slate-400">No Bait</span>
+                  </div>
+
+                  <div class="min-w-0">
+                    <div id="rod-status-title" class="font-display font-bold text-white text-base sm:text-lg">🔒 Bait-Locked Fish: Locked</div>
+                    <p id="rod-status-desc" class="text-xs sm:text-sm text-slate-300 mt-1 mb-0">
+                      Drag or tap a bait key on the left to attach it to your fishing rod.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: GETTING BAIT & CODEX / STAFF CALLOUT                     -->
+      <!-- =================================================================== -->
+      <section id="getting-bait" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">Bait Store</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏪 Getting Bait</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-ice/30 mb-5">
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
+            Open the bait store from the main fishing menu, or run <button type="button" onclick="copyText('/fish bait', 'Copied /fish bait')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish bait</button> directly. Each bait can carry its own <strong class="text-white">cost</strong>, <strong class="text-white">permission</strong>, and <strong class="text-white">minimum fishing level</strong> to purchase — and not every bait is guaranteed to be listed in the shop, so ask staff if you're hunting for one you can't find.
+          </p>
+
+          <!-- 3 Bait Purchase Factors -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="mk-brass-plaque rounded-2xl p-4">
+              <div class="text-xs font-mono uppercase tracking-wider text-gold mb-1">🪙 Cost</div>
+              <div class="font-display font-bold text-white text-base">Per-Bait Price</div>
+              <div class="text-xs text-slate-400 mt-0.5">Each bait in /fish bait has its own purchase cost</div>
+            </div>
+
+            <div class="mk-brass-plaque rounded-2xl p-4">
+              <div class="text-xs font-mono uppercase tracking-wider text-ice mb-1">🔐 Permission</div>
+              <div class="font-display font-bold text-white text-base">Access Requirement</div>
+              <div class="text-xs text-slate-400 mt-0.5">Some baits require specific permissions or unlocks</div>
+            </div>
+
+            <div class="mk-brass-plaque rounded-2xl p-4">
+              <div class="text-xs font-mono uppercase tracking-wider text-pine mb-1">📈 Fishing Level</div>
+              <div class="font-display font-bold text-white text-base">Minimum Level</div>
+              <div class="text-xs text-slate-400 mt-0.5">Higher-tier baits can require a minimum fishing level</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Codex & Staff Callout Banner (Verbatim Preserved) -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 border-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: linear-gradient(95deg, rgba(242,184,87,.14), rgba(34,24,19,.92) 60%);">
+          <div class="flex items-start sm:items-center gap-3 text-sm text-slate-200">
+            <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-base shrink-0">📖</span>
+            <span>Not sure which bait unlocks a fish you're after? Check the <strong class="text-white">fish codex</strong>, or ask a staff member.</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyText('/fish codex', 'Copied /fish codex')"
+            class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-all shrink-0 self-start sm:self-auto"
+          >
+            📋 Copy /fish codex
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../fishing/augments">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Augments</span>
+      </a>
+      <a class="pagenav-card next" href="../tycoon/restaurant-tycoon">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Restaurant Tycoon</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 2. INTERACTIVE DRAG-AND-DROP ROD & BAIT KEY SIMULATOR
+  // =========================================================================
+  const BAIT_DEMOS = {
+    worm:   { label: "🪱 Bait Key A", fish: "Fish requiring Bait Key A can now be caught!" },
+    shrimp: { label: "🦐 Bait Key B", fish: "Fish requiring Bait Key B can now be caught!" },
+    glow:   { label: "✨ Bait Key C", fish: "Fish requiring Bait Key C can now be caught!" }
+  };
+
+  const dropSlot = $("rod-drop-slot");
+  const slotBadge = $("rod-slot-badge");
+  const statusTitle = $("rod-status-title");
+  const statusDesc = $("rod-status-desc");
+
+  function attachBait(id) {
+    const item = BAIT_DEMOS[id];
+    if (!item) return;
+    slotBadge.textContent = item.label;
+    slotBadge.className = "mt-1 px-1.5 py-0.2 rounded bg-pine/20 border border-pine/40 font-mono text-[10px] font-bold text-pine";
+    statusTitle.textContent = `🔓 Unlocked: ${item.label} Attached`;
+    statusTitle.className = "font-display font-bold text-pine text-base sm:text-lg";
+    statusDesc.textContent = item.fish;
+    showToast(`🎣 Attached ${item.label} to your fishing rod!`);
+  }
+
+  $("bait-sample-list").addEventListener("click", e => {
+    const btn = e.target.closest("[data-bait-id]");
+    if (btn) attachBait(btn.dataset.baitId);
+  });
+
+  $("bait-sample-list").addEventListener("dragstart", e => {
+    const btn = e.target.closest("[data-bait-id]");
+    if (btn && e.dataTransfer) {
+      e.dataTransfer.setData("text/plain", btn.dataset.baitId);
+    }
+  });
+
+  dropSlot.addEventListener("dragover", e => {
+    e.preventDefault();
+    dropSlot.classList.add("drag-over");
+  });
+  dropSlot.addEventListener("dragleave", () => dropSlot.classList.remove("drag-over"));
+  dropSlot.addEventListener("drop", e => {
+    e.preventDefault();
+    dropSlot.classList.remove("drag-over");
+    const id = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+    if (id) attachBait(id);
+  });
+
+  $("rod-clear-bait").onclick = () => {
+    slotBadge.textContent = "No Bait";
+    slotBadge.className = "mt-1 px-1.5 py-0.2 rounded bg-night-900 font-mono text-[10px] font-bold text-slate-400";
+    statusTitle.textContent = "🔒 Bait-Locked Fish: Locked";
+    statusTitle.className = "font-display font-bold text-white text-base sm:text-lg";
+    statusDesc.textContent = "Drag or tap a bait key on the left to attach it to your fishing rod.";
+  };
+
+  // =========================================================================
+  // 3. SNOWFALL, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", resizeSnow);
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initBaitsPage() {
+    initScrollSpy();
+    resizeSnow();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initBaitsPage();
+  } else {
+    window.addEventListener("load", initBaitsPage);
+  }
+})();
+</script>
 </body>
 </html>
