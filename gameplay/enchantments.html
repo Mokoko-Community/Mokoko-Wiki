@@ -1,31 +1,534 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Enchantments · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Enchantments · Mokoko! Community Wiki</title>
+  <meta name="description" content="Browse all 177 custom enchantments on the Mokoko Minecraft server: search, filter by rarity tier or gear type, inspect levels, and save favorites.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO ENCHANTMENTS — COCOA & CANDLELIGHT UI
+       Scoped under .mk-enchants so ../assets/shell.js & style.css
+       control the topbar, sidebar, and page navigation cleanly.
+       ========================================================= */
+    :root {
+      --t-exotic: #e86d6d;
+      --t-legendary: #f2b857;
+      --t-cosmic: #b39eeb;
+      --t-divine: #69c8cf;
+      --t-celestial: #7dbf8a;
+      --t-secret: #e388b0;
+    }
+
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-enchants,
+    .mk-enchants *,
+    .mk-enchants *::before,
+    .mk-enchants *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-enchants button,
+    .mk-enchants input,
+    .mk-enchants select {
+      font-family: inherit;
+    }
+
+    .mk-enchants button {
+      cursor: pointer;
+    }
+
+    .mk-enchants h1,
+    .mk-enchants h2,
+    .mk-enchants h3,
+    .mk-enchants .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    /* Reset default wiki heading/paragraph top margins inside custom sections */
+    .mk-enchants h1,
+    .mk-enchants h2,
+    .mk-enchants h3,
+    .mk-enchants p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar (sits cleanly below #topbarSlot) */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-enchants .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-enchants .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-enchants .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-enchants .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Cards */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Minimalist Frost Divider */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3.75rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 4.75rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Hero Title Glow */
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .35)) drop-shadow(0 0 26px rgba(224, 99, 107, .2)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .6)) drop-shadow(0 0 40px rgba(224, 99, 107, .35)); }
+    }
+
+    /* Enchanting Table Cat Showcase & Candlelight Aura */
+    .mk-cat-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .mk-cat-aura {
+      position: absolute;
+      width: 290px;
+      height: 190px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(242, 184, 87, .25) 0%, rgba(179, 158, 235, .14) 48%, transparent 74%);
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: 0;
+      animation: mkAuraBreath 5s ease-in-out infinite alternate;
+    }
+    @keyframes mkAuraBreath {
+      from { opacity: .72; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
+    .mk-catwrap { position: relative; z-index: 1; width: min(320px, 90%); margin: 0 auto; }
+    .mk-cat {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+      transform-origin: 50% 90%;
+      animation: mkBreathe 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(242, 184, 87, .35));
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .mk-catwrap:hover .mk-cat { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .65)); }
+    .mk-cat:focus-visible { outline: 2px solid #f2b857; outline-offset: 4px; border-radius: 12px; }
+    .mk-tail { transform-origin: 20px 100px; animation: mkWag 3s ease-in-out infinite; cursor: pointer; }
+    .mk-z { animation: mkFl 3s ease-in-out infinite; font: 600 16px Fraunces, Georgia, serif; }
+    .mk-z2 { animation-delay: 1s; }
+    .mk-tome-float { animation: mkTomeFloat 3.6s ease-in-out infinite alternate; }
+    @keyframes mkTomeFloat {
+      from { transform: translateY(0) rotate(-3deg); }
+      to { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes mkWag { 50% { transform: rotate(-12deg); } }
+    @keyframes mkFl { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+    @keyframes mkBreathe { 50% { transform: scaleY(1.032); } }
+
+    .mk-eO { display: none; }
+    .mk-bub { opacity: 0; transition: opacity .2s; }
+    .awake .mk-eC { display: none; }
+    .awake .mk-eO { display: inline; }
+    .awake .mk-bub { opacity: 1; }
+    .awake .mk-z { animation: none; opacity: 0; }
+    .awake .mk-tail { animation-duration: .5s; }
+    .shocked .mk-tail { animation: mkTailShock .2s ease-in-out infinite; }
+    @keyframes mkTailShock {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-30deg) scale(1.1); }
+    }
+    .mk-pupil { transition: r .3s, transform .1s; }
+    .awake .mk-pupil { r: 6.2px; }
+
+    .mk-cs { display: none; pointer-events: none; }
+    #cat[data-cs="santa"] .cs-santa,
+    #cat[data-cs="antlers"] .cs-antlers,
+    #cat[data-cs="elf"] .cs-elf,
+    #cat[data-cs="scarf"] .cs-scarf,
+    #cat[data-cs="wreath"] .cs-wreath { display: inline; }
+
+    .mk-heart, .mk-fish {
+      position: absolute;
+      pointer-events: none;
+      font-size: 22px;
+      animation: mkUp 1.5s ease-out both;
+    }
+    @keyframes mkUp {
+      from { opacity: 1; transform: translateY(0) scale(.6); }
+      to { opacity: 0; transform: translateY(-95px) scale(1.2); }
+    }
+
+    /* Enchantment Cards & Tier Accents */
+    .mk-enc-card {
+      --ac: #f2b857;
+      border-color: color-mix(in srgb, var(--ac) 34%, rgba(242, 184, 87, .18));
+    }
+    .mk-enc-card:hover {
+      border-color: color-mix(in srgb, var(--ac) 75%, #fff4e2);
+      box-shadow: inset 0 3px 0 var(--ac), 0 20px 38px -16px rgba(0, 0, 0, .82), 0 0 22px color-mix(in srgb, var(--ac) 22%, transparent);
+    }
+
+    /* Segmented Level Meter */
+    .mk-meter {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .mk-meter i {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 244, 226, 0.11);
+      transition: background .2s ease;
+    }
+    .mk-meter i.f {
+      background: var(--pip, #f2b857);
+      box-shadow: 0 0 6px color-mix(in srgb, var(--pip, #f2b857) 55%, transparent);
+    }
+
+    /* Favorite Heart Button */
+    .mk-fav-btn {
+      color: rgba(191, 174, 151, 0.45);
+      transition: transform .18s ease, color .18s ease, filter .18s ease;
+    }
+    .mk-fav-btn:hover {
+      transform: scale(1.18);
+      color: #e0636b;
+    }
+    .mk-fav-btn.on {
+      color: #e0636b;
+      filter: drop-shadow(0 0 8px rgba(224, 99, 107, .65));
+    }
+
+    /* Inspector Modal (<dialog>) */
+    dialog.mk-dialog {
+      --pip: #f2b857;
+      border: 1.5px solid var(--pip);
+      border-radius: 1.5rem;
+      background: linear-gradient(180deg, rgba(46, 32, 25, .97), rgba(26, 17, 14, .98));
+      color: #f0e3d0;
+      padding: 0;
+      width: min(470px, calc(100% - 28px));
+      box-shadow: 0 26px 60px -12px rgba(0, 0, 0, .85), 0 0 32px color-mix(in srgb, var(--pip) 25%, transparent);
+    }
+    dialog.mk-dialog::backdrop {
+      background: rgba(12, 7, 5, .74);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    dialog.mk-dialog input[type="range"] {
+      accent-color: var(--pip);
+    }
+
+    /* FAQ Accordion */
+    .mk-faq-item summary { list-style: none; }
+    .mk-faq-item summary::-webkit-details-marker { display: none; }
+    .mk-faq-item summary::after {
+      content: "▾";
+      font-size: 1.15rem;
+      color: #f2b857;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .mk-faq-item[open] summary::after { transform: rotate(180deg); }
+    .mk-faq-item[open] { border-color: rgba(242, 184, 87, .48); }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-garland,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb,
+    .calm .mk-cat,
+    .calm .mk-tail,
+    .calm .mk-z,
+    .calm .mk-cat-aura,
+    .calm .mk-tome-float { animation: none !important; }
+
+    #q::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-enchants *:focus-visible,
+    dialog.mk-dialog *:focus-visible {
+      outline: 2px solid #f2b857;
+      outline-offset: 2px;
+    }
+    .mk-enchants [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility (when toggled via ../assets/theme.js) */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-enchants .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-enchants .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-enchants .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.95), rgba(246, 237, 224, 0.96));
+      border-color: rgba(166, 114, 28, 0.26);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-enchants .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-enchants .text-slate-200,
+    [data-theme="light"] .mk-enchants .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-enchants .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-enchants .bg-night-950\/70,
+    [data-theme="light"] .mk-enchants .bg-night-950\/75,
+    [data-theme="light"] .mk-enchants .bg-night-950\/80,
+    [data-theme="light"] .mk-enchants .bg-night-950\/85,
+    [data-theme="light"] .mk-enchants .bg-night-950\/90,
+    [data-theme="light"] .mk-enchants .bg-night-900,
+    [data-theme="light"] .mk-enchants .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-meter i:not(.f) {
+      background: rgba(60, 40, 20, 0.14);
+    }
+    [data-theme="light"] dialog.mk-dialog {
+      background: #fbf5eb;
+      color: #23160f;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,198 +538,1666 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Gameplay</div>
-    <h1>Enchantments</h1>
-    <p class="lede">171 custom enchantments &mdash; name, effect, max level, and the items they apply to.</p>
+    <div class="mk-enchants font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🔮 This page needs JavaScript to show the custom enchantments. Please enable it and reload.
+        </p>
+      </noscript>
 
-<div class="enchant-tools">
-  <label class="enchant-search-wrap">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input class="enchant-search" type="search" placeholder="Search by name, effect or item…" autocomplete="off" aria-label="Search enchantments by name, effect or item" data-enchant-search>
-  </label>
-  <span class="enchant-count" data-filter-count aria-live="polite">171 enchantments</span>
-</div>
-<div class="table-wrap">
-<table data-filter-table>
-  <tr><th>Name</th><th>Description</th><th>Max Lvl</th><th>Applies To</th></tr>
-  <tr><td>Abyssal</td><td>Double damage to mobs in Nether.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Amphibious</td><td>Breathe underwater.</td><td>1</td><td>Helmets</td></tr>
-<tr><td>Anchor</td><td>Chance to cause no knockback to mobs.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Angler's Edge</td><td>Get more exp from fishing.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Aqualung</td><td>Chance to regain air when mining under water.</td><td>2</td><td>Pickaxe</td></tr>
-<tr><td>Backfire</td><td>Chance to explode enemy when hit by their arrows.</td><td>3</td><td>Chestplate</td></tr>
-<tr><td>Bastion</td><td>Chance to gain Damage Resistance when defending.</td><td>2</td><td>Armor</td></tr>
-<tr><td>Beheading</td><td>Chance for an opponent's head to drop on death.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Blastguard</td><td>Chance to be immune to explosive damage, at higher levels you have a chance to heal.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Blastoff</td><td>Blast off into the air at low HP.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Blazing Hook</td><td>The hook ignites.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Blight</td><td>Chance to give your enemy mining fatigue.</td><td>2</td><td>Armor</td></tr>
-<tr><td>Bloodthirst</td><td>A chance to heal you for up to 3hp a few seconds after you strike.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Bolstered</td><td>Reduces damage dealt to you.</td><td>4</td><td>Elytra</td></tr>
-<tr><td>Bolt</td><td>Chance to call down lightning on the opponent.</td><td>3</td><td>Swords, Bow, Crossbow, Trident</td></tr>
-<tr><td>Bounce</td><td>Gives jump boost.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Bowyer</td><td>Increases damage dealt with bows.</td><td>4</td><td>Bow</td></tr>
-<tr><td>Brimstone</td><td>Explosive fire effect.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Catapult</td><td>Launch yourself by right-clicking.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Chilled</td><td>Can cause slowness to attacker when defending.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Clarity</td><td>Chance to cure blindness and gain night vision when hit.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Cogwork</td><td>Added speed when equipped.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Collision</td><td>Chance to double damage dealt.</td><td>4</td><td>Trident</td></tr>
-<tr><td>Colossal Blade</td><td>Multiplies damage against players who are wielding a Bow at the time they are hit.</td><td>5</td><td>Sword</td></tr>
-<tr><td>Combust</td><td>Set all mobs in radius on fire.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Concussion</td><td>Chance to push back your attacker when your health is low.</td><td>5</td><td>Chestplates</td></tr>
-<tr><td>Consume</td><td>Chance to restore food while killing mobs.</td><td>3</td><td>Weapons</td></tr>
-<tr><td>Corrode</td><td>Chance to deal extra durability damage to all enemy armor with every attack.</td><td>4</td><td>Swords</td></tr>
-<tr><td>Crystallize</td><td>Chance for an ore block to turn into its block</td><td>1</td><td>Pickaxe</td></tr>
-<tr><td>Curious Mind</td><td>Chance to increase EXP drops from mobs.</td><td>4</td><td>Swords</td></tr>
-<tr><td>Dazzle</td><td>A chance of causing blindness when attacking.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Deadeye</td><td>Headshots with bows deal double damage.</td><td>5</td><td>Bow</td></tr>
-<tr><td>Deathless</td><td>Chance to prevents your armor from taking durability damage.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Decay</td><td>A chance to give the wither effect.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Deepfreeze</td><td>Chance to slow and bleed opponents.</td><td>5</td><td>Swords</td></tr>
-<tr><td>Deflection</td><td>Chance to prevent enemy arrow from dealing damage.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Detonating</td><td>Chance for arrows to detonate.</td><td>5</td><td>Bow</td></tr>
-<tr><td>Disarray</td><td>Chance to prevent opponents guards from spawning.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Discord</td><td>Increases Trident melee damage.</td><td>3</td><td>Trident</td></tr>
-<tr><td>Disrupt</td><td>Chance to give your enemy mining fatigue.</td><td>2</td><td>Swords</td></tr>
-<tr><td>Douse</td><td>Chance to extinguish yourself when on fire.</td><td>3</td><td>Leggings</td></tr>
-<tr><td>Duelist</td><td>Chance to reduces incoming damage while wielding a sword by up to 22% at max level.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Duplication</td><td>Chance to multiply ore drops.</td><td>5</td><td>Pickaxe</td></tr>
-<tr><td>Ember Walker</td><td>Walk on Lava.</td><td>1</td><td>Boots</td></tr>
-<tr><td>Enduring</td><td>Weapons with this enchant become unbreakable</td><td>1</td><td>Weapons</td></tr>
-<tr><td>Entangle</td><td>Chance to slow and fatigue enemies with projectiles.</td><td>4</td><td>Bows</td></tr>
-<tr><td>Enthrall</td><td>Your attack pulls mobs towards you.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Envenomed</td><td>Chance to give poison to your attacker.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Evade</td><td>Chance to dodge physical enemy, chance increases when sneaking.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Everlasting</td><td>Tools with this enchant become unbreakable</td><td>1</td><td>Tools</td></tr>
-<tr><td>Excavate</td><td>Chance to break in 3x3 area.</td><td>5</td><td>Pickaxes, Shovels</td></tr>
-<tr><td>Executioner</td><td>Increases damage dealt to Passive Mobs.</td><td>4</td><td>Swords, Axes</td></tr>
-<tr><td>Fade</td><td>A chance to give the wither effect.</td><td>5</td><td>Bow, Crossbow, Trident</td></tr>
-<tr><td>Famished</td><td>Chance to regain hunger while fighting.</td><td>4</td><td>Swords, Axes</td></tr>
-<tr><td>Feralbane</td><td>Increases damage dealt to Hostile Mobs.</td><td>4</td><td>Swords, Axes</td></tr>
-<tr><td>Flare</td><td>Light opponents on fire.</td><td>3</td><td>Trident</td></tr>
-<tr><td>Fortified</td><td>Chance to recover durability when damaged by players.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Fortune</td><td>Chance to increase luck while fishing.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Fracture</td><td>Chance to deal extra durability damage to all enemy armor with every attack.</td><td>4</td><td>Axes</td></tr>
-<tr><td>Frenzied</td><td>Chance of strength and mining fatigue.</td><td>5</td><td>Swords, Axes</td></tr>
-<tr><td>Glacier</td><td>A chance of causing the slowness effect on your enemy.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Grandeur</td><td>Gives particles and sound effects.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Graveblow</td><td>Increases damage dealt to Zombies.</td><td>5</td><td>Swords, Axes</td></tr>
-<tr><td>Gravity Well</td><td>Your attack pulls players towards you.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Groundslam</td><td>Deal damage to nearby mobs when taking fall damage.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Harpooner</td><td>Chance to receive double fishing drops.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Harvester of Souls</td><td>A chance to give your opponent the Wither and Blindness effects while dealing damage</td><td>4</td><td>Axe</td></tr>
-<tr><td>Heavy Hand</td><td>Chance to strike with great force.</td><td>4</td><td>Axes</td></tr>
-<tr><td>Hemorrhage</td><td>Make your opponent bleed.</td><td>6</td><td>Axes</td></tr>
-<tr><td>Hex</td><td>Gives a chance to deal weakness.</td><td>6</td><td>Armor</td></tr>
-<tr><td>Hollow</td><td>Increases damage dealt to Hostile Mobs.</td><td>4</td><td>Bow, Crossbow, Trident</td></tr>
-<tr><td>Ignite</td><td>Set all players in radius on fire.</td><td>3</td><td>Axes</td></tr>
-<tr><td>Inferno Bolt</td><td>Arrows turn into fireballs.</td><td>5</td><td>Bow</td></tr>
-<tr><td>Infernobane</td><td>Increases damage dealt to nether mobs.</td><td>5</td><td>Weapons</td></tr>
-<tr><td>Insight</td><td>Chance to gain more experience from ores.</td><td>5</td><td>Tools</td></tr>
-<tr><td>Juggernaut</td><td>Chance to decreases damage from enemy axes by 2% per level.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Keen Hook</td><td>Deal damage with the hook.</td><td>9</td><td>Fishing Rod</td></tr>
-<tr><td>Laceration</td><td>Make your enemy bleed if hit using a melee attack.</td><td>4</td><td>Trident</td></tr>
-<tr><td>Leaden</td><td>Decreases damage from enemy bows by 2% per level.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Leech</td><td>A chance to steal health when attacking.</td><td>5</td><td>Swords</td></tr>
-<tr><td>Lightfoot</td><td>Chance to get a burst of haste.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Lode Runner</td><td>Mine an entire ore vein</td><td>3</td><td>Pickaxes</td></tr>
-<tr><td>Lumberjack</td><td>Chance to break a tree in one hit</td><td>3</td><td>Axes</td></tr>
-<tr><td>Luminous</td><td>Gives permanent night vision.</td><td>1</td><td>Helmet</td></tr>
-<tr><td>Magma</td><td>Chance of setting your attacker ablaze.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Marksrider</td><td>Multiplies damage against players who are wielding a Sword at the time they are hit.</td><td>5</td><td>Bow, Crossbow, Trident</td></tr>
-<tr><td>Marrowbreaker</td><td>Increases damage dealt to Skeletons.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Mayhem</td><td>Deal weakness and wither effects.</td><td>5</td><td>Trident</td></tr>
-<tr><td>Mend</td><td>Chance to recover durability when damaged by mobs.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Nano-Feed</td><td>Chance to restore food every few seconds.</td><td>3</td><td>Helmets</td></tr>
-<tr><td>Nocturne</td><td>Deal more damage to mobs at night.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Null-Gravity</td><td>Chance to negate fall damage.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Obsidian</td><td>Gives permanent fire resistance.</td><td>1</td><td>Armor</td></tr>
-<tr><td>Parry</td><td>A chance to negate an attack and deal up to 4 damage back.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Phantom Step</td><td>When hit you have a chance to teleport directly behind your opponent.</td><td>8</td><td>Armor</td></tr>
-<tr><td>Plague</td><td>A chance of giving poison effect.</td><td>3</td><td>Bow, Crossbow, Trident</td></tr>
-<tr><td>Plated</td><td>Decreases damage from enemy swords by 2% per level.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Profane</td><td>Defend with weakness and wither effects.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Puncture</td><td>Inflicts more damage.</td><td>5</td><td>Bows</td></tr>
-<tr><td>Purify</td><td>A chance of removing bad potion effects.</td><td>4</td><td>Swords</td></tr>
-<tr><td>Quicken</td><td>Chance to gain Haste after breaking blocks.</td><td>3</td><td>Tools</td></tr>
-<tr><td>Radius Strike</td><td>Damages mobs within a radius that increases with the level of enchant.</td><td>7</td><td>Swords, Axes</td></tr>
-<tr><td>Rally Call</td><td>Call your allies to your aid if you are in danger.</td><td>3</td><td>Goat horn</td></tr>
-<tr><td>Rampage</td><td>Chance for arrows to burst.</td><td>5</td><td>Crossbow</td></tr>
-<tr><td>Rampage Aura</td><td>Chance to kill multiple monsters in radius.</td><td>5</td><td>Swords</td></tr>
-<tr><td>Rebuff</td><td>Absorb enemy damage and send it back.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Recharge</td><td>Chance to restore food while mining.</td><td>3</td><td>Pickaxes</td></tr>
-<tr><td>Recoup</td><td>Gain some health back after kills.</td><td>3</td><td>Weapons</td></tr>
-<tr><td>Redirect</td><td>Chance of poisoning opponent and gaining regeneration.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Refine</td><td>Chance to smelt mined blocks.</td><td>3</td><td>Pickaxes</td></tr>
-<tr><td>Regrower</td><td>Regrows crops when you break them.</td><td>1</td><td>Hoes</td></tr>
-<tr><td>Renew</td><td>Upon breaking, item has a chance to lose this enchantment and repair half of its durability.</td><td>4</td><td>Tools</td></tr>
-<tr><td>Repulsion</td><td>Chance to push away your opponent.</td><td>5</td><td>Swords</td></tr>
-<tr><td>Retreat</td><td>Chance to distance yourself from your enemies and gain regeneration.</td><td>4</td><td>Weapons</td></tr>
-<tr><td>Ricochet</td><td>Chance for arrows to bounce off you while holding item with this enchant.</td><td>6</td><td>Axe</td></tr>
-<tr><td>Rocket Arrow</td><td>Arrows turn into fireballs.</td><td>5</td><td>Crossbow</td></tr>
-<tr><td>Sap</td><td>Chance to give your enemy mining fatigue.</td><td>1</td><td>Axes</td></tr>
-<tr><td>Scorch</td><td>Increases damage dealt to Spiders.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Scramble</td><td>Disorganize opponent's hotbar.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Scythe</td><td>Chance to reap crops in 3x3 area.</td><td>3</td><td>Hoes</td></tr>
-<tr><td>Sentinels</td><td>A chance to spawn iron golems to assist you and watch over you.</td><td>10</td><td>Armor</td></tr>
-<tr><td>Seraphic</td><td>Heals when damaged.</td><td>5</td><td>Armor</td></tr>
-<tr><td>Shade Stalker</td><td>Freeze mobs at night.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Sharpshooter</td><td>Increases damage dealt with Crossbows.</td><td>4</td><td>Crossbow</td></tr>
-<tr><td>Shield</td><td>A chance to absorb enemy damage</td><td>4</td><td>Armor</td></tr>
-<tr><td>Sow</td><td>Sow seeds in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
-<tr><td>Spook</td><td>Chance to replace your opponents helmet to a pumpkin for a short time.</td><td>5</td><td>Weapons</td></tr>
-<tr><td>Sprint Charge</td><td>Chance of speed boost when taking off with elytra.</td><td>3</td><td>Elytra</td></tr>
-<tr><td>Stagger</td><td>Chance to be pushed back when getting hit.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Starvation</td><td>A chance to give your opponent the hunger effect.</td><td>4</td><td>Weapons</td></tr>
-<tr><td>Stormcaller</td><td>Strike monsters with lightning every 3 consecutive hits.</td><td>3</td><td>Weapons</td></tr>
-<tr><td>Stout</td><td>Chance to receive less damage.</td><td>6</td><td>Chestplates</td></tr>
-<tr><td>Strip</td><td>Chance of unequipping random armor piece from your opponent.</td><td>8</td><td>Sword</td></tr>
-<tr><td>Stun</td><td>Gives lightning effect and a chance for slowness and slow swinging.</td><td>4</td><td>Swords, Axes</td></tr>
-<tr><td>Suppress</td><td>Chance to disarm opponent.</td><td>2</td><td>Bow, Crossbow</td></tr>
-<tr><td>Sureaim</td><td>Headshots with tridents deal double damage.</td><td>5</td><td>Trident</td></tr>
-<tr><td>Sureshot</td><td>Greatly increases damage dealt to enemy players that have a bow in their hands.</td><td>4</td><td>Bow</td></tr>
-<tr><td>Surge</td><td>Unlocks additional hearts.</td><td>3</td><td>Armor</td></tr>
-<tr><td>Sweep</td><td>Damages players within a radius that increases with the level of enchant.</td><td>7</td><td>Axes</td></tr>
-<tr><td>Swiftness</td><td>Allows you to swing your tools faster.</td><td>3</td><td>Tools</td></tr>
-<tr><td>Taproot</td><td>Sow carrots in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
-<tr><td>Tempered</td><td>Protects weapons and tools durability, items will take longer to break.</td><td>10</td><td>Weapons and tools</td></tr>
-<tr><td>Tether</td><td>Automatically retrieves the fishing rod when it gets a bite.</td><td>4</td><td>Fishing Rod</td></tr>
-<tr><td>Tide Strider</td><td>Walk on Water.</td><td>1</td><td>Boots</td></tr>
-<tr><td>Tinkerer</td><td>Repair your weapon in exchange for dealing less damage.</td><td>5</td><td>Axe</td></tr>
-<tr><td>Toxin</td><td>A chance of giving poison effect.</td><td>3</td><td>Swords, Axes</td></tr>
-<tr><td>Tracker</td><td>Increases damage dealt to Passive Mobs.</td><td>4</td><td>Bow, Crossbow, Trident</td></tr>
-<tr><td>Tremor</td><td>Chance to throw your attackers into the air.</td><td>6</td><td>Boots</td></tr>
-<tr><td>Triton</td><td>Increases damage dealt with Tridents.</td><td>4</td><td>Trident</td></tr>
-<tr><td>Tuber Tuber</td><td>Sow potatoes in a 3x3 area by shift+right-clicking.</td><td>3</td><td>Hoes</td></tr>
-<tr><td>Twin Blow</td><td>A chance to strike twice.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Twinfold</td><td>Chance to multiply mob drops.</td><td>5</td><td>Swords</td></tr>
-<tr><td>Undertow</td><td>Deal double damage while in water.</td><td>4</td><td>Boots</td></tr>
-<tr><td>Unhinged</td><td>Strike lightning at nearby players.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Vanish</td><td>Chance to become invisible when low on health.</td><td>4</td><td>Armor</td></tr>
-<tr><td>Vanish Bomb</td><td>When you are near death, you will spawn a smoke bomb to distract your enemies.</td><td>8</td><td>Helmet</td></tr>
-<tr><td>Velocity</td><td>Chance to gain speed boost with fireworks.</td><td>3</td><td>Elytra</td></tr>
-<tr><td>Venomous Hook</td><td>Poisons the hook.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Verdict</td><td>Chance of poisoning opponent and gaining regeneration.</td><td>5</td><td>Elytra</td></tr>
-<tr><td>Vertigo</td><td>Chance to give nausea effect.</td><td>4</td><td>Swords</td></tr>
-<tr><td>Vital Strike</td><td>Increase damage done with critical hit.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Voidbane</td><td>Increases damage dealt to Enderman and Ender dragons.</td><td>5</td><td>Weapons</td></tr>
-<tr><td>Voidlord</td><td>Double damage to mobs in End.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Voidstrike</td><td>Chance to deal double damage while leaving enemy blind.</td><td>4</td><td>Weapons</td></tr>
-<tr><td>Volley</td><td>Rain arrows over opponent.</td><td>3</td><td>Bow</td></tr>
-<tr><td>Wardplate</td><td>Chance to gain speed when taking fall damage.</td><td>3</td><td>Boots</td></tr>
-<tr><td>Warlord</td><td>Chance to inflicts more axe damage.</td><td>4</td><td>Axes</td></tr>
-<tr><td>Wraiths</td><td>Chance to spawn guard blazes.</td><td>10</td><td>Armor</td></tr>
-<tr><td>Wrest</td><td>Chance to disarm opponent.</td><td>3</td><td>Swords</td></tr>
-<tr><td>Yank</td><td>Pull hit entity towards you.</td><td>3</td><td>Fishing Rod</td></tr>
-<tr><td>Zombie Decoy</td><td>When hit you have a chance to spawn zombie hordes to distract and disorient your opponents.</td><td>10</td><td>Boots</td></tr>
-</table>
-</div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../gameplay/claims"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Land Claims</span></a><a class="pagenav-card next" href="../gameplay/limits"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Server Limits</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar (Sits below #topbarSlot) -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#tiers-sec" data-section="tiers-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">✨ Rarity Tiers</a>
+          <a href="#enchants-sec" data-section="enchants-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🔮 Enchantments</a>
+          <a href="#guide-sec" data-section="guide-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📖 Quick Guide</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            title="Search enchantments (press /)"
+            aria-label="Search enchantments"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+
+          <!-- Settings Popover -->
+          <div class="relative">
+            <button
+              id="set-btn"
+              type="button"
+              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-all"
+              title="Settings"
+              aria-label="Settings"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="set-menu"
+            >
+              <span aria-hidden="true">⚙️</span>
+            </button>
+            <div id="set-menu" class="absolute right-0 mt-2.5 w-52 p-2 rounded-2xl mk-glass-card mk-no-stitch border-gold/30 shadow-2xl z-50 space-y-1" hidden>
+              <button id="sn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-gold/15 hover:text-white transition-colors text-left">
+                <span id="sn-ico" class="w-5 text-center" aria-hidden="true">🔊</span>
+                <span id="sn-lab">Sound: On</span>
+              </button>
+              <button id="calm" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-pine/15 hover:text-white transition-colors text-left">
+                <span id="calm-ico" class="w-5 text-center" aria-hidden="true">🍃</span>
+                <span id="calm-lab">Calm Mode: Off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SPLIT EDITORIAL HERO + INTERACTIVE ENCHANTING TABLE CAT             -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-4">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5 mb-8">
+          <!-- Left Column -->
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Gameplay · Holiday Edition</div>
+            <p class="font-display italic text-lg text-gold mb-2">Warm cocoa, glowing tomes</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Enchantment Guide</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+              Every custom enchantment on the Mokoko server, glowing on one enchanting table. Search by effect, filter by rarity tier or gear type, and inspect any level.
+            </p>
+
+            <!-- 3 Crisp Spec Callout Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-gold/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span class="font-mono font-bold text-white" id="hero-total">177</span> Custom Enchants
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-ice/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-ice"></span>
+                <span class="font-mono font-bold text-white">6</span> Rarity Tiers
+              </span>
+              <button
+                type="button"
+                id="hero-favs-pill"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-crimson/15 border border-crimson/35 text-xs font-semibold text-slate-200 transition-colors"
+              >
+                <span class="text-crimson">❤</span>
+                <span><span class="font-mono font-bold text-white" id="hero-favs">0</span> Saved Favorites</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Enchanting Table Cat -->
+          <div class="mk-cat-stage">
+            <div class="mk-cat-aura" aria-hidden="true"></div>
+            <div class="mk-catwrap" id="cw">
+              <svg class="mk-cat" id="cat" data-cs="santa" viewBox="0 0 300 150" role="button" tabindex="0" aria-label="Enchanting table cat. Press to wake it up">
+                <g id="c-body">
+                  <!-- Enchanting Table Pedestal -->
+                  <ellipse cx="150" cy="145" rx="122" ry="7" fill="#f2b857" opacity=".25"/>
+                  <rect x="28" y="108" width="244" height="35" rx="5" fill="#1d1310" stroke="#4a3427" stroke-width="2"/>
+                  <g fill="#2b1e19"><rect x="46" y="121" width="14" height="14"/><rect x="94" y="125" width="10" height="10"/><rect x="206" y="119" width="14" height="14"/><rect x="246" y="125" width="10" height="10"/></g>
+                  <!-- Crimson Enchanting Cloth -->
+                  <rect x="22" y="98" width="256" height="16" rx="5" fill="#b8424d"/>
+                  <path d="M27 104h246" stroke="#e0636b" stroke-width="3"/>
+                  <!-- Cyan Corner Diamonds -->
+                  <g fill="#69c8cf"><path d="M40 92l7 8-7 8-7-8z"/><path d="M260 92l7 8-7 8-7-8z"/></g>
+                  <!-- Floating Mini Spellbook -->
+                  <g class="mk-tome-float" aria-hidden="true">
+                    <path d="M52 58C44 53 32 53 24 57V78C32 74 44 74 52 79Z" fill="#fff4e2" stroke="#f2b857" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M52 58C60 53 72 53 80 57V78C72 74 60 74 52 79Z" fill="#fff4e2" stroke="#f2b857" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M31 64h14M31 70h11M59 64h14M59 70h11" stroke="#b39eeb" stroke-width="1.8" stroke-linecap="round"/>
+                  </g>
+                  <ellipse cx="150" cy="92" rx="95" ry="38" fill="#2b2036"/>
+                </g>
+                <g id="c-tail" class="mk-tail">
+                  <path d="M30 100 Q5 70 38 62" stroke="#2b2036" stroke-width="14" fill="none" stroke-linecap="round"/>
+                </g>
+                <g id="c-head">
+                  <circle cx="190" cy="78" r="38" fill="#2b2036"/>
+                  <path d="M160 52 L164 22 L186 44Z M200 44 L222 22 L226 54Z" fill="#2b2036"/>
+                  <path d="M166 44 L167 31 L178 42Z M208 42 L219 31 L220 46Z" fill="#c97082"/>
+
+                  <!-- Outfit 1: Wizard Hat -->
+                  <g class="mk-cs cs-santa">
+                    <ellipse cx="191" cy="56" rx="44" ry="9" fill="#3a2c86"/>
+                    <path d="M160 54Q176 30 200 4Q208 32 222 54Z" fill="#5a47c9"/>
+                    <path d="M162 51Q191 62 220 51" stroke="#f2b857" stroke-width="5" fill="none"/>
+                    <path d="M194 22l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" fill="#f2b857"/>
+                  </g>
+                  <!-- Outfit 2: Crystal Crown -->
+                  <g class="mk-cs cs-antlers">
+                    <path d="M158 52L164 28L176 44L190 22L204 44L216 28L222 52Z" fill="#f2b857" stroke="#b8861f" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M190 31l5 7-5 7-5-7z" fill="#69c8cf"/><circle cx="164" cy="30" r="3" fill="#b39eeb"/><circle cx="216" cy="30" r="3" fill="#b39eeb"/>
+                  </g>
+                  <!-- Outfit 3: Scholar Specs -->
+                  <g class="mk-cs cs-elf">
+                    <path d="M156 46L190 33L226 46L190 59Z" fill="#241a4a"/><path d="M172 53v8Q190 68 208 61v-8" fill="#241a4a"/>
+                    <path d="M226 46v14" stroke="#f2b857" stroke-width="2.5"/><circle cx="226" cy="62" r="3" fill="#f2b857"/>
+                    <circle cx="179" cy="76" r="10" fill="rgba(160,230,255,.18)" stroke="#f2b857" stroke-width="2.5"/><circle cx="205" cy="76" r="10" fill="rgba(160,230,255,.18)" stroke="#f2b857" stroke-width="2.5"/>
+                    <path d="M189 76h6" stroke="#f2b857" stroke-width="2.5" stroke-linecap="round"/>
+                  </g>
+                  <!-- Outfit 4: Mage Scarf -->
+                  <g class="mk-cs cs-scarf">
+                    <path d="M154 104 Q190 124 228 104 L230 117 Q192 138 152 117 Z" fill="#5a47c9"/>
+                    <path d="M168 111 L170 124 M186 115 L187 129 M204 113 L203 127 M220 108 L218 122" stroke="#f2b857" stroke-width="5"/>
+                    <path d="M177 113 L178 127 M195 115 L195 128" stroke="#69c8cf" stroke-width="2.5"/>
+                    <path d="M204 120 L220 116 L226 142 L208 146 Z" fill="#5a47c9"/>
+                    <path d="M206 129 L223 125 M208 138 L225 134" stroke="#f2b857" stroke-width="4"/>
+                  </g>
+                  <!-- Outfit 5: Star Halo -->
+                  <g class="mk-cs cs-wreath">
+                    <ellipse cx="191" cy="30" rx="26" ry="7" fill="none" stroke="#f2b857" stroke-width="4"/><ellipse cx="191" cy="30" rx="26" ry="7" fill="none" stroke="#fff4e2" stroke-width="1.5" opacity=".8"/>
+                    <path d="M156 18l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z" fill="#fff4e2"/><path d="M230 12l2 4 4 .6-3 3 .7 4-3.7-2-3.7 2 .7-4-3-3 4-.6z" fill="#f2b857"/>
+                  </g>
+
+                  <!-- Eyes -->
+                  <g class="mk-eC"><path d="M172 76 q7 6 14 0 M198 76 q7 6 14 0" stroke="#f2b857" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+                  <g class="mk-eO">
+                    <g id="eyeL"><circle cx="179" cy="76" r="5" fill="#f2b857" class="mk-pupil"/><circle cx="181" cy="74" r="1.8" fill="#fff4e2"/></g>
+                    <g id="eyeR"><circle cx="205" cy="76" r="5" fill="#f2b857" class="mk-pupil"/><circle cx="207" cy="74" r="1.8" fill="#fff4e2"/></g>
+                  </g>
+                  <path d="M189 87 h6 l-3 4z" fill="#e58a8a"/>
+                  <path d="M192 91 q-4 6 -9 3 M192 91 q4 6 9 3" stroke="#e2d2bb" stroke-width="2" fill="none"/>
+                  <circle cx="170" cy="88" r="6" fill="#ff8fb3" opacity=".3"/><circle cx="214" cy="88" r="6" fill="#ff8fb3" opacity=".3"/>
+                  <path d="M90 88 q8 -10 16 0 M115 84 q8 -10 16 0" stroke="#4f3a6e" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </g>
+                <text class="mk-z" x="232" y="40" fill="#f2b857">z</text>
+                <text class="mk-z mk-z2" x="248" y="24" fill="#f2b857">Z</text>
+                <g class="mk-bub">
+                  <rect x="-10" y="4" width="160" height="30" rx="15" fill="#1d1310ee" stroke="#f2b857" stroke-width="2"/>
+                  <text x="70" y="24" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#fff4e2">Welcome, enchanter!</text>
+                </g>
+              </svg>
+            </div>
+            <button
+              id="cst"
+              type="button"
+              class="relative z-10 mt-3 px-4 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-all"
+              title="Change the cat's costume"
+              aria-label="Change the cat's costume"
+            >
+              🧙 Change costume: <span id="cst-label">Wizard Hat</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: RARITY TIERS OVERVIEW STRIP                              -->
+      <!-- =================================================================== -->
+      <section id="tiers-sec" class="scroll-mt-28">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="font-display italic text-lg text-gold">Spell Rarity</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">✨ Rarity Tiers</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Click any rarity tier card to filter the enchantment table below.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">6 Tiers</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="tier-strip"></div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: ENCHANTMENT DIRECTORY                                    -->
+      <!-- =================================================================== -->
+      <section id="enchants-sec" class="scroll-mt-28">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="font-display italic text-lg text-ice">Complete Spellbook</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">🔮 Enchantment Table</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Click any enchantment card to preview levels and copy its details, or tap a gear tag to filter.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">177 Spells</span>
+        </div>
+
+        <!-- Frosted Cocoa Filter Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3.5 sm:p-4 border-gold/25 shadow-xl">
+          <div class="relative">
+            <input
+              id="q"
+              type="search"
+              placeholder="🔍 Search enchantments, tiers, gear, or effects…"
+              aria-label="Search enchantments"
+              autocomplete="off"
+              class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+            >
+            <kbd id="q-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+            <button
+              type="button"
+              id="clr"
+              aria-label="Clear search"
+              title="Clear search"
+              hidden
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+            >✕</button>
+          </div>
+
+          <!-- Category Pills + Favorites -->
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5" id="chips" aria-label="Filter by gear category"></div>
+
+          <!-- Sub-Category Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 mt-2" id="sub" aria-label="Filter by sub-category" hidden></div>
+
+          <!-- Controls Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-2.5 border-t border-gold/10">
+            <div id="count" class="text-xs sm:text-sm text-slate-400 font-semibold" aria-live="polite"></div>
+
+            <div class="flex flex-wrap items-center gap-2 ml-auto">
+              <button
+                type="button"
+                id="clear-filters"
+                hidden
+                class="px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all"
+              >
+                ✕ Clear filters
+              </button>
+              <select
+                id="tier"
+                aria-label="Filter by Tier"
+                class="bg-night-950/90 border border-gold/20 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-gold cursor-pointer"
+              >
+                <option value="all">All Tiers</option>
+                <option value="exotic">Exotic</option>
+                <option value="legendary">Legendary</option>
+                <option value="cosmic">Cosmic</option>
+                <option value="divine">Divine</option>
+                <option value="celestial">Celestial</option>
+                <option value="secret">Secret</option>
+              </select>
+              <select
+                id="sort"
+                aria-label="Sort enchantments"
+                class="bg-night-950/90 border border-gold/20 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-gold cursor-pointer"
+              >
+                <option value="n">A–Z</option>
+                <option value="m">Highest level</option>
+                <option value="t">Rarity tier</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enchantment Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" id="grid"></div>
+
+        <!-- Expand / Collapse Directory Button -->
+        <div id="grid-more-wrap" class="mt-6 flex flex-col items-center gap-2" hidden>
+          <button
+            type="button"
+            id="grid-more-btn"
+            class="px-5 py-2.5 rounded-2xl mk-glass-card mk-no-stitch hover:border-gold/60 bg-gold/15 hover:bg-gold/25 border-gold/40 text-gold text-xs sm:text-sm font-semibold shadow-lg transition-all inline-flex items-center gap-2.5"
+          ></button>
+          <span id="grid-more-hint" class="text-[11px] font-mono text-slate-400"></span>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: QUICK GUIDE / FAQ                                        -->
+      <!-- =================================================================== -->
+      <section id="guide-sec" class="scroll-mt-28 mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-display italic text-lg text-pine">Enchanter's Notes</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">📖 Quick Guide</h2>
+        </div>
+
+        <div class="grid gap-3 max-w-4xl mx-auto">
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>✨ What are the 6 enchantment rarity tiers?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Custom enchantments on Mokoko are organized into 6 rarity tiers: <b style="color:var(--t-exotic)">Exotic</b>, <b style="color:var(--t-legendary)">Legendary</b>, <b style="color:var(--t-cosmic)">Cosmic</b>, <b style="color:var(--t-divine)">Divine</b>, <b style="color:var(--t-celestial)">Celestial</b>, and <b style="color:var(--t-secret)">Secret</b>. Higher tiers are rarer and grant stronger combat, utility, or resource bonuses.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🔍 How do I inspect levels and save favorites?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Click any enchantment card to open the <b class="text-white">Level Inspector</b>, drag the slider to preview any level up to its max, and click <b class="text-gold">Copy</b> to share it in Discord or chat. Tap the <b class="text-crimson">❤</b> heart icon on any card to save it to your <b class="text-white">Favorites</b> tab automatically.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>⚔️ Why do some enchantments appear twice (like Bloodthirst)?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              A few enchantments have distinct versions for different weapons—for example, <b class="text-white">Bloodthirst (Swords)</b> heals you after hitting an enemy, while <b class="text-white">Bloodthirst (Mace)</b> steals health on mace strikes with its own max level and tier. Both are labeled clearly on their cards.
+            </p>
+          </details>
+
+          <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
+            <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
+              <span>🐟 Are there hidden treats for the Enchanting Table Cat?</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
+              Yes! Try typing <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-gold">fish</code>, <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-gold">cookie</code>, or <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-gold">santa</code> into the search bar, or poke the cat's tail to wake it up.
+            </p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../gameplay/rankup">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Rankup Guide</span>
+      </a>
+      <a class="pagenav-card next" href="../gameplay/limits">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Server Limits</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<!-- Interactive Enchantment Inspector Modal -->
+<dialog id="dlg" class="mk-dialog">
+  <div class="p-6">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <div>
+        <span id="dt" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold border mb-2"></span>
+        <h3 id="dn" class="font-display text-2xl font-extrabold text-white leading-tight m-0"></h3>
+      </div>
+      <button id="dx" type="button" class="px-3 py-1.5 rounded-xl bg-night-950/90 border border-gold/25 text-xs font-semibold text-slate-200 hover:border-gold hover:text-gold transition-all shrink-0">✕ Close</button>
+    </div>
+
+    <p id="dd" class="text-sm text-slate-300 leading-relaxed my-3"></p>
+
+    <div id="da" class="flex flex-wrap gap-1.5 mb-4"></div>
+
+    <div class="rounded-2xl bg-night-950/80 border border-gold/20 p-4 mb-4">
+      <label for="lvr" class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+        <span>Preview Level</span>
+        <b id="lvn" class="font-mono text-sm text-white"></b>
+      </label>
+      <input type="range" id="lvr" min="1" value="1" class="w-full cursor-pointer mb-2.5">
+      <div class="mk-meter" id="dm"></div>
+    </div>
+
+    <div id="df" class="rounded-xl bg-night-950/90 border border-gold/15 px-3.5 py-2.5 font-mono text-xs text-slate-200 break-words mb-4"></div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <button id="dlg-fav" type="button" class="px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-all">❤ Favorite</button>
+      <button id="cp" type="button" class="px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold text-xs font-bold transition-all">📋 Copy Enchantment</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. COMPLETE ENCHANTMENTS DATA (ALL 177 ENCHANTS PRESERVED VERBATIM)
+  // Tiers: 1=Exotic, 2=Legendary, 3=Cosmic, 4=Divine, 5=Celestial, 6=Secret
+  // =========================================================================
+  const D = `Abyssal|Deals double damage to Nether mobs.|3|Swords|5
+Amphibious|Lets you breathe underwater forever.|1|Helmets|2
+Anchor|Stops your attacks from knocking mobs back.|3|Swords|4
+Angler's Edge|Gives you extra XP from fishing.|3|Fishing Rod|4
+Aqualung|Refills your air bubbles while mining underwater.|2|Pickaxe|2
+Backfire|Makes enemies explode when they shoot you with arrows.|3|Chestplate|3
+Bastion|Gives you Resistance when you get hit.|2|Armor|5
+Beheading|Drops an enemy player's head when you kill them.|3|Swords, Axes|2
+Blastguard|Protects you from explosions and can heal you at higher levels.|3|Armor|5
+Blastoff|Launches you into the air to escape when your health is low.|3|Boots|4
+Blazing Hook|Sets enemies on fire when you hook them.|3|Fishing Rod|4
+Blight|Slows down your attacker's mining and attack speed.|2|Armor|4
+Bloodthirst|Heals you for up to 3 HP a few seconds after hitting an enemy.|3|Swords|4
+Bloodthirst|Steals health from enemies when you hit them with a mace.|2|Mace|3
+Bolstered|Reduces the damage you take while wearing an Elytra.|4|Elytra|5
+Bolt|Strikes your target with lightning.|3|Swords, Bow, Crossbow, Trident|2
+Bounce|Gives you permanent Jump Boost.|3|Boots|4
+Bowyer|Increases the damage of your bow shots.|4|Bow|5
+Brimstone|Sets your target on fire with a fiery blast.|3|Swords, Axes|4
+Catapult|Launches you into the air when you right-click.|3|Swords|3
+Chilled|Slows down enemies that hit you.|3|Armor|4
+Clarity|Cures Blindness and gives you Night Vision when hit.|3|Armor|3
+Cogwork|Gives you permanent Speed while wearing these boots.|3|Boots|3
+Collision|Doubles the damage of your thrown trident.|4|Trident|4
+Colossal Blade|Deals extra damage to players holding a bow.|5|Sword|4
+Combust|Sets all nearby mobs on fire.|3|Swords|5
+Concussion|Pushes attackers away when your health is low.|5|Chestplates|4
+Consume|Restores your hunger bar when you kill mobs.|3|Weapons|1
+Corrode|Damages all of your enemy's armor pieces with every hit.|4|Swords|5
+Crystallize|Turns mined ore blocks into full mineral blocks.|1|Pickaxe|6
+Curious Mind|Increases the XP dropped by mobs you kill.|4|Swords|3
+Dazzle|Blinds your enemy when you attack them.|3|Swords|4
+Deadeye|Deals double damage when you land a headshot with a bow.|5|Bow|5
+Deathless|Keeps your armor from losing durability when you take damage.|4|Armor|6
+Decay|Inflicts Wither on enemies that hit you.|5|Armor|4
+Deepfreeze|Slows down your enemy and makes them bleed.|5|Swords|5
+Deflection|Blocks incoming enemy arrows from hurting you.|4|Armor|5
+Detonating|Makes your arrows explode on impact.|5|Bow|1
+Disarray|Stops your enemy's guardian mobs from spawning.|3|Armor|3
+Discord|Increases your melee damage when hitting with a trident.|3|Trident|3
+Disrupt|Gives your enemy Mining Fatigue so they swing slower.|2|Swords|5
+Douse|Puts out fire on you when you start burning.|3|Leggings|4
+Duelist|Reduces damage taken by up to 22% while holding a sword.|5|Armor|5
+Duplication|Multiplies the ore drops you get when mining.|5|Pickaxe|6
+Ember Walker|Lets you walk across lava safely.|1|Boots|3
+Enduring|Makes your weapon completely unbreakable.|1|Weapons|3
+Entangle|Slows down enemies and their swing speed when shot.|4|Bows|4
+Enthrall|Pulls mobs toward you when you hit them.|3|Swords|4
+Envenomed|Poisons enemies that attack you.|4|Armor|4
+Evade|Dodges enemy attacks, with a higher chance while sneaking.|5|Armor|5
+Everlasting|Makes your tool completely unbreakable.|1|Tools|6
+Excavate|Breaks blocks in a 3x3 area at once.|5|Pickaxes, Shovels|5
+Executioner|Deals extra damage to passive animals and mobs.|4|Swords, Axes|1
+Fade|Inflicts Wither on targets you shoot.|5|Bow, Crossbow, Trident|1
+Famished|Refills your hunger bar while you fight.|4|Swords, Axes|1
+Feralbane|Deals extra damage to hostile monsters.|4|Swords, Axes|3
+Flare|Sets enemies on fire when hit with your trident.|3|Trident|4
+Fortified|Repairs your armor durability when hit by players.|3|Armor|3
+Fortune|Gives you Luck while fishing for better loot.|3|Fishing Rod|5
+Fracture|Damages all of your enemy's armor pieces with every axe hit.|4|Axes|5
+Frenzied|Gives you Strength and Mining Fatigue when attacking.|5|Swords, Axes|1
+Glacier|Slows down enemies when you hit them.|3|Swords|5
+Grandeur|Creates cool particles and sound effects when you attack.|3|Swords|2
+Graveblow|Deals extra damage to Zombies.|5|Swords, Axes|2
+Gravity Well|Pulls enemy players toward you when you hit them.|3|Swords|4
+Groundslam|Damages nearby mobs whenever you take fall damage.|3|Boots|5
+Harpooner|Doubles the items you catch while fishing.|3|Fishing Rod|3
+Harvester of Souls|Blinds and Withers enemies when you hit them.|4|Axe|4
+Heavy Hand|Hits with immense force, dealing extra damage.|4|Axes|4
+Hemorrhage|Makes your enemy bleed for damage over time.|6|Axes|5
+Hex|Weakens enemies that attack you.|6|Armor|4
+Hollow|Deals extra ranged damage to hostile monsters.|4|Bow, Crossbow, Trident|1
+Ignite|Sets all nearby enemy players on fire.|3|Axes|3
+Inferno Bolt|Turns your arrows into explosive fireballs.|5|Bow|5
+Infernobane|Deals extra damage to Nether mobs.|5|Weapons|4
+Insight|Gives you extra XP when mining ores.|5|Tools|2
+Juggernaut|Reduces damage taken from enemy axes by 2% per level.|4|Armor|5
+Keen Hook|Damages enemies when you hook them with your fishing rod.|9|Fishing Rod|5
+Laceration|Makes enemies bleed when hit with a melee trident attack.|4|Trident|3
+Leaden|Reduces damage taken from enemy bows by 2% per level.|5|Armor|5
+Leech|Steals health from enemies when you attack them.|5|Swords|3
+Lightfoot|Gives you a burst of Haste when attacking.|3|Swords, Axes|1
+Lode Runner|Mines an entire connected vein of ore at once.|3|Pickaxes|4
+Lumberjack|Chops down an entire tree in a single hit.|3|Axes|5
+Luminous|Gives you permanent Night Vision.|1|Helmet|2
+Magma|Sets enemies on fire when they hit you.|4|Armor|1
+Marksrider|Deals extra ranged damage to players holding a sword.|5|Bow, Crossbow, Trident|4
+Marrowbreaker|Deals extra damage to Skeletons.|3|Swords, Axes|2
+Mayhem|Inflicts Weakness and Wither when your trident hits.|5|Trident|3
+Mend|Repairs your armor durability when hit by mobs.|3|Armor|3
+Meteor|Creates an explosion on impact when hitting with a mace.|1|Mace|6
+Nano-Feed|Automatically restores your hunger every few seconds.|3|Helmets|5
+Nocturne|Deals extra damage to mobs during nighttime.|3|Swords|5
+Null-Gravity|Protects you from taking fall damage.|3|Boots|5
+Obsidian|Gives you permanent Fire Resistance.|1|Armor|5
+Parry|Blocks part of an attack and reflects up to 4 damage back.|3|Swords|5
+Phantom Step|Teleports you right behind your attacker when you get hit.|8|Armor|4
+Plague|Poisons targets hit by your shots.|3|Bow, Crossbow, Trident|1
+Plated|Reduces damage taken from enemy swords by 2% per level.|4|Armor|3
+Profane|Inflicts Weakness and Wither on enemies that hit you.|5|Armor|3
+Puncture|Deals extra arrow damage on hit.|5|Bows|5
+Purify|Clears negative potion effects from you while attacking.|4|Swords|5
+Quicken|Gives you a burst of Haste after breaking blocks.|3|Tools|2
+Radius Strike|Damages all mobs around you in a wide radius.|7|Swords, Axes|5
+Rally Call|Summons Iron Golems to protect you when you blow the horn.|3|Goat horn|5
+Rampage|Makes your crossbow bolts explode on impact.|5|Crossbow|1
+Rampage Aura|Instantly kills multiple nearby monsters at once.|5|Swords|3
+Rebuff|Blocks enemy damage and reflects it back at them.|5|Armor|1
+Recharge|Restores your hunger bar while mining.|3|Pickaxes|4
+Recoup|Heals you after killing a mob or player.|3|Weapons|3
+Redirect|Poisons your attacker and gives you Regeneration.|5|Armor|3
+Refine|Automatically smelts ores as you mine them.|3|Pickaxes|2
+Regrower|Automatically replants crops right after you harvest them.|1|Hoes|1
+Renew|Saves your tool from breaking and repairs half its durability, consuming this enchant.|4|Tools|6
+Repulsion|Pushes your enemy away when you hit them.|5|Swords|2
+Retreat|Pushes enemies back and gives you Regeneration.|4|Weapons|5
+Ricochet|Bounces incoming arrows off you while holding your axe.|6|Axe|5
+Rocket Arrow|Turns your crossbow bolts into fireballs.|5|Crossbow|4
+Sap|Slows down your enemy's mining and swing speed.|1|Axes|5
+Scorch|Deals extra damage to Spiders.|3|Swords, Axes|4
+Scramble|Mixes up your enemy's hotbar items when you hit them.|3|Swords|5
+Scythe|Harvests crops in a 3x3 area at once.|3|Hoes|5
+Sentinels|Spawns Iron Golems to defend you when you get attacked.|10|Armor|5
+Seraphic|Heals you when you take damage.|5|Armor|5
+Shade Stalker|Freezes mobs in place when hitting them at night.|3|Swords|4
+Sharpshooter|Increases the damage of your crossbow shots.|4|Crossbow|4
+Shatter|Damages and slows down enemies hit with your mace.|3|Mace|2
+Shield|Completely blocks damage from an enemy attack.|4|Armor|1
+Skullcrusher|Deals double damage and weakens enemies hit with your mace.|2|Mace|4
+Sow|Plants seeds in a 3x3 area when you shift + right-click.|3|Hoes|5
+Spook|Puts a pumpkin on your enemy's head for a short time.|5|Weapons|6
+Sprint Charge|Gives you a burst of Speed when taking off with an Elytra.|3|Elytra|6
+Stagger|Knocks your attacker backward when they hit you.|4|Armor|5
+Starvation|Drains your enemy's hunger bar when you hit them.|4|Weapons|1
+Stormcaller|Strikes monsters with lightning every 3 hits in a row.|3|Weapons|3
+Stout|Reduces the damage you take from attacks.|6|Chestplates|3
+Strip|Unequips a random piece of your enemy's armor.|8|Sword|3
+Stun|Strikes your enemy with lightning and slows their movement and swing speed.|4|Swords, Axes|4
+Suppress|Disarms your opponent when you shoot them.|2|Bow, Crossbow|6
+Sureaim|Deals double damage when you land a headshot with a trident.|5|Trident|3
+Sureshot|Deals heavy bonus damage to players holding a bow.|4|Bow|5
+Surge|Gives you extra permanent hearts while wearing this armor.|3|Armor|3
+Sweep|Damages all nearby enemy players around you.|7|Axes|5
+Swiftness|Gives you permanent Haste while holding this tool.|3|Tools|6
+Taproot|Plants carrots in a 3x3 area when you shift + right-click.|3|Hoes|5
+Tempered|Restores durability as you use your weapon or tool so it lasts longer.|10|Weapons and tools|4
+Tether|Automatically reels in your fishing rod as soon as a fish bites.|4|Fishing Rod|5
+Thunderclap|Strikes your target with lightning, with extra delayed strikes at higher levels.|3|Mace|6
+Tide Strider|Lets you walk on top of water.|1|Boots|3
+Tinkerer|Repairs your axe while attacking in exchange for dealing half damage.|5|Axe|3
+Toxin|Poisons your enemy when you hit them.|3|Swords, Axes|4
+Tracker|Deals extra ranged damage to passive animals.|4|Bow, Crossbow, Trident|1
+Tremor|Flings attackers high into the air when they hit you.|6|Boots|3
+Triton|Increases the damage of your thrown tridents.|4|Trident|4
+Tuber Tuber|Plants potatoes in a 3x3 area when you shift + right-click.|3|Hoes|5
+Twin Blow|Hits your enemy a second time right after your first strike.|3|Swords|3
+Twinfold|Doubles the items dropped when you kill mobs.|5|Swords|6
+Undertow|Deals double damage while you are fighting in water.|4|Boots|3
+Unhinged|Strikes all nearby enemy players with lightning.|3|Swords|3
+Vanish|Turns you invisible to escape when your health drops low.|4|Armor|5
+Vanish Bomb|Drops a blinding smoke cloud when you are near death.|8|Helmet|4
+Velocity|Gives you a Speed boost when using fireworks with an Elytra.|3|Elytra|4
+Venomous Hook|Poisons enemies when you hook them with your fishing rod.|3|Fishing Rod|4
+Verdict|Poisons your attacker and gives you Regeneration.|5|Elytra|3
+Vertigo|Makes your enemy dizzy with Nausea when you hit them.|4|Swords|5
+Vital Strike|Increases the damage of your critical hits.|3|Swords|4
+Voidbane|Deals extra damage to Endermen and the Ender Dragon.|5|Weapons|4
+Voidlord|Deals double damage to mobs in the End.|3|Swords|5
+Voidstrike|Deals double damage and blinds your enemy.|4|Weapons|6
+Volley|Rains a barrage of arrows down on your target.|3|Bow|5
+Wardplate|Gives you a burst of Speed when you take fall damage.|3|Boots|5
+Warlord|Deals heavy bonus damage when attacking with an axe.|4|Axes|3
+Windburst|Launches you upward after hitting an enemy to set up your next mace smash.|3|Mace|2
+Wraiths|Spawns Blaze guards to protect you when attacked.|10|Armor|5
+Wrest|Disarms your enemy when you hit them.|3|Swords|6
+Yank|Pulls hooked players toward you.|3|Fishing Rod|4
+Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|10|Boots|4`
+  .split("\n").map(l => {
+    const [n, d, m, a, t] = l.split("|");
+    return { n, id: n + "_" + a, d, m: +m, a, t: +t };
+  });
+
+  const TN = ['', 'Exotic', 'Legendary', 'Cosmic', 'Divine', 'Celestial', 'Secret'];
+  const TV = ['', 'var(--t-exotic)', 'var(--t-legendary)', 'var(--t-cosmic)', 'var(--t-divine)', 'var(--t-celestial)', 'var(--t-secret)'];
+  const TIER_META = [
+    null,
+    { key: 'exotic',    name: 'Exotic',    icon: '🔥', color: '#e86d6d', badge: 'bg-[#e86d6d]/15 text-[#e86d6d] border-[#e86d6d]/35' },
+    { key: 'legendary', name: 'Legendary', icon: '👑', color: '#f2b857', badge: 'bg-[#f2b857]/15 text-[#f2b857] border-[#f2b857]/35' },
+    { key: 'cosmic',    name: 'Cosmic',    icon: '🌌', color: '#b39eeb', badge: 'bg-[#b39eeb]/15 text-[#b39eeb] border-[#b39eeb]/35' },
+    { key: 'divine',    name: 'Divine',    icon: '💎', color: '#69c8cf', badge: 'bg-[#69c8cf]/15 text-[#69c8cf] border-[#69c8cf]/35' },
+    { key: 'celestial', name: 'Celestial', icon: '🌿', color: '#7dbf8a', badge: 'bg-[#7dbf8a]/15 text-[#7dbf8a] border-[#7dbf8a]/35' },
+    { key: 'secret',    name: 'Secret',    icon: '🔮', color: '#e388b0', badge: 'bg-[#e388b0]/15 text-[#e388b0] border-[#e388b0]/35' }
+  ];
+
+  const F = {
+    All: /./,
+    Melee: /sword|\baxe|mace|weapons/i,
+    Ranged: /bow|trident/i,
+    Armor: /armor|helmet|chestplate|leggings|boots|elytra/i,
+    Tools: /pickaxe|shovel|hoe|tools/i,
+    Fishing: /fishing/i,
+    Other: /goat/i
+  };
+
+  const CAT_ICONS = {
+    All: '✨',
+    Melee: '⚔️',
+    Ranged: '🏹',
+    Armor: '🛡️',
+    Tools: '⛏️',
+    Fishing: '🎣',
+    Other: '📯'
+  };
+
+  const S = {
+    Melee: [["Swords", /sword/i], ["Axes", /\baxe/i], ["Mace", /mace/i], ["(General)", /weapons/i]],
+    Ranged: [["Bows", /\bbows?\b/i], ["Crossbows", /crossbow/i], ["Tridents", /trident/i]],
+    Armor: [["Helmets", /helmet/i], ["Chestplates", /chestplate/i], ["Leggings", /leggings/i], ["Boots", /boots/i], ["Elytra", /elytra/i], ["(General)", /\barmor/i]],
+    Tools: [["Pickaxes", /pickaxe/i], ["Shovels", /shovel/i], ["Hoes", /hoe/i], ["(General)", /\btools?\b/i]]
+  };
+
+  const INITIAL_ENCHANT_LIMIT = 24;
+  let cur = "All";
+  let sub = null;
+  let shown = [];
+  let showAllEnchants = false;
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem('mk-favs') || '[]'); } catch (e) {}
+
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  const DUP_NAMES = new Set(D.map(x => x.n).filter((n, i, a) => a.indexOf(n) !== i));
+
+  // Read Shareable Links (URL Params) safely
+  try {
+    const u = new URL(window.location);
+    if (u.searchParams.has('cat') && (F[u.searchParams.get('cat')] || u.searchParams.get('cat') === 'Favs')) {
+      cur = u.searchParams.get('cat');
+    }
+    if (u.searchParams.has('q')) $("q").value = u.searchParams.get('q');
+    if (u.searchParams.has('t')) {
+      const tv = u.searchParams.get('t').toLowerCase();
+      $("tier").value = TN.some(x => x && x.toLowerCase() === tv) ? tv : "all";
+    }
+  } catch (e) {}
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  document.addEventListener("mousemove", e => {
+    if (document.documentElement.classList.contains("calm")) return;
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. RARITY TIERS OVERVIEW STRIP
+  // =========================================================================
+  function renderTierStrip() {
+    const activeTier = $("tier").value;
+    $("tier-strip").innerHTML = TIER_META.slice(1).map((tm, idx) => {
+      const tierNum = idx + 1;
+      const count = D.filter(x => x.t === tierNum).length;
+      const isSelected = activeTier === tm.key;
+      return `
+        <button
+          type="button"
+          data-tier-pick="${tm.key}"
+          aria-pressed="${isSelected}"
+          class="mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-3.5 text-left flex flex-col justify-between transition-all ${isSelected ? "ring-2 ring-gold border-gold" : ""}"
+          style="border-color: color-mix(in srgb, ${tm.color} 38%, rgba(242,184,87,.18));"
+        >
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-base">${tm.icon}</span>
+            <span class="mk-brass-plaque px-2 py-0.5 rounded-lg font-mono text-sm font-extrabold tabular-nums" style="color:${tm.color}">${count}</span>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm" style="color:${tm.color}">${tm.name}</div>
+            <div class="text-[11px] text-slate-400 font-mono">${isSelected ? "Active filter" : "Click to filter"}</div>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  $("tier-strip").addEventListener("click", e => {
+    const btn = e.target.closest("[data-tier-pick]");
+    if (!btn) return;
+    const key = btn.dataset.tierPick;
+    $("tier").value = $("tier").value === key ? "all" : key;
+    showAllEnchants = false;
+    render();
+    $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // =========================================================================
+  // 4. DIRECTORY FILTERING, COMPACT VIEW & RENDERING
+  // =========================================================================
+  const subOK = e => {
+    if (!sub || !S[cur]) return true;
+    const x = S[cur].find(v => v[0] === sub);
+    return x ? x[1].test(e.a) : true;
+  };
+
+  function drawSub() {
+    const l = S[cur] || [];
+    const el = $("sub");
+    if (l.length > 1) {
+      el.hidden = false;
+      el.innerHTML = `<button type="button" data-s="" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${!sub ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">All ${cur}</button>` +
+        l.map(v => `<button type="button" data-s="${v[0]}" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${sub === v[0] ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${v[0]}</button>`).join("");
+    } else {
+      el.hidden = true;
+      el.innerHTML = "";
+    }
+  }
+
+  function buildChips() {
+    $("chips").innerHTML = Object.keys(F).map(k => {
+      const active = cur === k;
+      return `<button type="button" data-k="${k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${CAT_ICONS[k]} ${k}</button>`;
+    }).join("") +
+    `<button type="button" data-k="Favs" aria-pressed="${cur === "Favs"}" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${cur === "Favs" ? "bg-crimson/20 border-crimson text-crimson" : "bg-night-950/70 border-crimson/30 border-dashed text-slate-200 hover:border-crimson hover:text-crimson"}">❤ Favorites <span class="font-mono ml-1 px-1.5 py-0.2 rounded bg-night-900/90 text-[11px]" id="chip-fav-count">${favs.length}</span></button>`;
+  }
+
+  function updateURL() {
+    try {
+      if (window.location.protocol === 'file:') return;
+      const l = new URL(window.location);
+      if (cur !== 'All') l.searchParams.set('cat', cur); else l.searchParams.delete('cat');
+      if ($("q").value) l.searchParams.set('q', $("q").value); else l.searchParams.delete('q');
+      if ($("tier").value !== 'all') l.searchParams.set('t', $("tier").value); else l.searchParams.delete('t');
+      history.replaceState(null, '', l);
+    } catch (e) {}
+  }
+
+  function updateFavStats() {
+    if ($("hero-total")) $("hero-total").textContent = D.length;
+    if ($("hero-favs")) $("hero-favs").textContent = favs.length;
+    if ($("chip-fav-count")) $("chip-fav-count").textContent = favs.length;
+  }
+
+  function resetAllFilters() {
+    cur = "All";
+    sub = null;
+    showAllEnchants = false;
+    $("q").value = "";
+    $("tier").value = "all";
+    buildChips();
+    drawSub();
+    render();
+  }
+
+  function render() {
+    updateFavStats();
+    renderTierStrip();
+
+    const rawQ = $("q").value;
+    const q = rawQ.toLowerCase().trim();
+    const s = $("sort").value;
+    const tier = $("tier").value;
+
+    $("clr").hidden = rawQ.length === 0;
+    $("q-kbd").hidden = rawQ.length > 0;
+    $("clear-filters").hidden = !(q || cur !== "All" || tier !== "all");
+
+    let r = D.filter(e => {
+      if (cur === 'Favs') {
+        if (!favs.includes(e.id) && !favs.includes(e.n)) return false;
+      } else {
+        if (!F[cur].test(e.a) || !subOK(e)) return false;
+      }
+      if (tier !== 'all' && TN[e.t].toLowerCase() !== tier) return false;
+      if (!q) return true;
+      return (e.n + " " + e.d + " " + e.a + " " + TN[e.t]).toLowerCase().includes(q);
+    });
+
+    r.sort((x, y) =>
+      s === "m" ? y.m - x.m || x.n.localeCompare(y.n) :
+      s === "t" ? y.t - x.t || x.n.localeCompare(y.n) :
+      x.n.localeCompare(y.n)
+    );
+
+    shown = r;
+
+    if (!r.length) {
+      $("count").textContent = "0 enchantments";
+      $("grid-more-wrap").hidden = true;
+      $("grid").innerHTML = `
+        <div class="col-span-full mk-glass-card rounded-2xl p-10 text-center">
+          <div class="text-4xl mb-2">🔮</div>
+          <h3 class="font-display font-bold text-white text-xl mb-1">No spells found...</h3>
+          <p class="text-sm text-slate-400 mb-4">${cur === "Favs" && !favs.length ? "You haven't saved any favorite enchantments yet. Tap the ❤ on any card!" : "Try searching for a different enchantment or clearing your filters."}</p>
+          <button type="button" id="rst-btn" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all">🔄 Reset All Filters</button>
+        </div>
+      `;
+      const rb = $("rst-btn");
+      if (rb) rb.onclick = resetAllFilters;
+      if (window.catSay && q && !["fish", "treat", "santa", "cookie", "milk", "christmas"].includes(q)) {
+        window.catSay("No spells found...");
+      }
+      updateURL();
+      return;
+    }
+
+    // Only collapse when viewing unfiltered/broad lists (>24 cards) and not actively typing a search
+    const isFiltering = Boolean(q || cur !== "All" || tier !== "all");
+    const canCollapse = !isFiltering && r.length > INITIAL_ENCHANT_LIMIT;
+    const visibleList = (!showAllEnchants && canCollapse) ? r.slice(0, INITIAL_ENCHANT_LIMIT) : r;
+
+    const totalPool = cur === 'Favs' ? favs.length : D.length;
+    $("count").textContent = visibleList.length < r.length
+      ? `Showing ${visibleList.length} of ${r.length} enchantments (${totalPool} total).`
+      : `Displaying ${r.length} of ${totalPool} enchantments.`;
+
+    if (canCollapse) {
+      $("grid-more-wrap").hidden = false;
+      if (!showAllEnchants) {
+        const remaining = r.length - INITIAL_ENCHANT_LIMIT;
+        $("grid-more-btn").innerHTML = `<span>🔮 Show all ${r.length} enchantments</span><span class="px-2 py-0.5 rounded-lg bg-night-950/80 border border-gold/30 font-mono text-xs text-white">+${remaining} more</span>`;
+        $("grid-more-hint").textContent = `Showing first ${INITIAL_ENCHANT_LIMIT} of ${r.length} enchantments`;
+      } else {
+        $("grid-more-btn").innerHTML = `<span>🔼 Show fewer enchantments</span><span class="px-2 py-0.5 rounded-lg bg-night-950/80 border border-gold/30 font-mono text-xs text-slate-300">Collapse to ${INITIAL_ENCHANT_LIMIT}</span>`;
+        $("grid-more-hint").textContent = `Showing all ${r.length} enchantments`;
+      }
+    } else {
+      $("grid-more-wrap").hidden = true;
+    }
+
+    $("grid").innerHTML = visibleList.map((e, idx) => {
+      const tm = TIER_META[e.t];
+      const isF = favs.includes(e.id) || favs.includes(e.n);
+      const dupeTag = DUP_NAMES.has(e.n)
+        ? `<span class="px-1.5 py-0.5 rounded-md bg-night-950/80 border border-gold/25 font-mono text-[10px] text-slate-300">${esc(e.a.split(/, | and /)[0])}</span>`
+        : "";
+      return `
+        <article class="mk-enc-card mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between" data-k="${idx}" style="--ac:${tm.color};--pip:${tm.color}" role="button" tabindex="0">
+          <div>
+            <!-- Header Row: Name + Dupe Badge + Favorite Heart -->
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h3 class="font-display font-bold text-lg leading-snug m-0" style="color:${tm.color}">${esc(e.n)}</h3>
+                ${dupeTag}
+              </div>
+              <button type="button" class="mk-fav-btn text-lg leading-none p-1 shrink-0 ${isF ? "on" : ""}" aria-label="Favorite ${esc(e.n)}" aria-pressed="${isF}" data-n="${esc(e.id)}" title="${isF ? "Remove from favorites" : "Save to favorites"}">❤</button>
+            </div>
+
+            <!-- Rarity Badge + Max Level Plaque -->
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${tm.badge}">${tm.icon} ${tm.name}</span>
+              <span class="mk-brass-plaque px-2.5 py-0.5 rounded-lg font-mono text-xs font-extrabold tabular-nums text-white">Max Lv ${e.m}</span>
+            </div>
+
+            <!-- Segmented Level Pips -->
+            <div class="mk-meter mb-3" aria-hidden="true">
+              ${Array.from({ length: 10 }, (_, i) => `<i class="${i < e.m ? "f" : ""}"></i>`).join("")}
+            </div>
+
+            <!-- Description -->
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">${esc(e.d)}</p>
+          </div>
+
+          <!-- Clickable Gear Tags -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-gold/10">
+            ${e.a.split(/, | and /).map(tag => `
+              <button type="button" data-gear-tag="${esc(tag)}" class="px-2.5 py-0.5 rounded-lg bg-night-950/80 hover:bg-gold/15 border border-gold/20 hover:border-gold/50 text-[11px] font-semibold text-slate-200 hover:text-gold transition-all" title="Filter by ${esc(tag)}">
+                ${esc(tag)}
+              </button>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    updateURL();
+  }
+
+  buildChips();
+  drawSub();
+
+  // Category & Sub-category Listeners
+  $("chips").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-k]");
+    if (!btn) return;
+    cur = btn.dataset.k;
+    sub = null;
+    showAllEnchants = false;
+    buildChips();
+    drawSub();
+    render();
+  });
+
+  $("sub").addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]");
+    if (!b) return;
+    sub = b.dataset.s || null;
+    showAllEnchants = false;
+    drawSub();
+    render();
+  });
+
+  $("grid-more-btn").onclick = () => {
+    const wasExpanded = showAllEnchants;
+    showAllEnchants = !showAllEnchants;
+    render();
+    if (wasExpanded) {
+      $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  $("hero-favs-pill").onclick = () => {
+    cur = "Favs";
+    sub = null;
+    buildChips();
+    drawSub();
+    render();
+    $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+  };
+
+  $("sort").addEventListener("change", render);
+  $("tier").addEventListener("change", () => { showAllEnchants = false; render(); });
+  $("clear-filters").onclick = resetAllFilters;
+  $("clr").addEventListener("click", () => {
+    $("q").value = "";
+    $("q").focus();
+    render();
+  });
+
+  // =========================================================================
+  // 5. ENCHANTMENT INSPECTOR MODAL
+  // =========================================================================
+  const dlg = $("dlg");
+  let cx = null;
+  const fmt = v => `${cx.n} (${cx.a}) — ${cx.d} [${TN[cx.t]}, Level ${v}/${cx.m}]`;
+
+  function updateModalLevel() {
+    const v = +$("lvr").value;
+    $("lvn").textContent = `${v} / ${cx.m}`;
+    $("dm").innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < v ? "f" : ""}"></i>`).join("");
+    $("df").textContent = fmt(v);
+  }
+
+  function updateModalFavButton() {
+    if (!cx) return;
+    const isF = favs.includes(cx.id) || favs.includes(cx.n);
+    const btn = $("dlg-fav");
+    btn.textContent = isF ? "❤ Saved in Favorites" : "🤍 Add to Favorites";
+    btn.className = isF
+      ? "px-3.5 py-2 rounded-xl bg-crimson/20 border border-crimson text-crimson text-xs font-semibold transition-all"
+      : "px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-all";
+  }
+
+  function openD(x) {
+    cx = x;
+    const tm = TIER_META[x.t];
+    dlg.style.setProperty("--pip", tm.color);
+    $("dn").textContent = x.n + (DUP_NAMES.has(x.n) ? ` (${x.a})` : "");
+    $("dt").textContent = `${tm.icon} ${tm.name} · Max Lv ${x.m}`;
+    $("dt").className = `inline-block px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold border mb-2 ${tm.badge}`;
+    $("dd").textContent = x.d;
+    $("da").innerHTML = x.a.split(/, | and /).map(v =>
+      `<span class="px-2.5 py-1 rounded-lg bg-night-950/85 border border-gold/25 text-xs font-semibold text-slate-200">${esc(v)}</span>`
+    ).join("");
+    const g = $("lvr");
+    g.max = x.m;
+    g.value = x.m;
+    g.disabled = x.m < 2;
+    updateModalLevel();
+    updateModalFavButton();
+    dlg.showModal();
+  }
+
+  function toggleFavoriteById(id) {
+    const fe = D.find(x => x.id === id);
+    const was = favs.includes(id) || !!(fe && favs.includes(fe.n));
+    if (was) {
+      favs = favs.filter(x => x !== id && !(fe && x === fe.n));
+      showToast(`Removed ${fe ? fe.n : id} from favorites`);
+    } else {
+      favs.push(id);
+      showToast(`❤️ Saved ${fe ? fe.n : id} to favorites`);
+    }
+    try { localStorage.setItem('mk-favs', JSON.stringify(favs)); } catch (e) {}
+    updateFavStats();
+    updateModalFavButton();
+    render();
+  }
+
+  $("lvr").oninput = updateModalLevel;
+  $("dx").onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  $("dlg-fav").onclick = () => { if (cx) toggleFavoriteById(cx.id); };
+  $("cp").onclick = () => {
+    const txt = fmt(+$("lvr").value);
+    copyText(txt, `📋 Copied ${cx.n} (Lv ${$("lvr").value})`);
+    if (window.catSay) window.catSay("Copied! 🎁");
+  };
+
+  // Grid Card, Favorite & Gear Tag Delegation
+  $("grid").addEventListener("click", e => {
+    const fbtn = e.target.closest(".mk-fav-btn");
+    if (fbtn) {
+      e.stopPropagation();
+      toggleFavoriteById(fbtn.dataset.n);
+      return;
+    }
+    const tag = e.target.closest("[data-gear-tag]");
+    if (tag) {
+      e.stopPropagation();
+      cur = "All";
+      sub = null;
+      $("q").value = tag.dataset.gearTag;
+      buildChips();
+      drawSub();
+      render();
+      $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const c = e.target.closest(".mk-enc-card");
+    if (c && shown[+c.dataset.k]) {
+      if (window.chime) window.chime();
+      openD(shown[+c.dataset.k]);
+    }
+  });
+
+  $("grid").addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("mk-enc-card") && shown[+e.target.dataset.k]) {
+      e.preventDefault();
+      if (window.chime) window.chime();
+      openD(shown[+e.target.dataset.k]);
+    }
+  });
+
+  // =========================================================================
+  // 6. INTERACTIVE ENCHANTING TABLE CAT & SOOTHING WEB AUDIO SYNTH
+  // =========================================================================
+  (() => {
+    const c = $("cat"), w = $("cw"), t = c.querySelector(".mk-bub text"), rc = c.querySelector(".mk-bub rect");
+    const M = [
+      "Welcome, enchanter!",
+      "Pick an enchant, any enchant!",
+      "Level up your gear!",
+      "Try the search bar!",
+      "Spell-check your loot!",
+      "Fresh enchants, still glowing!"
+    ];
+    let i = 0, tm, ac, mst;
+    const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let off = false;
+    try { off = localStorage.getItem("mk-sound") === "0"; } catch (e) {}
+
+    function bus() {
+      if (!mst) {
+        mst = ac.createGain();
+        mst.gain.value = .68;
+        const lp = ac.createBiquadFilter();
+        lp.type = "lowpass"; lp.frequency.value = 400; lp.Q.value = .35;
+        const dl = ac.createDelay(), fb = ac.createGain(), wt = ac.createGain();
+        dl.delayTime.value = .24; fb.gain.value = .22; wt.gain.value = .18;
+        mst.connect(lp); lp.connect(ac.destination);
+        lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wt); wt.connect(ac.destination);
+      }
+      return mst;
+    }
+
+    function pop(freq, delay = 0, dur = .34, vol = .16) {
+      const s = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq, s);
+      g.gain.setValueAtTime(0, s);
+      g.gain.linearRampToValueAtTime(vol, s + .014);
+      g.gain.exponentialRampToValueAtTime(.0006, s + dur);
+      o.connect(g); g.connect(bus());
+      o.start(s); o.stop(s + dur + .06);
+    }
+
+    function jingle() {
+      if (off) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === "suspended") ac.resume();
+        [[196.00, 0, .28, .13], [196.00, .16, .28, .13], [196.00, .32, .38, .14], [246.94, .58, .28, .13], [164.81, .74, .28, .13], [174.61, .90, .28, .13], [196.00, 1.06, .55, .15]]
+          .forEach(([f, d, dur, v]) => pop(f, d, dur, v));
+      } catch (e) {}
+    }
+
+    function softTone(at, f, d, v, gl = 1) {
+      const s = ac.currentTime + at, o = ac.createOscillator(), o2 = ac.createOscillator(), h = ac.createGain(), g = ac.createGain();
+      o.type = o2.type = "sine"; h.gain.value = .3;
+      o.frequency.setValueAtTime(f, s); o2.frequency.setValueAtTime(f * 2, s);
+      o.frequency.exponentialRampToValueAtTime(f * gl, s + d);
+      o2.frequency.exponentialRampToValueAtTime(f * 2 * gl, s + d);
+      g.gain.setValueAtTime(.0001, s); g.gain.linearRampToValueAtTime(v, s + d * .38); g.gain.exponentialRampToValueAtTime(.0005, s + d);
+      o.connect(g); o2.connect(h); h.connect(g); g.connect(bus());
+      [o, o2].forEach(x => { x.start(s); x.stop(s + d + .05); });
+    }
+
+    function softVoice(cs) {
+      switch (cs) {
+        case "antlers": softTone(0, 98, .26, .2, .93); break;
+        case "elf": softTone(0, 110, .2, .18, .95); softTone(.14, 131, .22, .17, .94); break;
+        case "scarf": softTone(0, 87, .3, .22, .95); break;
+        case "wreath": softTone(0, 104, .28, .2, .94); break;
+        default: softTone(0, 110, .28, .2, .92);
+      }
+    }
+
+    function meow(shocked = false, fast = false) {
+      if (off) return;
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === "suspended") ac.resume();
+        if (fast) {
+          pop(130.81, 0, .2, .14); pop(146.83, .11, .2, .14); pop(164.81, .22, .28, .15);
+          return;
+        }
+        if (shocked) {
+          softTone(0, 147, .16, .16, .8);
+          return;
+        }
+        softVoice(c.dataset.cs);
+      } catch (e) {}
+    }
+
+    function fitBubble() {
+      try {
+        const width = t.getComputedTextLength() + 30;
+        rc.setAttribute("x", 4);
+        rc.setAttribute("width", width);
+        t.setAttribute("x", 4 + width / 2);
+      } catch (e) {}
+    }
+
+    function pet(m, shocked = false, fast = false, customIcons = null) {
+      if (typeof m !== "string") meow(shocked, fast);
+      t.textContent = typeof m === "string" ? m : M[i++ % M.length];
+      fitBubble();
+      c.classList.add("awake");
+      c.classList.toggle("shocked", shocked);
+      if (!rm && !shocked && !document.documentElement.classList.contains("calm")) {
+        const pool = customIcons || (fast ? ["🐟"] : (window.mkEM && window.mkEM[c.dataset.cs] || ["✨", "🔮"]));
+        for (let k = 0; k < 3; k++) {
+          const h = document.createElement("span");
+          h.className = fast ? "mk-fish" : "mk-heart";
+          h.textContent = pool[Math.floor(Math.random() * pool.length)];
+          h.style.left = (50 + Math.random() * 30) + "%";
+          h.style.top = (25 + Math.random() * 15) + "%";
+          h.style.animationDelay = (k * 120) + "ms";
+          w.appendChild(h);
+          setTimeout(() => h.remove(), 1700);
+        }
+      }
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        c.classList.remove("awake", "shocked");
+        $("eyeL").style.transform = "";
+        $("eyeR").style.transform = "";
+      }, 3500);
+    }
+
+    const sn = $("sn");
+    const updateSoundBtn = () => {
+      $("sn-ico").textContent = off ? "🔇" : "🔊";
+      $("sn-lab").textContent = off ? "Sound: Off" : "Sound: On";
+      sn.setAttribute("aria-pressed", String(!off));
+    };
+    updateSoundBtn();
+    sn.onclick = () => {
+      off = !off;
+      try { localStorage.setItem("mk-sound", off ? "0" : "1"); } catch (e) {}
+      updateSoundBtn();
+      if (!off) meow();
+    };
+
+    window.mkSoundOn = () => !off;
+    window.mkMeow = meow;
+    window.catSay = pet;
+
+    $("c-tail").addEventListener("click", e => { e.stopPropagation(); pet("Hey! Not the tail!", true); });
+    c.addEventListener("click", () => pet());
+    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } });
+
+    const el = $("eyeL"), er = $("eyeR");
+    document.addEventListener("mousemove", e => {
+      if (!c.classList.contains("awake") || c.classList.contains("shocked")) return;
+      const r = c.getBoundingClientRect();
+      const cxp = r.left + r.width * .6, cyp = r.top + r.height * .5;
+      const ax = Math.max(-3, Math.min(3, (e.clientX - cxp) / 80));
+      const ay = Math.max(-3, Math.min(1.5, (e.clientY - cyp) / 80));
+      el.style.transform = `translate(${ax}px,${ay}px)`;
+      er.style.transform = `translate(${ax}px,${ay}px)`;
+    });
+
+    // Search Easter Eggs
+    let lastEgg = "";
+    $("q").addEventListener("input", () => {
+      const val = $("q").value.toLowerCase().trim();
+      if (val === "fish" || val === "treat") {
+        if (lastEgg !== val) pet("Nom nom nom! 🐟", false, true);
+        lastEgg = val;
+      } else if (val === "santa" || val === "christmas") {
+        if (lastEgg !== val) { pet("Ho ho meow! 🎅", false, false, ["🎅", "🎁", "🎄"]); jingle(); }
+        lastEgg = val;
+      } else if (val === "cookie" || val === "milk") {
+        if (lastEgg !== val) { pet("Cookies & milk! 🍪", false, false, ["🍪", "🥛", "✨"]); jingle(); }
+        lastEgg = val;
+      } else {
+        lastEgg = "";
+        if (!c.classList.contains("awake") && val.length > 0) pet("Checking my spellbook...");
+      }
+      render();
+    });
+  })();
+
+  // Costume Switcher + Soothing Chimes
+  (() => {
+    const c = $("cat"), B = $("cst"), lbl = $("cst-label");
+    const L = { santa: "Wizard Hat", antlers: "Crystal Crown", elf: "Scholar Specs", scarf: "Mage Scarf", wreath: "Star Halo" };
+    const O = Object.keys(L);
+    const IC = { santa: "🧙", antlers: "👑", elf: "🔮", scarf: "🧣", wreath: "✨" };
+    const M = { santa: "Spell ready!", antlers: "Crowned in crystal!", elf: "Studying hard!", scarf: "Warm as a spell!", wreath: "Starlight engaged!" };
+
+    function setCostumeUI(k) {
+      c.dataset.cs = k;
+      B.firstChild.textContent = IC[k] + " Change costume: ";
+      lbl.textContent = L[k];
+    }
+
+    try {
+      const v = localStorage.getItem("mk-cs");
+      if (O.includes(v)) setCostumeUI(v);
+    } catch (x) {}
+
+    window.mkEM = { santa: ["✨", "🔮"], antlers: ["💎", "✨"], elf: ["📖", "✨"], scarf: ["🧣", "✨"], wreath: ["⭐", "✨"] };
+
+    let acx, out;
+    function warmBus() {
+      acx = acx || new (window.AudioContext || window.webkitAudioContext)();
+      if (acx.state === "suspended") acx.resume();
+      if (!out) {
+        out = acx.createGain(); out.gain.value = .48;
+        const lp = acx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = .35;
+        const dl = acx.createDelay(), fb = acx.createGain(), wt = acx.createGain();
+        dl.delayTime.value = .3; fb.gain.value = .24; wt.gain.value = .2;
+        out.connect(lp); lp.connect(acx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wt); wt.connect(acx.destination);
+      }
+      return out;
+    }
+
+    window.chime = function () {
+      if (window.mkSoundOn && !window.mkSoundOn()) return;
+      try {
+        const dest = warmBus(), t = acx.currentTime;
+        const N = [130.81, 146.83, 164.81, 196.00, 220.00], f = N[Math.floor(Math.random() * N.length)];
+        [[f, 0, .12, 1.2], [f * 1.5, .09, .05, 1.0]].forEach(([fr, dt, v, d]) => {
+          const o = acx.createOscillator(), g = acx.createGain(), s = t + dt;
+          o.type = "sine"; o.frequency.value = fr;
+          g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .045); g.gain.exponentialRampToValueAtTime(.0006, s + d);
+          o.connect(g); g.connect(dest); o.start(s); o.stop(s + d + .1);
+        });
+      } catch (e) {}
+    };
+
+    const outfitNotes = {
+      santa: [130.81, 196.00],
+      antlers: [146.83, 220.00],
+      elf: [164.81, 196.00],
+      scarf: [110.00, 164.81],
+      wreath: [123.47, 185.00]
+    };
+
+    B.onclick = e => {
+      if (e) e.stopPropagation();
+      const idx = O.indexOf(c.dataset.cs);
+      const n = O[(idx < 0 ? 0 : idx + 1) % O.length];
+      setCostumeUI(n);
+      try { localStorage.setItem("mk-cs", n); } catch (x) {}
+      if (window.catSay) window.catSay(M[n]);
+      if (!window.mkSoundOn || window.mkSoundOn()) {
+        try {
+          const dest = warmBus(), t = acx.currentTime;
+          const [f1, f2] = outfitNotes[n] || [130.81, 196.00];
+          [[f1 * .8, 0, .13, .42], [f2 * .8, .09, .07, .36]].forEach(([fr, dt, v, d]) => {
+            const o = acx.createOscillator(), g = acx.createGain(), s = t + dt;
+            o.type = "sine"; o.frequency.value = fr;
+            g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .055); g.gain.exponentialRampToValueAtTime(.0006, s + d);
+            o.connect(g); g.connect(dest); o.start(s); o.stop(s + d + .12);
+          });
+        } catch (err) {}
+      }
+    };
+  })();
+
+  // =========================================================================
+  // 7. SNOWFALL, CALM MODE, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on && !document.documentElement.classList.contains("calm")) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", resizeSnow);
+
+  // Calm Mode
+  const calmBtn = $("calm");
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains("calm");
+    calmBtn.setAttribute("aria-pressed", String(on));
+    $("calm-ico").textContent = on ? "🌿" : "🍃";
+    $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+    } else if (snowEnabled) {
+      snowCanvas.style.display = "block";
+      animateSnow();
+    }
+  }
+  try {
+    const c = localStorage.getItem("mk-calm");
+    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+      document.documentElement.classList.add("calm");
+    }
+  } catch (e) {}
+  calmBtn.onclick = () => {
+    document.documentElement.classList.toggle("calm");
+    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
+    updateCalmUI();
+  };
+
+  // Settings Popover
+  const setBtn = $("set-btn"), setMenu = $("set-menu");
+  function closeSettingsMenu() {
+    if (!setMenu.hidden) {
+      setMenu.hidden = true;
+      setBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+  setBtn.onclick = e => {
+    e.stopPropagation();
+    const open = setMenu.hidden;
+    setMenu.hidden = !open;
+    setBtn.setAttribute("aria-expanded", String(open));
+  };
+  document.addEventListener("click", e => {
+    if (!setMenu.hidden && !setMenu.contains(e.target) && e.target !== setBtn) closeSettingsMenu();
+  });
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("q").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && !dlg.open && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("enchants-sec").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("q").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape") {
+      closeSettingsMenu();
+      if (document.activeElement === $("q")) {
+        $("q").value = "";
+        $("q").blur();
+        render();
+      }
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initEnchantsPage() {
+    render();
+    initScrollSpy();
+    resizeSnow();
+    updateCalmUI();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    } else if (!document.documentElement.classList.contains("calm")) {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initEnchantsPage();
+  } else {
+    window.addEventListener("load", initEnchantsPage);
+  }
+})();
+</script>
 </body>
 </html>
