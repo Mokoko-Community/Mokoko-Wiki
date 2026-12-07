@@ -3043,6 +3043,18 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
 
   .topbar{ padding: 0 11px; }
   .brand-name{ font-size: 1.08rem; }
+  .brand-sub{ display: none; }
+  .brand-name{
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-custom-logo{
+    width: min(38vw, 140px);
+    height: 36px;
+    min-width: 0;
+    object-fit: contain;
+  }
+  .brand.has-custom-logo{ flex: 1 1 auto; }
   .logo-mark{ width: 30px; height: 30px; border-radius: 8px; }
   .icon-btn{ width: 33px; height: 33px; }
   .topbar-right{ gap: 2px; }
@@ -3693,6 +3705,16 @@ body.home .home-section{ padding-top: 68px; }
   body.home .hero-stat{ padding: 11px 6px; }
   body.home .stat-v{ font-size: .88rem; }
   body.home .stat-l{ font-size: .54rem; }
+}
+
+@media (max-width: 360px){
+  .topbar{ gap: 4px; }
+  .brand{ flex: 1 1 auto; gap: 0; }
+  .brand .logo-mark{ display: none; }
+  .brand-name{ font-size: 1rem; letter-spacing: .02em; }
+  .brand-custom-logo{ width: min(38vw, 122px); }
+  .topbar-right{ gap: 0; }
+  .topbar-right .icon-btn{ width: 30px; }
 }
 
 :root[data-theme="frost"] body::before{

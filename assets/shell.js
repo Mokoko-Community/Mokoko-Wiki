@@ -165,8 +165,17 @@
       img.hidden = false;
       img.parentNode.classList.add('has-custom-logo');
     });
-    img.addEventListener('error', function(){ img.remove(); });
-    img.src = ROOT + 'logo.png';
+    var logoPaths = [ROOT + 'logo.gif', ROOT + 'logo.png'];
+    var logoIndex = 0;
+    img.addEventListener('error', function(){
+      logoIndex += 1;
+      if(logoIndex < logoPaths.length){
+        img.src = logoPaths[logoIndex];
+      }else{
+        img.remove();
+      }
+    });
+    img.src = logoPaths[logoIndex];
   });
 
   var themeOptions = document.querySelector('.theme-options');
