@@ -4,8 +4,7 @@
 
    THEMES
    ----------------------------------------------------------------------------
-   The warm holiday-night and frosty ice themes share the same snow effects.
-   Snowfall is skipped when the visitor prefers reduced motion.
+   The warm holiday-night and frosty ice themes share the same site behavior.
    ========================================================================== */
 (function(){
   // Let each page start at its own top instead of briefly restoring the
@@ -17,51 +16,6 @@
     try{ window.scrollTo(0, 0); }catch(e){}
   }
 
-  function flakeLayer(count, minSize, maxSize, minDur, maxDur, minOpacity, maxOpacity, extraClass){
-    var out = '';
-    for(var i = 0; i < count; i++){
-      var left = Math.round(Math.random() * 100);
-      var size = (Math.random() * (maxSize - minSize) + minSize).toFixed(1);
-      var duration = (Math.random() * (maxDur - minDur) + minDur).toFixed(1);
-      var delay = (-Math.random() * duration).toFixed(1);
-      var drift = Math.round(Math.random() * 160 - 80);
-      var spin = Math.round(Math.random() * 140 - 70);
-      var opacity = (Math.random() * (maxOpacity - minOpacity) + minOpacity).toFixed(2);
-      out += '<span class="flake' + (extraClass ? ' ' + extraClass : '') + '" style="left:' + left
-        + '%;font-size:' + size + 'px;--fall-dur:' + duration
-        + 's;--fall-delay:' + delay + 's;--fall-drift:' + drift
-        + 'px;--fall-spin:' + spin
-        + 'deg;opacity:' + opacity + '"></span>';
-    }
-    return out;
-  }
-
-  function setupSnowfall(){
-    if(prefersReducedMotion()) return;
-    if(document.getElementById('holidayDecor')) return;
-
-    var lowPower = navigator.connection && navigator.connection.saveData
-      || (navigator.deviceMemory && navigator.deviceMemory <= 4)
-      || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-    var compactViewport = window.matchMedia('(max-width: 700px)').matches;
-    var flakeCount = lowPower ? 18 : (compactViewport ? 24 : 38);
-    var foregroundCount = lowPower ? 0 : (compactViewport ? 3 : 6);
-    var middleCount = Math.round((flakeCount - foregroundCount) * .35);
-    var backgroundCount = flakeCount - middleCount - foregroundCount;
-
-    var decor = document.createElement('div');
-    decor.id = 'holidayDecor';
-    decor.className = 'holiday-decor';
-    decor.setAttribute('aria-hidden', 'true');
-
-    decor.innerHTML =
-      flakeLayer(backgroundCount, 5, 9, 20, 32, .24, .42)
-      + flakeLayer(middleCount, 8, 12, 16, 27, .3, .52)
-      + flakeLayer(foregroundCount, 11, 15, 13, 23, .34, .58, 'flake-foreground');
-
-    document.body.appendChild(decor);
-  }
-
   function setupVisibilityPause(){
     function syncVisibility(){
       document.documentElement.classList.toggle('page-hidden', document.hidden);
@@ -70,14 +24,13 @@
     syncVisibility();
   }
 
-  function setupSnowEasterEgg(){
+  function setupWinterEasterEgg(){
     if(!document.body.classList.contains('home')) return;
     var typed = '';
     var friendTimer = 0;
-    var snowTimer = 0;
     var toastTimer = 0;
     var secrets = {
-      mokoko: { message: 'A little more magic for the Mokoko community.', snow: true },
+      mokoko: { message: 'A little more magic for the Mokoko community.' },
       penguin: {
         message: 'A tiny penguin waddled in from the snow.',
         art: '<svg class="winter-friend__art" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="34" ry="7" fill="#061421" opacity=".28"/><path d="M30 101c-8-14-11-34-7-55C28 19 43 9 61 10c20 1 32 19 34 43 2 20-3 39-12 49-13 12-40 12-53-1Z" fill="#10243a" stroke="#bceeff" stroke-width="3"/><path d="M39 96c-6-12-8-29-4-46 4-17 13-27 26-27 15 0 24 13 27 30 3 17 0 34-7 45-12 8-30 8-42-2Z" fill="#f3fbff"/><ellipse cx="49" cy="47" rx="4" ry="5" fill="#10243a"/><ellipse cx="72" cy="47" rx="4" ry="5" fill="#10243a"/><path d="m51 58 10 8 10-8-10-4Z" fill="#ffc85c" stroke="#e49a39" stroke-width="2" stroke-linejoin="round"/><path d="M34 79c15 8 36 8 55-1l-2 12c-16 9-35 9-51 1Z" fill="#75d9f3"/><path d="M43 101 31 108c-4 3-2 6 3 6h20l4-9M77 101l12 7c4 3 2 6-3 6H66l-4-9" fill="#ffc85c" stroke="#e49a39" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -99,20 +52,10 @@
       if(!secret) return;
       var surprise = secrets[secret];
 
-      var decor = document.getElementById('holidayDecor');
-      if(decor && surprise.snow){
-        window.clearTimeout(snowTimer);
-        var flakes = document.createElement('div');
-        flakes.className = 'secret-snow';
-        flakes.innerHTML = flakeLayer(28, 12, 22, 6, 10, .62, .96, 'flake-secret');
-        decor.appendChild(flakes);
-        snowTimer = window.setTimeout(function(){ flakes.remove(); }, 10500);
-      }
-
-      var toast = document.getElementById('snowSecretToast');
+      var toast = document.getElementById('winterSecretToast');
       if(!toast){
         toast = document.createElement('div');
-        toast.id = 'snowSecretToast';
+        toast.id = 'winterSecretToast';
         toast.className = 'easter-toast';
         toast.setAttribute('role', 'status');
         toast.setAttribute('aria-live', 'polite');
@@ -144,9 +87,8 @@
     catch(e){ return false; }
   }
 
-  setupSnowfall();
   setupVisibilityPause();
-  setupSnowEasterEgg();
+  setupWinterEasterEgg();
 
   // Solidify the topbar once the page moves so the home hero stays cinematic.
   function syncScrolled(){
