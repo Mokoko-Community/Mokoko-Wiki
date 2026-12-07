@@ -486,18 +486,6 @@
             <span aria-hidden="true">❄</span>
             <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
           </button>
-
-          <!-- Calm Mode Toggle -->
-          <button
-            id="calm-toggle"
-            type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-pine/15 border border-gold/20 text-slate-200 text-xs font-semibold transition-all"
-            title="Toggle Calm Mode"
-            aria-pressed="false"
-          >
-            <span id="calm-ico" aria-hidden="true">🍃</span>
-            <span id="calm-label" class="hidden lg:inline">Calm</span>
-          </button>
         </div>
       </div>
 
@@ -1015,32 +1003,6 @@
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
   window.addEventListener("resize", resizeSnow);
 
-  // Calm Mode
-  const calmBtn = $("calm-toggle");
-  function updateCalmUI() {
-    const on = document.documentElement.classList.contains("calm");
-    calmBtn.setAttribute("aria-pressed", String(on));
-    $("calm-ico").textContent = on ? "🌿" : "🍃";
-    $("calm-label").textContent = on ? "Calm: On" : "Calm";
-    if (on) {
-      cancelAnimationFrame(snowAnimId);
-    } else if (snowEnabled) {
-      cancelAnimationFrame(snowAnimId); // never run two animation loops at once
-      snowCanvas.style.display = "block";
-      animateSnow();
-    }
-  }
-  try {
-    const c = localStorage.getItem("mk-calm");
-    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
-      document.documentElement.classList.add("calm");
-    }
-  } catch (e) {}
-  calmBtn.onclick = () => {
-    document.documentElement.classList.toggle("calm");
-    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
-    updateCalmUI();
-  };
 
   // Back to Top
   const btt = $("btt");
@@ -1142,9 +1104,8 @@
     renderBedrockSteps();
     initScrollSpy();
     resizeSnow();
-    updateCalmUI();
+    if (snowEnabled) { cancelAnimationFrame(snowAnimId); snowCanvas.style.display = "block"; animateSnow(); }
 
-    // updateCalmUI() above already starts snow when appropriate
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setSnow(false);
     }
