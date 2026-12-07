@@ -528,7 +528,7 @@ body.home .searchwrap{ display: none; }
   width: 100%;
   max-width: 1480px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 24px 0 12px;
   display: grid;
   grid-template-columns: 260px minmax(0, 780px) 210px;
   gap: 36px;
@@ -537,7 +537,7 @@ body.home .searchwrap{ display: none; }
 
 body.home .shell{
   max-width: 1480px;
-  padding: 0 24px;
+  padding: 0 24px 0 12px;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 36px;
 }
