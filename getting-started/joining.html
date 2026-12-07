@@ -38,12 +38,19 @@
     <h1>Joining the Server</h1>
     <p class="lede">Mokoko runs on both Java and Bedrock &mdash; here's what you need to connect.</p>
 
+<aside class="server-panel connection-panel" aria-label="Server connection details">
+  <div class="server-panel-title">Server connection</div>
+  <div class="server-row"><span>Java status</span><span class="server-status" data-server-status data-state="loading">Checking…</span></div>
+  <div class="server-row"><span>Players</span><span data-player-count>Checking…</span></div>
+  <div class="server-row"><span>Java IP</span><span class="server-value"><code>play.mokoko.org</code><button class="copy-btn" type="button" data-copy-value="play.mokoko.org" aria-label="Copy Java server IP">Copy</button></span></div>
+  <div class="server-row"><span>Bedrock port</span><span class="server-value"><code>18475</code><button class="copy-btn" type="button" data-copy-value="18475" aria-label="Copy Bedrock port">Copy</button></span></div>
+  <div class="copy-feedback" data-copy-feedback aria-live="polite"></div>
+</aside>
+
 <h2>Java Edition</h2>
-<p>Open Multiplayer &rarr; Add Server and enter the address:</p>
-<pre><code>play.mokoko.org</code></pre>
+<p>Open Multiplayer &rarr; Add Server and enter <code class="inline">play.mokoko.org</code> as the server address.</p>
 <h2>Bedrock Edition</h2>
-<p>Add a server with the same address and set the port to:</p>
-<pre><code>19132</code></pre>
+<p>Add a server using <code class="inline">play.mokoko.org</code> as the address and <code class="inline">18475</code> as the port.</p>
 <div class="callout"><b>Version:</b> 26.2 &middot; <b>Location:</b> Asia &mdash; expect the best ping from Asia-Pacific regions.</div>
 
 <!--

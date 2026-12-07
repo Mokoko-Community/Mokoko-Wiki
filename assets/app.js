@@ -41,17 +41,34 @@
     if(prefersReducedMotion()) return;
     if(document.getElementById('holidayDecor')) return;
 
+    var lowPower = navigator.connection && navigator.connection.saveData
+      || (navigator.deviceMemory && navigator.deviceMemory <= 4)
+      || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    var compactViewport = window.matchMedia('(max-width: 700px)').matches;
+    var flakeCount = lowPower ? 18 : (compactViewport ? 24 : 38);
+    var foregroundCount = lowPower ? 0 : (compactViewport ? 3 : 6);
+    var middleCount = Math.round((flakeCount - foregroundCount) * .35);
+    var backgroundCount = flakeCount - middleCount - foregroundCount;
+
     var decor = document.createElement('div');
     decor.id = 'holidayDecor';
     decor.className = 'holiday-decor';
     decor.setAttribute('aria-hidden', 'true');
 
-    // Two subtle layers give the snowfall depth without obscuring page text.
     decor.innerHTML =
-      flakeLayer(36, 5, 9, 22, 36, .22, .48)
-      + flakeLayer(14, 8, 12, 17, 28, .3, .62);
+      flakeLayer(backgroundCount, 5, 9, 20, 32, .24, .42)
+      + flakeLayer(middleCount, 8, 12, 16, 27, .3, .52)
+      + flakeLayer(foregroundCount, 11, 15, 13, 23, .34, .58, 'flake-foreground');
 
     document.body.appendChild(decor);
+  }
+
+  function setupVisibilityPause(){
+    function syncVisibility(){
+      document.documentElement.classList.toggle('page-hidden', document.hidden);
+    }
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
   }
 
   function setupSnowEasterEgg(){
@@ -212,6 +229,7 @@
   }
 
   setupSnowfall();
+  setupVisibilityPause();
   setupSnowEasterEgg();
 
   setupPageLoader();
@@ -459,6 +477,127 @@
       .replace(/^-+|-+$/g, '') || 'section';
   }
 
+  function setupPageHero(){
+    if(document.body.classList.contains('home')) return;
+    var pageMain = document.getElementById('mainContent');
+    if(!pageMain) return;
+
+    var eyebrow = pageMain.querySelector(':scope > .eyebrow');
+    var title = pageMain.querySelector(':scope > h1');
+    var lede = pageMain.querySelector(':scope > .lede');
+    if(!eyebrow || !title || !lede) return;
+
+    var hero = document.createElement('section');
+    hero.className = 'doc-hero';
+    hero.setAttribute('aria-label', title.textContent.trim());
+
+    var copy = document.createElement('div');
+    copy.className = 'doc-hero-copy';
+    copy.appendChild(eyebrow);
+    copy.appendChild(title);
+    copy.appendChild(lede);
+
+    var art = document.createElement('div');
+    art.className = 'doc-hero-art';
+    art.setAttribute('aria-hidden', 'true');
+    var tree = document.createElement('img');
+    tree.src = '../assets/christmas-tree.svg';
+    tree.alt = '';
+    art.appendChild(tree);
+
+    hero.appendChild(copy);
+    hero.appendChild(art);
+    pageMain.insertBefore(hero, pageMain.firstChild);
+  }
+
+  function setupServerStatus(){
+    var statusTargets = document.querySelectorAll('[data-server-status]');
+    var playerTargets = document.querySelectorAll('[data-player-count]');
+    if(!statusTargets.length && !playerTargets.length) return;
+
+    function setResult(state, status, players, ratio){
+      statusTargets.forEach(function(el){
+        el.textContent = status;
+        el.dataset.state = state;
+      });
+      playerTargets.forEach(function(el){
+        el.textContent = el.dataset.playerCount === 'ratio' ? ratio : players;
+      });
+    }
+
+    function refresh(){
+      setResult('loading', 'Checking…', 'Checking…', '…/…');
+      fetch('https://api.mcstatus.io/v2/status/java/play.mokoko.org', {
+        headers: { Accept: 'application/json' }
+      }).then(function(response){
+        if(!response.ok) throw new Error('Status service returned HTTP ' + response.status);
+        return response.json();
+      }).then(function(data){
+        if(typeof data.online !== 'boolean') throw new Error('Status response did not include online state');
+        var max = data.players && Number.isFinite(data.players.max) ? data.players.max : null;
+        if(!data.online){
+          setResult('offline', 'Offline', '0 online', max === null ? '0/—' : '0/' + max);
+          return;
+        }
+        var online = data.players && Number.isFinite(data.players.online) ? data.players.online : null;
+        var count = online === null ? 'Unavailable' : online + ' online';
+        var ratio = online === null ? '—/—' : online + '/' + (max === null ? '—' : max);
+        setResult('online', 'Online', count, ratio);
+      }).catch(function(error){
+        setResult('error', 'Status unavailable', 'Unavailable', '—/—');
+        console.warn('Unable to load Mokoko Java server status.', error);
+      });
+    }
+
+    refresh();
+    window.setInterval(function(){
+      if(document.visibilityState === 'visible') refresh();
+    }, 60000);
+  }
+
+  function setupCopyButtons(){
+    document.querySelectorAll('[data-copy-value]').forEach(function(button){
+      button.addEventListener('click', function(){
+        var value = button.getAttribute('data-copy-value');
+        var copyLabel = button.querySelector('.copy-label');
+        var originalLabel = copyLabel ? copyLabel.textContent : button.textContent;
+        var panel = button.closest('.server-panel');
+        var feedback = panel && panel.querySelector('[data-copy-feedback]');
+
+        function report(success){
+          if(feedback) feedback.textContent = success ? 'Copied to clipboard.' : 'Copy failed. Please copy the value manually.';
+          if(copyLabel) copyLabel.textContent = success ? 'Copied' : 'Failed';
+          else button.textContent = success ? 'Copied' : 'Failed';
+          window.setTimeout(function(){
+            if(copyLabel) copyLabel.textContent = originalLabel;
+            else button.textContent = originalLabel;
+          }, 1800);
+        }
+
+        function fallbackCopy(){
+          var field = document.createElement('textarea');
+          field.value = value;
+          field.setAttribute('readonly', '');
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          var copied = false;
+          try{ copied = document.execCommand('copy'); }
+          catch(error){ console.warn('Clipboard fallback failed.', error); }
+          finally{ field.remove(); }
+          report(copied);
+        }
+
+        if(navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(value).then(function(){ report(true); }, fallbackCopy);
+        }else{
+          fallbackCopy();
+        }
+      });
+    });
+  }
+
   function buildOutline(){
     if(document.body.classList.contains('home')) return;
     var pageMain = document.querySelector('main');
@@ -571,6 +710,9 @@
     });
   }
 
+  setupPageHero();
+  setupServerStatus();
+  setupCopyButtons();
   buildOutline();
   addDocFooter();
   syncScrollableTables();
@@ -688,6 +830,7 @@
       clearTimeout(debounceT);
       var v = searchInput.value;
       if(tableFilter){
+        if(enchantSearch) enchantSearch.value = v;
         tableFilter(v);
         return;
       }
@@ -697,6 +840,7 @@
       searchInput.addEventListener('keydown', function(e){
         if(e.key === 'Escape' && searchInput.value){
           searchInput.value = '';
+          if(enchantSearch) enchantSearch.value = '';
           tableFilter('');
           searchInput.blur();
         }
@@ -713,6 +857,21 @@
       if(e.key === '/' && !typing){
         e.preventDefault();
         searchInput.focus();
+      }
+    });
+  }
+
+  var enchantSearch = document.querySelector('[data-enchant-search]');
+  if(enchantSearch && tableFilter){
+    enchantSearch.addEventListener('input', function(){
+      if(searchInput) searchInput.value = enchantSearch.value;
+      tableFilter(enchantSearch.value);
+    });
+    enchantSearch.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && enchantSearch.value){
+        enchantSearch.value = '';
+        tableFilter('');
+        enchantSearch.blur();
       }
     });
   }

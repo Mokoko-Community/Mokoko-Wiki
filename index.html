@@ -79,7 +79,22 @@
             <span class="kicker">Mokoko Community</span>
             <h1 class="hero-title"><span class="grad">Mokoko!</span><br>Community</h1>
             <p class="hero-tag">A quieter kind of Minecraft. Find your own corner of the world, build at your pace, and share the small moments with good people.</p>
-            <div class="hero-server-pill"><span class="dot"></span><span>Java &amp; Bedrock</span><span class="hero-server-divider"></span><code>play.mokoko.org</code></div>
+            <div class="hero-server-details" aria-label="Server status and connection details">
+              <span class="hero-server-connection">
+                <span class="hero-server-pill" aria-label="Live server status">
+                  <span class="hero-server-live">
+                    <span class="dot"></span>
+                    <span class="hero-server-status" data-server-status data-state="loading" aria-live="polite">Checking…</span>
+                    <span class="hero-player-count" data-player-count="ratio" aria-label="Players online">…/…</span>
+                  </span>
+                </span>
+                <button class="hero-address-pill" type="button" data-copy-value="play.mokoko.org" aria-label="Copy server address play.mokoko.org">
+                  <code>play.mokoko.org</code>
+                  <span class="copy-label">Copy</span>
+                </button>
+              </span>
+              <span class="hero-server-pill hero-server-platform">Java &amp; Bedrock</span>
+            </div>
             <div class="hero-actions">
               <a class="btn btn-brand" href="/getting-started/joining">
                 Join the server
@@ -165,14 +180,18 @@
         <div class="prose">
           <p><b>Mokoko</b> is a sanctuary for anyone who misses the honest, old-school heart of Minecraft. It's a world built on the idea that the real joy is in the journey itself, not in the hollow grind of automated farms or paying for shortcuts. It is a peaceful refuge where you can claim your own piece of land, trade fairly, and just enjoy the quiet rhythm of fishing or mining. More than anything, Mokoko is a warm, friendly space where you can unwind after a long day.</p>
           <p>The real beauty of the server isn't just in its builds, but in the people who share the fire. If you are looking to escape the noise and build something lasting with kind, like-minded players, you'll find a wonderful home here.</p>
-          <div class="callout"><b>Bedrock users:</b> connect using port <code class="inline">19132</code>.</div>
+          <div class="callout"><b>Bedrock users:</b> connect using port <code class="inline">18475</code>.</div>
         </div>
         <aside class="server-panel" aria-label="Server details">
           <div class="server-panel-title">Server details</div>
-          <div class="server-row"><span>IP</span><span><code>play.mokoko.org</code></span></div>
+          <div class="server-row"><span>Java status</span><span class="server-status" data-server-status data-state="loading">Checking…</span></div>
+          <div class="server-row"><span>Players</span><span data-player-count>Checking…</span></div>
+          <div class="server-row"><span>Java IP</span><span class="server-value"><code>play.mokoko.org</code><button class="copy-btn" type="button" data-copy-value="play.mokoko.org" aria-label="Copy Java server IP">Copy</button></span></div>
+          <div class="server-row"><span>Bedrock port</span><span class="server-value"><code>18475</code><button class="copy-btn" type="button" data-copy-value="18475" aria-label="Copy Bedrock port">Copy</button></span></div>
           <div class="server-row"><span>Version</span><span>26.2</span></div>
           <div class="server-row"><span>Platform</span><span>Java &amp; Bedrock</span></div>
           <div class="server-row"><span>Location</span><span>Asia</span></div>
+          <div class="copy-feedback" data-copy-feedback aria-live="polite"></div>
           <a class="btn btn-brand" href="/getting-started/joining">How to join</a>
         </aside>
       </div>
