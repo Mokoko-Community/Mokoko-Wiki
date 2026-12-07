@@ -2,11 +2,10 @@
    Mokoko! Community Wiki — shared behaviour
    ============================================================================
 
-   THEME
+   THEMES
    ----------------------------------------------------------------------------
-   The wiki uses one cohesive warm holiday-night theme. Snowfall is rendered
-   once on load and skipped automatically when the visitor prefers reduced
-   motion. There are no alternate themes or theme switcher.
+   The warm holiday-night and frosty ice themes share the same snow effects.
+   Snowfall is skipped when the visitor prefers reduced motion.
    ========================================================================== */
 (function(){
   // Let each page start at its own top instead of briefly restoring the

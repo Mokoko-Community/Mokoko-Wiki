@@ -42,9 +42,16 @@
   var DISCORD_URL = "https://discord.gg/2gbfRfr4DE";
   var DISCORD_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>';
 
-  // Content pages live one folder deep (e.g. /fishing); the welcome
-  // page is the site root. "../" reaches the root correctly from both.
-  var ROOT = "../";
+  var stylesheet = document.querySelector('link[rel="stylesheet"][href*="style.css"]');
+  var ROOT = stylesheet ? new URL('../', stylesheet.href).pathname : "../";
+  var currentTheme = document.documentElement.dataset.theme === 'frost' ? 'frost' : 'warm';
+
+  function themeChoice(theme, label){
+    return '<button class="theme-choice" type="button" data-theme-choice="' + theme
+      + '" aria-pressed="' + (currentTheme === theme ? 'true' : 'false') + '">'
+      + '<span class="theme-swatch theme-swatch-' + theme + '" aria-hidden="true"></span>'
+      + '<span>' + label + '</span></button>';
+  }
 
   function icon(d){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -55,19 +62,20 @@
     + '  <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">'
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>'
     + '  </button>'
-    + '  <a class="brand" href="/">'
+    + '  <a class="brand" href="' + ROOT + '">'
     + '    <span class="logo-mark"><img src="' + ROOT + 'assets/brand-mark.svg" alt=""></span>'
     + '    <span class="brand-text">'
     + '      <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '      <span class="brand-sub">A quieter kind of Minecraft</span>'
     + '    </span>'
+    + '    <img class="brand-custom-logo" alt="Mokoko! Community" hidden>'
     + '  </a>'
     + '  <nav class="home-nav" aria-label="Main sections">'
     + '    <a href="#explore">Explore</a>'
-    + '    <a href="/getting-started/joining">Join</a>'
-    + '    <a href="/gameplay/survival">Gameplay</a>'
-    + '    <a href="/fishing">Fishing</a>'
-    + '    <a href="/community/ranks">Ranks</a>'
+    + '    <a href="' + ROOT + 'getting-started/joining">Join</a>'
+    + '    <a href="' + ROOT + 'gameplay/survival">Gameplay</a>'
+    + '    <a href="' + ROOT + 'fishing">Fishing</a>'
+    + '    <a href="' + ROOT + 'community/ranks">Ranks</a>'
     + '  </nav>'
     + '  <div class="searchwrap">'
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
@@ -97,16 +105,23 @@
     + '</header>';
 
   function sidebarInner(){
-    return NAV.map(function(g){
-      var items = g.items.map(function(it){
-        var href = it.href.charAt(0) === '/' ? it.href : ROOT + it.href;
-        var badge = it.soon ? '<span class="soon-badge">Soon</span>' : '';
-        return '<a class="navlink" href="'+href+'">'+icon(it.icon)+'<span>'+it.label+'</span>'+badge+'</a>';
-      }).join('');
-      return '<div class="navgroup"><div class="navgroup-title">'+g.group+'</div>'+items+'</div>';
-    }).join('')
+    return '<div class="navgroup theme-group">'
+      + '  <div class="navgroup-title" id="themeLabel">Theme</div>'
+      + '  <div class="theme-options" role="group" aria-labelledby="themeLabel">'
+      +       themeChoice('warm', 'Warm')
+      +       themeChoice('frost', 'Frost')
+      + '  </div>'
+      + '</div>'
+      + NAV.map(function(g){
+          var items = g.items.map(function(it){
+            var href = ROOT + it.href.replace(/^\//, '');
+            var badge = it.soon ? '<span class="soon-badge">Soon</span>' : '';
+            return '<a class="navlink" href="'+href+'">'+icon(it.icon)+'<span>'+it.label+'</span>'+badge+'</a>';
+          }).join('');
+          return '<div class="navgroup"><div class="navgroup-title">'+g.group+'</div>'+items+'</div>';
+        }).join('')
       + '<div class="sidebar-foot">'
-      + '  <div class="sidebar-foot-title">Need a hand?</div>'
+      + '  <div class="navgroup-title">Need a hand?</div>'
       + '  <p>Ask the community, share builds and hear about updates.</p>'
       + '  <a href="' + DISCORD_URL + '" target="_blank" rel="noopener">Join the Discord ' + icon('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</a>'
       + '</div>';
@@ -115,12 +130,13 @@
   var SIDEBAR_HTML = ''
     + '<nav class="sidebar" id="sidebar" aria-label="Wiki navigation" aria-hidden="false">'
     + '  <div class="sidebar-head">'
-    + '    <a class="sidebar-brand" href="/">'
-    + '      <img src="' + ROOT + 'assets/brand-mark.svg" alt="">'
+    + '    <a class="sidebar-brand" href="' + ROOT + '">'
+    + '      <img class="sidebar-brand-mark" src="' + ROOT + 'assets/brand-mark.svg" alt="">'
     + '      <span class="sidebar-brand-text">'
     + '        <span class="sidebar-brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '        <span class="sidebar-brand-sub">A quieter kind of Minecraft</span>'
     + '      </span>'
+    + '      <img class="brand-custom-logo" alt="Mokoko! Community" hidden>'
     + '    </a>'
     + '    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">'
     + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
@@ -142,4 +158,34 @@
   // paints above the mobile drawer and blurs the navigation itself.
   if(shell) shell.insertAdjacentHTML('afterbegin', BACKDROP_HTML);
   else document.body.insertAdjacentHTML('beforeend', BACKDROP_HTML);
+
+  document.querySelectorAll('.brand-custom-logo').forEach(function(img){
+    img.addEventListener('load', function(){
+      if(!img.naturalWidth) return;
+      img.hidden = false;
+      img.parentNode.classList.add('has-custom-logo');
+    });
+    img.addEventListener('error', function(){ img.remove(); });
+    img.src = ROOT + 'logo.png';
+  });
+
+  var themeOptions = document.querySelector('.theme-options');
+  if(themeOptions){
+    themeOptions.addEventListener('click', function(event){
+      var choice = event.target.closest('[data-theme-choice]');
+      if(!choice) return;
+      currentTheme = choice.dataset.themeChoice === 'frost' ? 'frost' : 'warm';
+      document.documentElement.dataset.theme = currentTheme;
+      themeOptions.querySelectorAll('[data-theme-choice]').forEach(function(button){
+        button.setAttribute('aria-pressed', button === choice ? 'true' : 'false');
+      });
+      var themeColor = document.getElementById('themeColorMeta');
+      if(themeColor) themeColor.content = currentTheme === 'frost' ? '#08131d' : '#140d0a';
+      try{
+        window.localStorage.setItem('mokoko-theme', currentTheme);
+      }catch(error){
+        console.warn('Theme preference could not be saved.', error);
+      }
+    });
+  }
 })();
