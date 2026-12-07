@@ -260,20 +260,20 @@
       50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .6)) drop-shadow(0 0 40px rgba(224, 99, 107, .35)); }
     }
 
-    /* Golden Shovel & Claim-Keeper Cat Showcase */
-    .mk-cat-stage {
+    /* Protected Land Claim Homestead & Golden Shovel Showcase */
+    .mk-claim-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .mk-cat-aura {
+    .mk-claim-aura {
       position: absolute;
-      width: 290px;
-      height: 190px;
+      width: 300px;
+      height: 195px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(242, 184, 87, .28) 0%, rgba(125, 191, 138, .12) 48%, transparent 74%);
+      background: radial-gradient(circle, rgba(242, 184, 87, .28) 0%, rgba(125, 191, 138, .14) 48%, transparent 74%);
       filter: blur(22px);
       pointer-events: none;
       z-index: 0;
@@ -283,64 +283,71 @@
       from { opacity: .72; transform: scale(.96); }
       to { opacity: 1; transform: scale(1.06); }
     }
-    .mk-catwrap { position: relative; z-index: 1; width: min(320px, 90%); margin: 0 auto; }
-    .mk-cat {
+    .mk-claim-card-scene {
+      position: relative;
+      z-index: 1;
+      width: min(350px, 100%);
+      margin: 0 auto;
+    }
+    .mk-claim-svg {
       width: 100%;
       display: block;
       margin: 0 auto;
       cursor: pointer;
-      transform-origin: 50% 90%;
-      animation: mkBreathe 4s ease-in-out infinite;
-      filter: drop-shadow(0 0 12px rgba(242, 184, 87, .35));
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55));
       -webkit-tap-highlight-color: transparent;
-      outline: none;
       user-select: none;
       -webkit-user-select: none;
     }
-    .mk-catwrap:hover .mk-cat { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .65)); }
-    .mk-cat:focus-visible { outline: 2px solid #f2b857; outline-offset: 4px; border-radius: 12px; }
-    .mk-tail { transform-origin: 20px 100px; animation: mkWag 3s ease-in-out infinite; cursor: pointer; }
-    .mk-z { animation: mkFl 3s ease-in-out infinite; font: 600 16px Fraunces, Georgia, serif; }
-    .mk-z2 { animation-delay: 1s; }
-    .mk-shovel-gleam { animation: mkShovelGleam 3.2s ease-in-out infinite alternate; }
+    .mk-claim-svg:hover {
+      filter: drop-shadow(0 10px 24px rgba(242, 184, 87, .45));
+    }
+    .mk-claim-svg:focus {
+      outline: none;
+    }
+    .mk-claim-svg:focus-visible {
+      outline: 2px solid #f2b857;
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+    .mk-border-beam {
+      stroke-dasharray: 6 4;
+      animation: mkBorderDash 10s linear infinite;
+    }
+    @keyframes mkBorderDash {
+      to { stroke-dashoffset: -40; }
+    }
+    .mk-shovel-gleam {
+      animation: mkShovelGleam 3.2s ease-in-out infinite alternate;
+    }
     @keyframes mkShovelGleam {
-      from { opacity: .75; transform: translateY(0); }
-      to { opacity: 1; transform: translateY(-2px); }
+      from { opacity: .82; transform: translateY(0); }
+      to { opacity: 1; transform: translateY(-2.5px); }
     }
-    @keyframes mkWag { 50% { transform: rotate(-12deg); } }
-    @keyframes mkFl { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
-    @keyframes mkBreathe { 50% { transform: scaleY(1.032); } }
-
-    .mk-eO { display: none; }
-    .mk-bub { opacity: 0; transition: opacity .2s; }
-    .awake .mk-eC { display: none; }
-    .awake .mk-eO { display: inline; }
-    .awake .mk-bub { opacity: 1; }
-    .awake .mk-z { animation: none; opacity: 0; }
-    .awake .mk-tail { animation-duration: .5s; }
-    .shocked .mk-tail { animation: mkTailShock .2s ease-in-out infinite; }
-    @keyframes mkTailShock {
-      0%, 100% { transform: rotate(10deg); }
-      50% { transform: rotate(-30deg) scale(1.1); }
+    .mk-beacon-pulse {
+      animation: mkBeaconPulse 2.8s ease-in-out infinite alternate;
     }
-    .mk-pupil { transition: r .3s, transform .1s; }
-    .awake .mk-pupil { r: 6.2px; }
-
-    .mk-cs { display: none; pointer-events: none; }
-    #cat[data-cs="builder"] .cs-builder,
-    #cat[data-cs="santa"] .cs-santa,
-    #cat[data-cs="crown"] .cs-crown,
-    #cat[data-cs="scarf"] .cs-scarf { display: inline; }
-
-    .mk-heart {
+    @keyframes mkBeaconPulse {
+      from { opacity: .35; }
+      to { opacity: .78; }
+    }
+    .mk-flag-wave {
+      transform-origin: 214px 44px;
+      animation: mkFlagWave 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes mkFlagWave {
+      from { transform: skewY(-2deg); }
+      to { transform: skewY(3deg); }
+    }
+    .mk-sparkle-pop {
       position: absolute;
       pointer-events: none;
-      font-size: 22px;
-      animation: mkUp 1.5s ease-out both;
+      font-size: 20px;
+      animation: mkUp 1.4s ease-out both;
     }
     @keyframes mkUp {
-      from { opacity: 1; transform: translateY(0) scale(.6); }
-      to { opacity: 0; transform: translateY(-95px) scale(1.2); }
+      from { opacity: 1; transform: translateY(0) scale(.65); }
+      to { opacity: 0; transform: translateY(-85px) scale(1.15); }
     }
 
     /* Interactive Claim Plot Blueprint Canvas */
@@ -370,18 +377,6 @@
     }
     .mk-faq-item[open] summary::after { transform: rotate(180deg); }
     .mk-faq-item[open] { border-color: rgba(242, 184, 87, .48); }
-
-    /* Calm Mode */
-    .calm #snow-canvas,
-    .calm .mk-garland,
-    .calm .mk-sheen-card::before { display: none !important; }
-    .calm .mk-title-glow,
-    .calm .mk-bulb,
-    .calm .mk-cat,
-    .calm .mk-tail,
-    .calm .mk-z,
-    .calm .mk-cat-aura,
-    .calm .mk-shovel-gleam { animation: none !important; }
 
     /* Range & Input Resets */
     .mk-claims input[type="range"] {
@@ -490,7 +485,7 @@
     <div class="mk-claims font-sans antialiased selection:bg-gold/30 selection:text-white">
       <noscript>
         <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
-          🪓 This page needs JavaScript for the interactive Claim Block calculator and command search. Please enable it and reload.
+          <svg class="inline-block w-4 h-4 align-[-2px] mr-1" viewBox="0 0 16 16" aria-hidden="true"><rect x="11" y="1" width="3" height="3" fill="#f2b857"/><rect x="10" y="3" width="2" height="2" fill="#8a5a36"/><rect x="8" y="5" width="2" height="2" fill="#8a5a36"/><rect x="6" y="7" width="2" height="2" fill="#8a5a36"/><path d="M2 10 L6 8 L8 10 L6 14 L2 14 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1"/></svg> This page needs JavaScript for the interactive Claim Block calculator and command search. Please enable it and reload.
         </p>
       </noscript>
 
@@ -520,10 +515,10 @@
         </svg>
       </button>
 
-      <!-- Sticky Section Jump Pill Bar (Sits below #topbarSlot) -->
+      <!-- Sticky Section Jump Pill Bar (sits cleanly below #topbarSlot) -->
       <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
         <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
-          <a href="#making-claim" data-section="making-claim" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪓 Making a Claim</a>
+          <a href="#making-claim" data-section="making-claim" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" aria-hidden="true"><rect x="11" y="1" width="3" height="3" fill="#f2b857"/><rect x="10" y="3" width="2" height="2" fill="#8a5a36"/><rect x="8" y="5" width="2" height="2" fill="#8a5a36"/><rect x="6" y="7" width="2" height="2" fill="#8a5a36"/><path d="M2 10 L6 8 L8 10 L6 14 L2 14 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1"/></svg> Making a Claim</a>
           <a href="#claim-planner" data-section="claim-planner" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📐 Claim Planner</a>
           <a href="#commands-sec" data-section="commands-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Commands</a>
           <a href="#faq-sec" data-section="faq-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">❓ Quick Guide</a>
@@ -571,13 +566,9 @@
               <span aria-hidden="true">⚙️</span>
             </button>
             <div id="set-menu" class="absolute right-0 mt-2.5 w-52 p-2 rounded-2xl mk-glass-card mk-no-stitch border-gold/30 shadow-2xl z-50 space-y-1" hidden>
-              <button id="sn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-gold/15 hover:text-white transition-colors text-left">
+              <button id="sn" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-transparent border-0 text-xs font-semibold text-slate-200 hover:bg-gold/15 hover:text-white transition-colors text-left">
                 <span id="sn-ico" class="w-5 text-center" aria-hidden="true">🔊</span>
                 <span id="sn-lab">Sound: On</span>
-              </button>
-              <button id="calm" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-pine/15 hover:text-white transition-colors text-left">
-                <span id="calm-ico" class="w-5 text-center" aria-hidden="true">🍃</span>
-                <span id="calm-lab">Calm Mode: Off</span>
               </button>
             </div>
           </div>
@@ -585,7 +576,7 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- SPLIT EDITORIAL HERO + GOLDEN SHOVEL CLAIM-KEEPER CAT               -->
+      <!-- SPLIT EDITORIAL HERO + PROTECTED CLAIM HOMESTEAD SHOWCASE           -->
       <!-- =================================================================== -->
       <section class="pt-1 pb-4">
         <!-- Curved SVG Holiday String-Lights Garland -->
@@ -643,94 +634,105 @@
               </button>
               <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-ice/30 text-xs font-semibold text-slate-200">
                 <span class="w-2 h-2 rounded-full bg-ice"></span>
-                <span class="font-mono font-bold text-white">10</span> Claim Commands
+                <span class="font-mono font-bold text-white">23</span> Player Commands
               </span>
             </div>
           </div>
 
-          <!-- Right Column: Golden Shovel Claim-Keeper Cat Showcase -->
-          <div class="mk-cat-stage">
-            <div class="mk-cat-aura" aria-hidden="true"></div>
-            <div class="mk-catwrap" id="cw">
-              <svg class="mk-cat" id="cat" data-cs="builder" viewBox="0 0 300 150" role="button" tabindex="0" aria-label="Claim-keeper cat with golden shovel. Press to wake it up">
-                <g id="c-body">
-                  <!-- Claimed Gold-Bordered Snowy Plot -->
-                  <rect x="20" y="112" width="260" height="30" rx="5" fill="#6b4a32"/>
-                  <rect x="20" y="104" width="260" height="14" rx="5" fill="#fff4e2"/>
-                  <path d="M24 118h252" stroke="#e2d2bb" stroke-width="3"/>
-                  <!-- Glowing Gold Corner Markers -->
-                  <rect x="22" y="101" width="12" height="12" rx="2" fill="#f2b857" stroke="#fff4e2" stroke-width="1.5"/>
-                  <rect x="266" y="101" width="12" height="12" rx="2" fill="#f2b857" stroke="#fff4e2" stroke-width="1.5"/>
-                  <g fill="#4f3522"><rect x="48" y="127" width="10" height="8"/><rect x="116" y="131" width="10" height="7"/><rect x="188" y="126" width="10" height="8"/><rect x="242" y="131" width="10" height="7"/></g>
+          <!-- Right Column: Protected Claim Homestead & Golden Shovel Beacon -->
+          <div class="mk-claim-stage">
+            <div class="mk-claim-aura" aria-hidden="true"></div>
+            <div class="mk-claim-card-scene" id="cw">
+              <svg class="mk-claim-svg" id="claim-scene" viewBox="0 0 320 176" role="button" tabindex="0" aria-label="Protected land claim boundary with Golden Shovel and Glowstone corner posts. Click to inspect claim status">
+                <!-- Night Sky Backdrop Card -->
+                <rect x="10" y="8" width="300" height="156" rx="18" fill="#1a1216" stroke="#f2b857" stroke-opacity=".35" stroke-width="1.5"/>
+                <!-- Subtle Stars -->
+                <circle cx="48" cy="28" r="1.4" fill="#fff4e2" opacity=".8"/>
+                <circle cx="272" cy="26" r="1.6" fill="#f2b857" opacity=".85"/>
+                <circle cx="112" cy="22" r="1.2" fill="#a5c9d9" opacity=".75"/>
+                <circle cx="234" cy="34" r="1.3" fill="#fff4e2" opacity=".7"/>
 
-                  <!-- Pixel Golden Shovel planted in snow -->
-                  <g class="mk-shovel-gleam" aria-hidden="true">
-                    <rect x="244" y="64" width="5" height="34" rx="1.5" fill="#8a5a36" transform="rotate(14 246 80)"/>
-                    <rect x="241" y="61" width="11" height="4" rx="1.5" fill="#b8861f" transform="rotate(14 246 63)"/>
-                    <path d="M236 93 L249 96 L246 108 Q241 112 235 106 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1.2"/>
-                  </g>
+                <!-- Vertical Gold Boundary Beams -->
+                <line x1="36" y1="24" x2="36" y2="118" stroke="#f2b857" stroke-width="1.5" class="mk-border-beam" opacity=".75"/>
+                <line x1="284" y1="24" x2="284" y2="118" stroke="#f2b857" stroke-width="1.5" class="mk-border-beam" opacity=".75"/>
+                <rect x="36" y="34" width="248" height="84" fill="#f2b857" opacity=".05"/>
 
-                  <ellipse cx="144" cy="92" rx="92" ry="38" fill="#2b2036"/>
+                <!-- Snowy Claimed Plot Ground -->
+                <rect x="24" y="124" width="272" height="28" rx="6" fill="#6b4a32"/>
+                <rect x="24" y="116" width="272" height="14" rx="6" fill="#fff4e2"/>
+                <path d="M28 130h264" stroke="#e2d2bb" stroke-width="3"/>
+                <g fill="#4f3522">
+                  <rect x="54" y="138" width="10" height="7"/>
+                  <rect x="122" y="141" width="11" height="6"/>
+                  <rect x="196" y="137" width="10" height="7"/>
+                  <rect x="252" y="140" width="10" height="6"/>
                 </g>
-                <g id="c-tail" class="mk-tail">
-                  <path d="M28 100 Q4 70 36 62" stroke="#2b2036" stroke-width="14" fill="none" stroke-linecap="round"/>
-                </g>
-                <g id="c-head">
-                  <circle cx="184" cy="78" r="38" fill="#2b2036"/>
-                  <path d="M154 52 L158 22 L180 44Z M194 44 L216 22 L220 54Z" fill="#2b2036"/>
-                  <path d="M160 44 L161 31 L172 42Z M202 42 L213 31 L214 46Z" fill="#c97082"/>
 
-                  <!-- Outfit 1: Golden Builder Hardhat -->
-                  <g class="mk-cs cs-builder">
-                    <path d="M148 56C148 22 220 22 220 56Z" fill="#f2b857"/>
-                    <rect x="142" y="53" width="84" height="8" rx="4" fill="#ffe196"/>
-                    <rect x="178" y="25" width="12" height="28" rx="3" fill="#ffe196" opacity=".65"/>
-                  </g>
-                  <!-- Outfit 2: Festive Santa Hat -->
-                  <g class="mk-cs cs-santa">
-                    <path d="M150 58C150 16 218 16 218 58Z" fill="#e0636b"/>
-                    <rect x="146" y="52" width="76" height="12" rx="6" fill="#fff4e2"/>
-                    <circle cx="218" cy="34" r="8" fill="#fff4e2"/>
-                  </g>
-                  <!-- Outfit 3: Golden Crown -->
-                  <g class="mk-cs cs-crown">
-                    <path d="M152 52L158 24L171 42L184 18L197 42L210 24L216 52Z" fill="#f2b857" stroke="#c88d2c" stroke-width="2" stroke-linejoin="round"/>
-                    <circle cx="184" cy="40" r="3.5" fill="#fff4e2"/><circle cx="164" cy="45" r="2" fill="#e0636b"/><circle cx="204" cy="45" r="2" fill="#7dbf8a"/>
-                  </g>
-                  <!-- Outfit 4: Pine Scarf -->
-                  <g class="mk-cs cs-scarf">
-                    <path d="M148 104Q184 124 222 104L224 117Q186 138 146 117Z" fill="#367a50"/>
-                    <path d="M164 112L166 125M184 116L185 129M204 112L203 125" stroke="#f2b857" stroke-width="3" opacity=".85"/>
-                    <path d="M198 120L214 116L220 142L202 146Z" fill="#367a50"/>
-                  </g>
-
-                  <!-- Eyes -->
-                  <g class="mk-eC"><path d="M166 76 q7 6 14 0 M192 76 q7 6 14 0" stroke="#f2b857" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-                  <g class="mk-eO">
-                    <g id="eyeL"><circle cx="173" cy="76" r="5" fill="#f2b857" class="mk-pupil"/><circle cx="175" cy="74" r="1.8" fill="#fff4e2"/></g>
-                    <g id="eyeR"><circle cx="199" cy="76" r="5" fill="#f2b857" class="mk-pupil"/><circle cx="201" cy="74" r="1.8" fill="#fff4e2"/></g>
-                  </g>
-                  <path d="M183 87 h6 l-3 4z" fill="#e58a8a"/>
-                  <path d="M186 91 q-4 6 -9 3 M186 91 q4 6 9 3" stroke="#e2d2bb" stroke-width="2" fill="none"/>
-                  <circle cx="164" cy="88" r="6" fill="#ff8fb3" opacity=".32"/><circle cx="208" cy="88" r="6" fill="#ff8fb3" opacity=".32"/>
-                  <path d="M84 88 q8 -10 16 0 M109 84 q8 -10 16 0" stroke="#4f3a6e" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <!-- Cozy Protected Cabin inside the Claim -->
+                <g>
+                  <!-- Cabin Walls -->
+                  <rect x="76" y="76" width="76" height="42" rx="3" fill="#7a5236" stroke="#472e1d" stroke-width="2"/>
+                  <!-- Timber Framing -->
+                  <rect x="76" y="76" width="7" height="42" fill="#543622"/>
+                  <rect x="145" y="76" width="7" height="42" fill="#543622"/>
+                  <!-- Snowy Pitched Roof -->
+                  <polygon points="68,78 114,48 160,78" fill="#4f3522" stroke="#362316" stroke-width="2" stroke-linejoin="round"/>
+                  <polyline points="68,78 114,48 160,78" fill="none" stroke="#fff4e2" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Oak Door -->
+                  <rect x="92" y="92" width="15" height="26" rx="2" fill="#9b703c" stroke="#472e1d" stroke-width="1.5"/>
+                  <circle cx="104" cy="105" r="1.5" fill="#f2b857"/>
+                  <!-- Warm Glowing Window -->
+                  <rect x="116" y="88" width="20" height="16" rx="2" fill="#f2b857" stroke="#472e1d" stroke-width="1.8"/>
+                  <line x1="126" y1="88" x2="126" y2="104" stroke="#543622" stroke-width="1.8"/>
+                  <line x1="116" y1="96" x2="136" y2="96" stroke="#543622" stroke-width="1.8"/>
+                  <rect x="116" y="88" width="20" height="16" rx="2" fill="#fff4e2" opacity=".35" class="mk-beacon-pulse"/>
                 </g>
-                <text class="mk-z" x="226" y="40" fill="#f2b857">z</text>
-                <text class="mk-z mk-z2" x="242" y="24" fill="#f2b857">Z</text>
-                <g class="mk-bub">
-                  <rect x="4" y="4" width="150" height="30" rx="15" fill="#1d1310ee" stroke="#f2b857" stroke-width="2"/>
-                  <text x="79" y="24" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#fff4e2">Safe &amp; claimed!</text>
+
+                <!-- Claim Banner / Flagpole -->
+                <g>
+                  <rect x="212" y="44" width="4" height="74" rx="1.5" fill="#8a5a36"/>
+                  <circle cx="214" cy="43" r="4" fill="#f2b857"/>
+                  <g class="mk-flag-wave">
+                    <path d="M216 46 H248 L242 56 L248 66 H216 Z" fill="#367a50" stroke="#7dbf8a" stroke-width="1.2"/>
+                    <path d="M225 56 L229 60 L236 52" fill="none" stroke="#fff4e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+
+                <!-- Pixel Golden Shovel planted in Snow -->
+                <g class="mk-shovel-gleam">
+                  <rect x="180" y="74" width="5" height="36" rx="1.5" fill="#8a5a36" transform="rotate(14 182 90)"/>
+                  <rect x="177" y="71" width="11" height="4" rx="1.5" fill="#b8861f" transform="rotate(14 182 73)"/>
+                  <path d="M172 103 L185 106 L182 118 Q177 122 171 116 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1.4"/>
+                </g>
+
+                <!-- Glowing Gold & Glowstone Corner Posts (Left-Click & Right-Click) -->
+                <g>
+                  <!-- Corner 1 (Left) -->
+                  <circle cx="36" cy="114" r="14" fill="#f2b857" opacity=".25" class="mk-beacon-pulse"/>
+                  <rect x="28" y="106" width="16" height="16" rx="3" fill="#f2b857" stroke="#fff4e2" stroke-width="1.8"/>
+                  <rect x="32" y="110" width="8" height="8" rx="1" fill="#fff4e2" opacity=".65"/>
+
+                  <!-- Corner 2 (Right) -->
+                  <circle cx="284" cy="114" r="14" fill="#a5c9d9" opacity=".25" class="mk-beacon-pulse"/>
+                  <rect x="276" y="106" width="16" height="16" rx="3" fill="#f2b857" stroke="#a5c9d9" stroke-width="1.8"/>
+                  <rect x="280" y="110" width="8" height="8" rx="1" fill="#fff4e2" opacity=".65"/>
+                </g>
+
+                <!-- Status Banner Pill at Top -->
+                <g id="claim-status-pill">
+                  <rect x="86" y="16" width="148" height="22" rx="11" fill="#140d0ae6" stroke="#7dbf8a" stroke-width="1.4"/>
+                  <text id="claim-status-text" x="160" y="30" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#7dbf8a">🛡️ CLAIM PROTECTED</text>
                 </g>
               </svg>
             </div>
             <button
-              id="cst"
+              id="claim-inspect-btn"
               type="button"
-              class="relative z-10 mt-3 px-4 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-all"
-              title="Change the cat's outfit"
-              aria-label="Change the cat's outfit"
+              class="relative z-10 mt-3 px-4 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-all inline-flex items-center gap-1.5"
+              title="Inspect claim boundary"
+              aria-label="Inspect claim boundary"
             >
-              🐱 Change outfit: <span id="cst-label">🪓 Builder</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" aria-hidden="true"><rect x="11" y="1" width="3" height="3" fill="#f2b857"/><rect x="10" y="3" width="2" height="2" fill="#8a5a36"/><rect x="8" y="5" width="2" height="2" fill="#8a5a36"/><rect x="6" y="7" width="2" height="2" fill="#8a5a36"/><path d="M2 10 L6 8 L8 10 L6 14 L2 14 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1"/></svg> Inspect claim: <span id="claim-mode-label" class="text-pine">Protected</span>
             </button>
           </div>
         </div>
@@ -749,7 +751,7 @@
       <section id="making-claim" class="scroll-mt-28">
         <div class="text-center max-w-2xl mx-auto mb-9">
           <span class="font-display italic text-lg text-ice">Step-by-Step</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🪓 Making a Claim</h2>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0 inline-flex items-center justify-center gap-2.5"><svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 16 16" aria-hidden="true"><rect x="11" y="1" width="3" height="3" fill="#f2b857"/><rect x="10" y="3" width="2" height="2" fill="#8a5a36"/><rect x="8" y="5" width="2" height="2" fill="#8a5a36"/><rect x="6" y="7" width="2" height="2" fill="#8a5a36"/><path d="M2 10 L6 8 L8 10 L6 14 L2 14 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1"/></svg> Making a Claim</h2>
           <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Protect your house, chests, and farms in three quick steps.</p>
         </div>
 
@@ -786,17 +788,6 @@
               Run <button type="button" onclick="copyText('/claim', 'Copied /claim')" class="font-mono text-pine bg-pine/10 px-1.5 py-0.5 rounded hover:bg-pine/20 transition-colors">/claim</button> to confirm and lock in your protected territory.
             </p>
           </div>
-        </div>
-
-        <!-- Claim Blocks & Rank Bonus Callout Strip -->
-        <div class="mk-glass-card rounded-2xl px-5 py-4 border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
-          <div class="flex items-center gap-3 text-slate-200">
-            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
-            <span><strong class="text-white">1 Claim Block = 1×1 surface block</strong> (protection stretches vertically from bedrock to build limit).</span>
-          </div>
-          <a href="../gameplay/rankup" class="inline-flex items-center gap-1.5 text-xs font-semibold text-pine hover:underline shrink-0">
-            <span>🎁 Earn Claim Blocks in Rankup Guide →</span>
-          </a>
         </div>
       </section>
 
@@ -916,9 +907,9 @@
           <div>
             <span class="font-display italic text-lg text-pine">Command Reference</span>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">📜 Managing Trust &amp; Claims</h2>
-            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Click any command to copy it instantly, or type a friend's name below to generate ready-to-paste trust commands.</p>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">All 23 GriefPrevention player commands with short aliases. Click any command to copy it instantly, or enter a friend's name below.</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">10 Commands</span>
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">23 Player Commands</span>
         </div>
 
         <!-- Interactive Quick Trust Builder + Search Filter Bar -->
@@ -937,8 +928,9 @@
             </div>
             <div class="flex flex-wrap items-center gap-2" id="quick-player-cmds">
               <button type="button" data-player-cmd="/trust" class="px-3 py-1.5 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-all">📋 /trust &lt;player&gt;</button>
+              <button type="button" data-player-cmd="/containertrust" class="px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-all">📋 /containertrust &lt;player&gt;</button>
+              <button type="button" data-player-cmd="/accesstrust" class="px-3 py-1.5 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 font-mono text-xs font-bold text-ice transition-all">📋 /accesstrust &lt;player&gt;</button>
               <button type="button" data-player-cmd="/untrust" class="px-3 py-1.5 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 font-mono text-xs font-bold text-crimson transition-all">📋 /untrust &lt;player&gt;</button>
-              <button type="button" data-player-cmd="/givepet" class="px-3 py-1.5 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 font-mono text-xs font-bold text-ice transition-all">📋 /givepet &lt;player&gt;</button>
             </div>
           </div>
 
@@ -948,7 +940,7 @@
               <input
                 id="cmd-search"
                 type="search"
-                placeholder="🔍 Filter commands or effects (e.g. trust, abandon, pet, explosions)…"
+                placeholder="🔍 Filter commands, aliases, or effects (e.g. /t, /ct, subdivide, claimblocks, trapped)…"
                 aria-label="Filter claim commands"
                 class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
               >
@@ -964,10 +956,11 @@
             </div>
 
             <div class="flex flex-wrap gap-1.5" id="cmd-cats" aria-label="Filter commands by category">
-              <button type="button" data-cmd-cat="All" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold">✨ All (10)</button>
-              <button type="button" data-cmd-cat="Trust" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🤝 Trust (4)</button>
-              <button type="button" data-cmd-cat="Manage" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🗺️ Manage (4)</button>
-              <button type="button" data-cmd-cat="Safety" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🛡️ Safety &amp; Pets (2)</button>
+              <button type="button" data-cmd-cat="All" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold">✨ All (23)</button>
+              <button type="button" data-cmd-cat="Trust" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🤝 Trust (7)</button>
+              <button type="button" data-cmd-cat="Claims" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🗺️ Claims &amp; Modes (6)</button>
+              <button type="button" data-cmd-cat="Blocks" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🧱 Claim Blocks (2)</button>
+              <button type="button" data-cmd-cat="Utility" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🛡️ Utility &amp; Chat (8)</button>
             </div>
           </div>
         </div>
@@ -978,7 +971,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  <th class="py-3.5 px-5">Command</th>
+                  <th class="py-3.5 px-5">Command &amp; Alias</th>
                   <th class="py-3.5 px-4">Effect</th>
                   <th class="py-3.5 px-4 hidden sm:table-cell">Category</th>
                   <th class="py-3.5 px-5 text-right">Action</th>
@@ -1011,7 +1004,7 @@
         <div class="grid gap-3 max-w-4xl mx-auto">
           <details class="mk-faq-item mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 transition-colors">
             <summary class="font-display font-bold text-white text-base sm:text-lg cursor-pointer flex items-center justify-between gap-3">
-              <span>🪓 How do I create or resize a claim?</span>
+              <span class="inline-flex items-center gap-2"><svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" aria-hidden="true"><rect x="11" y="1" width="3" height="3" fill="#f2b857"/><rect x="10" y="3" width="2" height="2" fill="#8a5a36"/><rect x="8" y="5" width="2" height="2" fill="#8a5a36"/><rect x="6" y="7" width="2" height="2" fill="#8a5a36"/><path d="M2 10 L6 8 L8 10 L6 14 L2 14 Z" fill="#f2b857" stroke="#fff4e2" stroke-width="1"/></svg> How do I create or resize a claim?</span>
             </summary>
             <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
               Hold a <b class="text-white">Golden Shovel</b>, left-click one corner of the area you want to protect, then right-click the diagonally opposite corner and run <code class="px-1.5 py-0.5 rounded bg-night-950 border border-gold/25 font-mono text-xs text-pine">/claim</code>. To resize an existing claim, right-click an existing glowing gold corner block with your Golden Shovel and right-click the new corner position.
@@ -1069,78 +1062,199 @@
   const $ = id => document.getElementById(id);
 
   // =========================================================================
-  // 1. EXACT LAND CLAIM COMMANDS DATA (ALL 10 COMMANDS PRESERVED VERBATIM)
+  // 1. ALL 23 GRIEFPREVENTION PLAYER COMMANDS (WITH ALIASES)
   // =========================================================================
   const COMMANDS = [
-    {
-      cmd: "/abandonclaim",
-      copy: "/abandonclaim",
-      effect: "Abandon the claim you are currently standing in",
-      cat: "Manage",
-      tone: "crimson"
-    },
-    {
-      cmd: "/abandonallclaims",
-      copy: "/abandonallclaims",
-      effect: "Abandon all of your claims",
-      cat: "Manage",
-      tone: "crimson"
-    },
-    {
-      cmd: "/claimexplosions",
-      copy: "/claimexplosions",
-      effect: "Toggle explosions inside your claim",
-      cat: "Safety",
-      tone: "gold"
-    },
-    {
-      cmd: "/claimlist",
-      copy: "/claimlist",
-      effect: "View all your claims",
-      cat: "Manage",
-      tone: "ice"
-    },
-    {
-      cmd: "/givepet <player>",
-      copy: "/givepet ",
-      effect: "Give a tamed pet to another player",
-      cat: "Safety",
-      tone: "ice"
-    },
-    {
-      cmd: "/subdivideclaims",
-      copy: "/subdivideclaims",
-      effect: "Create a subdivision within your claim",
-      cat: "Manage",
-      tone: "gold"
-    },
+    // Trust Commands (7)
     {
       cmd: "/trust <player/public>",
+      alias: "/t",
       copy: "/trust ",
-      effect: "Allow a player to build in your claim",
+      effect: "Gives another player permission to edit in your claim",
       cat: "Trust",
       tone: "pine"
     },
     {
-      cmd: "/trustlist",
-      copy: "/trustlist",
-      effect: "View players who have access to your claim",
+      cmd: "/untrust <player>",
+      alias: "/ut",
+      copy: "/untrust ",
+      effect: "Revokes any permissions granted to a player in your claim",
+      cat: "Trust",
+      tone: "crimson"
+    },
+    {
+      cmd: "/accesstrust <player>",
+      alias: "/at",
+      copy: "/accesstrust ",
+      effect: "Gives a player permission to use your buttons, levers, and beds",
       cat: "Trust",
       tone: "ice"
     },
     {
-      cmd: "/untrust <player>",
-      copy: "/untrust ",
-      effect: "Revoke a player's access to your claim",
+      cmd: "/containertrust <player>",
+      alias: "/ct",
+      copy: "/containertrust ",
+      effect: "Gives a player permission to use your buttons, levers, beds, crafting gear, containers, and animals",
       cat: "Trust",
-      tone: "crimson"
+      tone: "gold"
+    },
+    {
+      cmd: "/permissiontrust <player>",
+      alias: "/pt",
+      copy: "/permissiontrust ",
+      effect: "Grants a player permission to share their permission level with others",
+      cat: "Trust",
+      tone: "gold"
+    },
+    {
+      cmd: "/trustlist",
+      alias: "",
+      copy: "/trustlist",
+      effect: "Lists the permissions for the claim you're standing in",
+      cat: "Trust",
+      tone: "ice"
     },
     {
       cmd: "/untrust all",
+      alias: "",
       copy: "/untrust all",
-      effect: "Revoke all players' access to your claim",
+      effect: "Removes all permissions for all players in your claim",
       cat: "Trust",
       tone: "crimson"
+    },
+
+    // Claims & Shovel Modes (6)
+    {
+      cmd: "/abandonclaim",
+      alias: "",
+      copy: "/abandonclaim",
+      effect: "Deletes the claim you're standing in",
+      cat: "Claims",
+      tone: "crimson"
+    },
+    {
+      cmd: "/abandonallclaims",
+      alias: "",
+      copy: "/abandonallclaims",
+      effect: "Deletes all of your claims",
+      cat: "Claims",
+      tone: "crimson"
+    },
+    {
+      cmd: "/claimslist",
+      alias: "",
+      copy: "/claimslist",
+      effect: "Lists your claims and claim block details",
+      cat: "Claims",
+      tone: "ice"
+    },
+    {
+      cmd: "/subdivideclaims",
+      alias: "/sc",
+      copy: "/subdivideclaims",
+      effect: "Switches your shovel to subdivision mode, so you can subdivide your claims",
+      cat: "Claims",
+      tone: "gold"
+    },
+    {
+      cmd: "/restrictsubclaim",
+      alias: "/rsc",
+      copy: "/restrictsubclaim",
+      effect: "Restricts a subclaim, so that it inherits no permissions from the parent claim",
+      cat: "Claims",
+      tone: "gold"
+    },
+    {
+      cmd: "/basicclaims",
+      alias: "/bc",
+      copy: "/basicclaims",
+      effect: "Puts your shovel back in basic claims mode",
+      cat: "Claims",
+      tone: "pine"
+    },
+
+    // Claim Blocks Economy (2)
+    {
+      cmd: "/buyclaimblocks <amount>",
+      alias: "/buyclaim",
+      copy: "/buyclaimblocks ",
+      effect: "Converts server money to claim blocks",
+      cat: "Blocks",
+      tone: "pine"
+    },
+    {
+      cmd: "/sellclaimblocks <amount>",
+      alias: "/sellclaim",
+      copy: "/sellclaimblocks ",
+      effect: "Converts claim blocks to server money",
+      cat: "Blocks",
+      tone: "gold"
+    },
+
+    // Utility, Safety & Chat (8)
+    {
+      cmd: "/claimexplosions",
+      alias: "",
+      copy: "/claimexplosions",
+      effect: "Toggles if explosions are allowed in the claim",
+      cat: "Utility",
+      tone: "gold"
+    },
+    {
+      cmd: "/givepet <player>",
+      alias: "",
+      copy: "/givepet ",
+      effect: "Gives away a tamed animal to another player",
+      cat: "Utility",
+      tone: "ice"
+    },
+    {
+      cmd: "/trapped",
+      alias: "",
+      copy: "/trapped",
+      effect: "Gets you out of a land claim you're trapped inside",
+      cat: "Utility",
+      tone: "pine"
+    },
+    {
+      cmd: "/unlockdrops",
+      alias: "",
+      copy: "/unlockdrops",
+      effect: "Allows other players to pick up items you dropped when you died",
+      cat: "Utility",
+      tone: "ice"
+    },
+    {
+      cmd: "/siege <player>",
+      alias: "",
+      copy: "/siege ",
+      effect: "Besieges a player (disabled by default)",
+      cat: "Utility",
+      tone: "crimson"
+    },
+    {
+      cmd: "/ignoreplayer <player>",
+      alias: "/ignore",
+      copy: "/ignoreplayer ",
+      effect: "Ignores a target player's chat messages",
+      cat: "Utility",
+      tone: "crimson"
+    },
+    {
+      cmd: "/unignoreplayer <player>",
+      alias: "/unignore",
+      copy: "/unignoreplayer ",
+      effect: "Un-ignores a target player's chat messages",
+      cat: "Utility",
+      tone: "pine"
+    },
+    {
+      cmd: "/ignoredplayerlist",
+      alias: "/ignorelist",
+      copy: "/ignoredplayerlist",
+      effect: "Lists all players currently ignored",
+      cat: "Utility",
+      tone: "ice"
     }
   ];
 
@@ -1195,7 +1309,6 @@
   window.copyText = copyText;
 
   document.addEventListener("mousemove", e => {
-    if (document.documentElement.classList.contains("calm")) return;
     const card = e.target.closest(".mk-sheen-card");
     if (!card) return;
     const r = card.getBoundingClientRect();
@@ -1272,7 +1385,10 @@
     const filtered = COMMANDS.filter(item => {
       if (curCmdCat !== "All" && item.cat !== curCmdCat) return false;
       if (!q) return true;
-      return item.cmd.toLowerCase().includes(q) || item.effect.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+      return item.cmd.toLowerCase().includes(q) ||
+        (item.alias && item.alias.toLowerCase().includes(q)) ||
+        item.effect.toLowerCase().includes(q) ||
+        item.cat.toLowerCase().includes(q);
     });
 
     const tbody = $("cmd-tbody");
@@ -1284,7 +1400,10 @@
     tbody.innerHTML = filtered.map(item => `
       <tr class="hover:bg-gold/5 transition-colors group">
         <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap">
-          <code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">${esc(item.cmd)}</code>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">${esc(item.cmd)}</code>
+            ${item.alias ? `<span class="px-2 py-0.5 rounded-md bg-night-900 border border-gold/20 text-[11px] font-semibold text-slate-300" title="Short alias">${esc(item.alias)}</span>` : ""}
+          </div>
         </td>
         <td class="py-3.5 px-4 text-slate-200">${esc(item.effect)}</td>
         <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap">
@@ -1331,19 +1450,17 @@
   });
 
   // =========================================================================
-  // 5. INTERACTIVE CLAIM-KEEPER CAT & SOOTHING AUDIO
+  // 5. INTERACTIVE PROTECTED CLAIM HOMESTEAD & SOOTHING AUDIO
   // =========================================================================
   (() => {
-    const c = $("cat"), w = $("cw"), t = c.querySelector(".mk-bub text"), rc = c.querySelector(".mk-bub rect");
-    const M = [
-      "Safe & claimed!",
-      "Don't forget /claim!",
-      "Golden Shovel ready!",
-      "Two opposite corners!",
-      "Trust only good friends!",
-      "Cozy borders, safe loot!"
+    const scene = $("claim-scene"), w = $("cw"), btn = $("claim-inspect-btn");
+    const statusTxt = $("claim-status-text"), modeLbl = $("claim-mode-label");
+    const STATES = [
+      { label: "Protected", banner: "🛡️ CLAIM PROTECTED", msg: "Land claim active — griefing & unwanted edits blocked!" },
+      { label: "2 Corners", banner: "✨ 2 CORNERS MARKED", msg: "Left-click Corner 1, right-click Corner 2, then run /claim." },
+      { label: "Trusted",   banner: "🤝 TRUST LIST READY", msg: "Use /trust <player> to let friends build inside your borders." }
     ];
-    let i = 0, tm, ac, mst;
+    let idx = 0, ac, mst;
     const rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
     let off = false;
     try { off = localStorage.getItem("mk-sound") === "0"; } catch (e) {}
@@ -1351,82 +1468,54 @@
     function bus() {
       if (!mst) {
         mst = ac.createGain();
-        mst.gain.value = .68;
+        mst.gain.value = .62;
         const dl = ac.createDelay(), fb = ac.createGain(), wt = ac.createGain();
-        dl.delayTime.value = .26; fb.gain.value = .3; wt.gain.value = .32;
+        dl.delayTime.value = .24; fb.gain.value = .26; wt.gain.value = .28;
         mst.connect(ac.destination); mst.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wt); wt.connect(ac.destination);
       }
       return mst;
     }
 
-    function meow(shocked = false) {
+    function playChime(step) {
       if (off) return;
       try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)();
         if (ac.state === "suspended") ac.resume();
-        const out = bus(), t0 = ac.currentTime, j = 1 + (Math.random() * .05 - .025);
-        const tone = (at, freq, dur, vol, glide = 1) => {
-          const s0 = t0 + at, o = ac.createOscillator(), o2 = ac.createOscillator(), h = ac.createGain(), f = ac.createBiquadFilter(), g = ac.createGain();
-          o.type = o2.type = "sine"; f.type = "lowpass"; f.frequency.value = 650; f.Q.value = .3; h.gain.value = .16;
-          o.frequency.setValueAtTime(freq * j, s0); o2.frequency.setValueAtTime(freq * 2 * j, s0);
-          o.frequency.exponentialRampToValueAtTime(freq * j * glide, s0 + dur);
-          o2.frequency.exponentialRampToValueAtTime(freq * 2 * j * glide, s0 + dur);
-          g.gain.setValueAtTime(0.0001, s0); g.gain.linearRampToValueAtTime(vol, s0 + dur * .38); g.gain.exponentialRampToValueAtTime(.0005, s0 + dur);
-          o.connect(f); o2.connect(h); h.connect(f); f.connect(g); g.connect(out);
-          [o, o2].forEach(x => { x.start(s0); x.stop(s0 + dur + .05); });
-        };
-        const purr = (at, dur, vol) => {
-          const s0 = t0 + at, o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), f = ac.createBiquadFilter(), g = ac.createGain();
-          o.type = "triangle"; o.frequency.value = 58; f.type = "lowpass"; f.frequency.value = 240;
-          l.frequency.value = 21; lg.gain.value = vol * .5; l.connect(lg); lg.connect(g.gain);
-          g.gain.setValueAtTime(0.0001, s0); g.gain.linearRampToValueAtTime(vol, s0 + dur * .3); g.gain.linearRampToValueAtTime(0.0001, s0 + dur);
-          o.connect(f); f.connect(g); g.connect(out);
-          [o, l].forEach(x => { x.start(s0); x.stop(s0 + dur + .05); });
-        };
-        if (shocked) { tone(0, 262, .28, .05, .8); return; }
-        switch (c.dataset.cs) {
-          case "scarf": tone(0, 196, .8, .09, .98); tone(.38, 165, 1, .08, .97); purr(.1, 1.1, .02); break;
-          case "crown": [196, 247, 294].forEach((n, k) => tone(k * .26, n, .9, .07)); purr(.1, 1.2, .015); break;
-          case "santa": tone(0, 220, 1, .09, 1.04); purr(.15, 1, .022); break;
-          default: tone(0, 175, 1.1, .09, .97); purr(0, 1.2, .025);
-        }
+        const out = bus(), t0 = ac.currentTime;
+        const notes = [[220, 277.18], [246.94, 329.63], [261.63, 329.63]][step % 3];
+        notes.forEach((freq, k) => {
+          const s0 = t0 + k * 0.09, o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(freq, s0);
+          g.gain.setValueAtTime(0.0001, s0);
+          g.gain.linearRampToValueAtTime(0.08, s0 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0005, s0 + 0.45);
+          o.connect(g); g.connect(out);
+          o.start(s0); o.stop(s0 + 0.5);
+        });
       } catch (e) {}
     }
 
-    function fitBubble() {
-      try {
-        const width = t.getComputedTextLength() + 30;
-        rc.setAttribute("x", 4);
-        rc.setAttribute("width", width);
-        t.setAttribute("x", 4 + width / 2);
-      } catch (e) {}
-    }
-
-    function pet(msg, shocked = false) {
-      if (typeof msg !== "string") meow(shocked);
-      t.textContent = typeof msg === "string" ? msg : M[i++ % M.length];
-      fitBubble();
-      c.classList.add("awake");
-      c.classList.toggle("shocked", shocked);
-      if (!rm && !shocked && !document.documentElement.classList.contains("calm")) {
+    function cycleClaimPreview() {
+      idx = (idx + 1) % STATES.length;
+      const st = STATES[idx];
+      statusTxt.textContent = st.banner;
+      modeLbl.textContent = st.label;
+      playChime(idx);
+      showToast(st.msg);
+      if (!rm) {
+        const icons = ["🛡️", "🪙", "✨"];
         for (let k = 0; k < 3; k++) {
           const h = document.createElement("span");
-          h.className = "mk-heart";
-          const em = (window.mkEM && window.mkEM[c.dataset.cs]) || ["🪓", "✨"];
-          h.textContent = em[Math.floor(Math.random() * em.length)];
-          h.style.left = (50 + Math.random() * 30) + "%";
-          h.style.top = (25 + Math.random() * 15) + "%";
-          h.style.animationDelay = (k * 120) + "ms";
+          h.className = "mk-sparkle-pop";
+          h.textContent = icons[(idx + k) % icons.length];
+          h.style.left = (25 + k * 25) + "%";
+          h.style.top = "38%";
+          h.style.animationDelay = (k * 100) + "ms";
           w.appendChild(h);
-          setTimeout(() => h.remove(), 1700);
+          setTimeout(() => h.remove(), 1500);
         }
       }
-      clearTimeout(tm);
-      tm = setTimeout(() => {
-        c.classList.remove("awake", "shocked");
-        $("eyeL").style.transform = "";
-        $("eyeR").style.transform = "";
-      }, 3500);
     }
 
     const sn = $("sn");
@@ -1440,57 +1529,21 @@
       off = !off;
       try { localStorage.setItem("mk-sound", off ? "0" : "1"); } catch (e) {}
       updateSoundBtn();
-      if (!off) meow();
+      if (!off) playChime(idx);
     };
 
-    window.mkMeow = meow;
-    window.catSay = pet;
-
-    $("c-tail").addEventListener("click", e => { e.stopPropagation(); pet("Hey! Not the tail!", true); });
-    c.addEventListener("click", () => pet());
-    c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pet(); } });
-
-    const el = $("eyeL"), er = $("eyeR");
-    document.addEventListener("mousemove", e => {
-      if (!c.classList.contains("awake") || c.classList.contains("shocked")) return;
-      const r = c.getBoundingClientRect();
-      const dx = (e.clientX - (r.left + r.width * 0.6)) / 80;
-      const dy = (e.clientY - (r.top + r.height * 0.5)) / 80;
-      const ax = Math.max(-3, Math.min(3, dx));
-      const ay = Math.max(-3, Math.min(1.5, dy));
-      el.style.transform = `translate(${ax}px,${ay}px)`;
-      er.style.transform = `translate(${ax}px,${ay}px)`;
-    });
-  })();
-
-  // Outfit Switcher
-  (() => {
-    const c = $("cat"), btn = $("cst"), lbl = $("cst-label");
-    const labels = { builder: "🪓 Builder", santa: "🎅 Festive", crown: "👑 Land Baron", scarf: "🧣 Forester" };
-    const order = Object.keys(labels);
-    const msgs = { builder: "Golden shovel ready!", santa: "Ho ho, safe builds!", crown: "Royal territory!", scarf: "Cozy pine borders!" };
-    window.mkEM = { builder: ["🪓", "✨"], santa: ["🎅", "❄️"], crown: ["👑", "✨"], scarf: ["🧣", "❄️"] };
-
-    try {
-      const saved = localStorage.getItem("mk-claim-cs");
-      if (order.includes(saved)) {
-        c.dataset.cs = saved;
-        lbl.textContent = labels[saved];
+    scene.addEventListener("click", cycleClaimPreview);
+    scene.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        cycleClaimPreview();
       }
-    } catch (e) {}
-
-    btn.onclick = () => {
-      const next = order[(order.indexOf(c.dataset.cs) + 1) % order.length];
-      c.dataset.cs = next;
-      lbl.textContent = labels[next];
-      try { localStorage.setItem("mk-claim-cs", next); } catch (e) {}
-      if (window.catSay) window.catSay(msgs[next]);
-      if (window.mkMeow) window.mkMeow();
-    };
+    });
+    btn.onclick = cycleClaimPreview;
   })();
 
   // =========================================================================
-  // 6. SNOWFALL, CALM MODE, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
+  // 6. SNOWFALL, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
   // =========================================================================
   const snowCanvas = $("snow-canvas");
   const snowCtx = snowCanvas.getContext("2d");
@@ -1513,7 +1566,7 @@
   }
 
   function animateSnow() {
-    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (!snowEnabled) return;
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
@@ -1534,7 +1587,7 @@
     snowEnabled = on;
     $("snow-toggle").setAttribute("aria-pressed", String(on));
     $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
-    if (on && !document.documentElement.classList.contains("calm")) {
+    if (on) {
       snowCanvas.style.display = "block";
       cancelAnimationFrame(snowAnimId);
       animateSnow();
@@ -1546,32 +1599,6 @@
   }
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
   window.addEventListener("resize", resizeSnow);
-
-  // Calm Mode
-  const calmBtn = $("calm");
-  function updateCalmUI() {
-    const on = document.documentElement.classList.contains("calm");
-    calmBtn.setAttribute("aria-pressed", String(on));
-    $("calm-ico").textContent = on ? "🌿" : "🍃";
-    $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
-    if (on) {
-      cancelAnimationFrame(snowAnimId);
-    } else if (snowEnabled) {
-      snowCanvas.style.display = "block";
-      animateSnow();
-    }
-  }
-  try {
-    const c = localStorage.getItem("mk-calm");
-    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
-      document.documentElement.classList.add("calm");
-    }
-  } catch (e) {}
-  calmBtn.onclick = () => {
-    document.documentElement.classList.toggle("calm");
-    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
-    updateCalmUI();
-  };
 
   // Settings Popover
   const setBtn = $("set-btn"), setMenu = $("set-menu");
@@ -1714,11 +1741,10 @@
     renderCommands();
     initScrollSpy();
     resizeSnow();
-    updateCalmUI();
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setSnow(false);
-    } else if (!document.documentElement.classList.contains("calm")) {
+    } else {
       animateSnow();
     }
   }
