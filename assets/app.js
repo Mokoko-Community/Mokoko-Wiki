@@ -145,94 +145,9 @@
     catch(e){ return false; }
   }
 
-  // ---- Welcome-page loading screen ------------------------------------------
-  // Only index.html includes #pageLoader. It covers the first paint (and the
-  // page-entrance animations underneath), then fades away once the document
-  // and fonts are ready. With reduced motion, CSS hides it immediately.
-  function setupPageLoader(){
-    var loader = document.getElementById('pageLoader');
-    if(!loader || loader.classList.contains('is-done')) return;
-    if(prefersReducedMotion()){
-      loader.classList.add('is-done');
-      return;
-    }
-
-    var progressBar = loader.querySelector('[data-loader-progress]');
-    var progressCount = loader.querySelector('[data-loader-count]');
-    var started = performance.now();
-    var minTime = 520;
-    var loaded = document.readyState === 'complete';
-    var fontsDone = false;
-    var finished = false;
-
-    document.body.classList.add('is-loading');
-
-    function setProgress(value){
-      var pct = Math.max(0, Math.min(100, Math.round(value * 100)));
-      if(progressBar) progressBar.style.transform = 'scaleX(' + (pct / 100) + ')';
-      if(progressCount) progressCount.textContent = ('00' + pct).slice(-3);
-    }
-
-    function finish(force){
-      if(finished) return;
-
-      var elapsed = performance.now() - started;
-      if(!force && elapsed < minTime){
-        window.setTimeout(function(){ finish(false); }, minTime - elapsed);
-        return;
-      }
-      if(!force && (!loaded || !fontsDone)) return;
-
-      finished = true;
-      setProgress(1);
-      document.body.classList.remove('is-loading');
-      if(!location.hash){
-        try{ window.scrollTo(0, 0); }catch(e){}
-      }
-      loader.classList.add('is-done');
-      loader.setAttribute('aria-hidden', 'true');
-      window.setTimeout(function(){ loader.setAttribute('hidden', ''); }, 1100);
-    }
-
-    function tick(){
-      if(finished) return;
-      var elapsed = performance.now() - started;
-      var timeProgress = Math.min(elapsed / minTime, 1);
-      var value = Math.min(0.94, 0.05 + timeProgress * 0.89);
-
-      if(elapsed >= minTime && loaded && fontsDone){
-        setProgress(1);
-        finish(false);
-        return;
-      }
-      setProgress(value);
-      window.requestAnimationFrame(tick);
-    }
-
-    if(document.fonts && document.fonts.ready){
-      document.fonts.ready.then(function(){ fontsDone = true; finish(false); },
-        function(){ fontsDone = true; finish(false); });
-    }else{
-      fontsDone = true;
-    }
-
-    if(loaded){
-      finish(false);
-    }else{
-      window.addEventListener('load', function(){ loaded = true; finish(false); }, { once: true });
-    }
-
-    setProgress(0.04);
-    window.requestAnimationFrame(tick);
-    // Never leave the welcome page behind a curtain if a font or asset stalls.
-    window.setTimeout(function(){ finish(true); }, 3200);
-  }
-
   setupSnowfall();
   setupVisibilityPause();
   setupSnowEasterEgg();
-
-  setupPageLoader();
 
   // Solidify the topbar once the page moves so the home hero stays cinematic.
   function syncScrolled(){
