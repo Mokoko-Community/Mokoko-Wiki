@@ -1,0 +1,3 @@
+# Keep the retired welcome page URL pointed at the current homepage.
+/getting-started/welcome.html /
+/getting-started/welcome /
