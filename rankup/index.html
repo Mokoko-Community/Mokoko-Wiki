@@ -1,32 +1,407 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Rankup Guide · Mokoko! Community Wiki</title>
-<meta name="description" content="How to rank up on the Mokoko Minecraft server, the 15-rank ladder, rank-up costs and the rewards waiting at every milestone.">
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Rankup Guide · Mokoko! Community Wiki</title>
+  <meta name="description" content="Explore all 15 Mokoko Minecraft server ranks (I–XV), requirements, Claim Blocks and crate key rewards, Claim Fly, /color chat colors, and cost calculator.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO RANKUP GUIDE — COCOA & CANDLELIGHT UI
+       Scoped under .mk-ranks so ../assets/shell.js & style.css
+       control the topbar, sidebar, and page navigation cleanly.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-ranks,
+    .mk-ranks *,
+    .mk-ranks *::before,
+    .mk-ranks *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-ranks button,
+    .mk-ranks input,
+    .mk-ranks select {
+      font-family: inherit;
+    }
+
+    .mk-ranks button {
+      cursor: pointer;
+    }
+
+    .mk-ranks h1,
+    .mk-ranks h2,
+    .mk-ranks h3,
+    .mk-ranks .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    /* Reset default wiki h1/h2/h3/p top margins inside custom sections */
+    .mk-ranks h1,
+    .mk-ranks h2,
+    .mk-ranks h3,
+    .mk-ranks p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar (sits cleanly below #topbarSlot) */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Jump Bar Link & High-Contrast Active Highlight */
+    .mk-ranks .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-ranks .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-ranks .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-ranks .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Cards */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Minimalist Frost Divider */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 4rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 5rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Pixel Holiday Tree */
+    .mk-tree { position: relative; overflow: visible; width: 100%; max-width: 390px; shape-rendering: crispEdges; }
+    .mk-orn { animation: mkGlow 5s infinite ease-in-out; }
+    .mk-orn:nth-of-type(2n) { animation-delay: -2s; }
+    .mk-orn:nth-of-type(3n) { animation-delay: -3.5s; }
+    .mk-star { opacity: .82; }
+    .mk-tree-wrap { position: relative; width: 100%; max-width: 390px; }
+    .mk-tree-glow {
+      position: absolute !important;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 0;
+      transform: scale(1.12);
+      filter: blur(24px);
+      opacity: .2;
+      -webkit-mask-image: linear-gradient(to top, #000 25%, rgba(0, 0, 0, .3) 65%, transparent 92%);
+      mask-image: linear-gradient(to top, #000 25%, rgba(0, 0, 0, .3) 65%, transparent 92%);
+      animation: mkTreeBreath 6s ease-in-out infinite;
+    }
+    .mk-tree-glow rect { fill: #ffcf4a !important; animation: none !important; }
+    @keyframes mkTreeBreath {
+      0%, 100% { opacity: .14; filter: blur(20px); }
+      50% { opacity: .22; filter: blur(28px); }
+    }
+    .mk-tree:not(.mk-tree-glow) { z-index: 1; }
+
+    /* Hero Title Glow */
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .35)) drop-shadow(0 0 26px rgba(224, 99, 107, .2)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .6)) drop-shadow(0 0 40px rgba(224, 99, 107, .35)); }
+    }
+
+    /* Live Minecraft Chat Box */
+    .mk-chat-box {
+      background: rgba(16, 10, 8, .92);
+      border: 1px solid rgba(242, 184, 87, .22);
+      text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, .9);
+    }
+    .mk-text-gradient-holiday {
+      background: linear-gradient(95deg, #ff7a85, #ffe3a6 20%, #ffc857 38%, #9be8a6 60%, #fff4e2 78%, #ff7a85);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none !important;
+      filter: drop-shadow(0 0 6px rgba(255, 200, 87, .45));
+      animation: mkChatShimmer 7s linear infinite;
+    }
+    @keyframes mkChatShimmer { to { background-position: -220% 0; } }
+
+    /* Interactive Claim Fly Scene */
+    .mk-fly-player { transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+    #fly-scene.fly-on .mk-fly-player { transform: translate(-50%, -92px); }
+    #fly-scene.fly-on .mk-fly-bob { animation: mkFlyBob 3s ease-in-out infinite; }
+    @keyframes mkFlyBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Center a lone last card (e.g. Elytra Flight) in the Player Guide grid */
+    @media (min-width: 1024px) {
+      #guide-cards-grid > :last-child:nth-child(3n+1):not(.col-span-full) { grid-column: 2; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #guide-cards-grid > :last-child:nth-child(odd):not(.col-span-full) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .5rem); }
+    }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-garland,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb,
+    .calm .mk-orn,
+    .calm .mk-tree-glow,
+    .calm .mk-text-gradient-holiday,
+    .calm .mk-fly-bob { animation: none !important; }
+
+    .mk-ranks *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-ranks [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility (when toggled via ../assets/theme.js) */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-ranks .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-ranks .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-ranks .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.95), rgba(246, 237, 224, 0.96));
+      border-color: rgba(166, 114, 28, 0.26);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-ranks .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-ranks .text-slate-200,
+    [data-theme="light"] .mk-ranks .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-ranks .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-ranks .bg-night-950,
+    [data-theme="light"] .mk-ranks .bg-night-950\/60,
+    [data-theme="light"] .mk-ranks .bg-night-950\/65,
+    [data-theme="light"] .mk-ranks .bg-night-950\/70,
+    [data-theme="light"] .mk-ranks .bg-night-950\/75,
+    [data-theme="light"] .mk-ranks .bg-night-950\/80,
+    [data-theme="light"] .mk-ranks .bg-night-950\/85,
+    [data-theme="light"] .mk-ranks .bg-night-950\/90,
+    [data-theme="light"] .mk-ranks .bg-night-900,
+    [data-theme="light"] .mk-ranks .bg-night-900\/75,
+    [data-theme="light"] .mk-ranks .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-chat-box .text-white {
+      color: #fff4e2 !important;
+    }
+    [data-theme="light"] .mk-chat-box .text-slate-200 {
+      color: #e2d2bb !important;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -36,145 +411,1890 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Rankup · Holiday Edition</div>
-    <h1>Rankup Guide</h1>
-    <p class="lede">Every rank is a gift waiting to be unwrapped. Climb all 15 and unlock crate keys, Claim Fly, an Elytra, and every chat color. Your next reward is closer than you think!</p>
+    <div class="mk-ranks font-sans antialiased selection:bg-ice/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          ❄️ This page needs JavaScript to show the interactive Rank Explorer and calculator. Please enable it and reload.
+        </p>
+      </noscript>
 
-    <div class="stats-strip">
-      <div class="stat"><span class="stat-v">15</span><span class="stat-l">Ranks (I–XV)</span></div>
-      <div class="stat"><span class="stat-v">278h</span><span class="stat-l">Top playtime goal</span></div>
-      <div class="stat"><span class="stat-v">Free</span><span class="stat-l">Rank I to start</span></div>
-      <div class="stat"><span class="stat-v">/rankinfo</span><span class="stat-l">Check progress</span></div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="back-to-top"
+        type="button"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar (Sits cleanly below #topbarSlot) -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#how-to-rank" data-section="how-to-rank" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪜 How to Rank Up</a>
+          <a href="#rank-explorer" data-section="rank-explorer" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎄 Rank Explorer</a>
+          <a href="#overview-table" data-section="overview-table" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📊 Overview</a>
+          <a href="#chat-colors" data-section="chat-colors" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎨 Chat Colors</a>
+          <a href="#claim-fly" data-section="claim-fly" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪽 Claim Fly</a>
+          <a href="#player-guide" data-section="player-guide" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📖 Player Guide</a>
+          <a href="#tips" data-section="tips" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">💡 Tips</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- My Rank Quick Selector -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-pine/15 border border-pine/35 text-xs">
+            <label for="nav-rank-select" class="hidden sm:inline text-pine font-semibold whitespace-nowrap">My Rank</label>
+            <select
+              id="nav-rank-select"
+              onchange="setCurrentRank(Number(this.value))"
+              aria-label="Select your current rank"
+              class="bg-transparent font-mono font-bold text-white focus:outline-none cursor-pointer pr-0.5"
+            ></select>
+          </div>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            onclick="toggleSnow()"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden md:inline">Snow: On</span>
+          </button>
+
+          <!-- Calm Mode Toggle -->
+          <button
+            id="calm-toggle"
+            type="button"
+            onclick="toggleCalm()"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-pine/15 border border-gold/20 text-slate-200 text-xs font-semibold transition-all"
+            title="Toggle Calm Mode (pause animations)"
+            aria-pressed="false"
+          >
+            <span id="calm-ico" aria-hidden="true">🍃</span>
+            <span id="calm-label" class="hidden lg:inline">Calm</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- HERO SECTION                                                        -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-4">
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="30.0" cy="33.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30.0" cy="33.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="75.0" cy="42.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75.0" cy="42.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="120.0" cy="33.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120.0" cy="33.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="180.0" cy="33.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180.0" cy="33.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="225.0" cy="42.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225.0" cy="42.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="270.0" cy="33.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270.0" cy="33.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="330.0" cy="33.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330.0" cy="33.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="375.0" cy="42.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375.0" cy="42.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="420.0" cy="33.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420.0" cy="33.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="480.0" cy="33.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480.0" cy="33.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="525.0" cy="42.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525.0" cy="42.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="570.0" cy="33.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570.0" cy="33.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="630.0" cy="33.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630.0" cy="33.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="675.0" cy="42.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675.0" cy="42.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="720.0" cy="33.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720.0" cy="33.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="780.0" cy="33.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780.0" cy="33.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="825.0" cy="42.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825.0" cy="42.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="870.0" cy="33.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870.0" cy="33.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="930.0" cy="33.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930.0" cy="33.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="975.0" cy="42.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975.0" cy="42.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="1020.0" cy="33.0" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020.0" cy="33.0" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="1080.0" cy="33.0" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080.0" cy="33.0" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123.0" y="31.0" width="4" height="5" fill="#5a4636"/><ellipse cx="1125.0" cy="42.0" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125.0" cy="42.0" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168.0" y="22.0" width="4" height="5" fill="#5a4636"/><ellipse cx="1170.0" cy="33.0" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170.0" cy="33.0" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5 mb-10">
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Gameplay · Holiday Edition</div>
+            <p class="font-display italic text-lg text-gold mb-2">Your cozy climb to Rank XV</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Rankup Guide</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-7">
+              Every rank is a gift waiting to be unwrapped. Climb all 15 and unlock Claim Blocks, crate keys, Claim Fly, an Elytra, and every chat color. Your next reward is closer than you think!
+            </p>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <button type="button" onclick="copyText('play.mokoko.org', 'Java IP copied: play.mokoko.org')" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold font-mono text-xs sm:text-sm font-semibold transition-all">
+                <span class="w-2 h-2 rounded-full bg-pine animate-pulse shrink-0" aria-hidden="true"></span>
+                <span class="text-xs font-sans text-amber-200/80">Java IP</span>
+                <span class="text-white">play.mokoko.org</span>
+                <svg class="w-4 h-4 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+              <button type="button" onclick="copyText('18475', 'Bedrock Port copied: 18475')" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-2xl mk-glass-card mk-no-stitch hover:border-gold/50 text-ice font-mono text-xs sm:text-sm font-semibold transition-all">
+                <span class="w-2 h-2 rounded-full bg-pine animate-pulse shrink-0" aria-hidden="true"></span>
+                <span class="text-xs font-sans text-slate-400">Bedrock</span>
+                <span class="text-white">Port 18475</span>
+                <svg class="w-4 h-4 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Blocky Pixel Christmas Tree with Twinkling Ornaments -->
+          <div class="relative flex justify-center">
+            <div class="mk-tree-wrap">
+              <svg class="mk-tree mk-tree-glow" aria-hidden="true" viewBox="-3 -4 19 22">
+                <rect x="6" y="2" width="1" height="1" fill="#f6efe0"/><rect x="5" y="3" width="1" height="1" fill="#367a50"/><rect x="6" y="3" width="1" height="1" fill="#2d6a45"/><rect x="7" y="3" width="1" height="1" fill="#367a50"/><rect x="4" y="4" width="1" height="1" fill="#f6efe0"/><rect x="6" y="4" width="1" height="1" fill="#367a50"/><rect x="7" y="4" width="1" height="1" fill="#2d6a45"/><rect x="8" y="4" width="1" height="1" fill="#f6efe0"/><rect x="5" y="5" width="1" height="1" fill="#f6efe0"/><rect x="6" y="5" width="1" height="1" fill="#2d6a45"/><rect x="7" y="5" width="1" height="1" fill="#367a50"/><rect x="4" y="6" width="1" height="1" fill="#367a50"/><rect x="5" y="6" width="1" height="1" fill="#2d6a45"/><rect x="6" y="6" width="1" height="1" fill="#367a50"/><rect x="7" y="6" width="1" height="1" fill="#2d6a45"/><rect x="3" y="7" width="1" height="1" fill="#f6efe0"/><rect x="4" y="7" width="1" height="1" fill="#2d6a45"/><rect x="5" y="7" width="1" height="1" fill="#367a50"/><rect x="6" y="7" width="1" height="1" fill="#2d6a45"/><rect x="7" y="7" width="1" height="1" fill="#367a50"/><rect x="8" y="7" width="1" height="1" fill="#2d6a45"/><rect x="9" y="7" width="1" height="1" fill="#f6efe0"/><rect x="4" y="8" width="1" height="1" fill="#367a50"/><rect x="6" y="8" width="1" height="1" fill="#367a50"/><rect x="7" y="8" width="1" height="1" fill="#2d6a45"/><rect x="8" y="8" width="1" height="1" fill="#367a50"/><rect x="3" y="9" width="1" height="1" fill="#367a50"/><rect x="4" y="9" width="1" height="1" fill="#2d6a45"/><rect x="5" y="9" width="1" height="1" fill="#367a50"/><rect x="6" y="9" width="1" height="1" fill="#2d6a45"/><rect x="7" y="9" width="1" height="1" fill="#367a50"/><rect x="9" y="9" width="1" height="1" fill="#367a50"/><rect x="2" y="10" width="1" height="1" fill="#367a50"/><rect x="3" y="10" width="1" height="1" fill="#2d6a45"/><rect x="5" y="10" width="1" height="1" fill="#2d6a45"/><rect x="6" y="10" width="1" height="1" fill="#367a50"/><rect x="8" y="10" width="1" height="1" fill="#367a50"/><rect x="9" y="10" width="1" height="1" fill="#2d6a45"/><rect x="10" y="10" width="1" height="1" fill="#367a50"/><rect x="1" y="11" width="1" height="1" fill="#f6efe0"/><rect x="2" y="11" width="1" height="1" fill="#2d6a45"/><rect x="4" y="11" width="1" height="1" fill="#2d6a45"/><rect x="5" y="11" width="1" height="1" fill="#367a50"/><rect x="6" y="11" width="1" height="1" fill="#2d6a45"/><rect x="7" y="11" width="1" height="1" fill="#367a50"/><rect x="8" y="11" width="1" height="1" fill="#2d6a45"/><rect x="10" y="11" width="1" height="1" fill="#2d6a45"/><rect x="11" y="11" width="1" height="1" fill="#f6efe0"/><rect x="0" y="12" width="1" height="1" fill="#367a50"/><rect x="1" y="12" width="1" height="1" fill="#2d6a45"/><rect x="3" y="12" width="1" height="1" fill="#2d6a45"/><rect x="4" y="12" width="1" height="1" fill="#367a50"/><rect x="5" y="12" width="1" height="1" fill="#2d6a45"/><rect x="7" y="12" width="1" height="1" fill="#2d6a45"/><rect x="8" y="12" width="1" height="1" fill="#367a50"/><rect x="9" y="12" width="1" height="1" fill="#2d6a45"/><rect x="11" y="12" width="1" height="1" fill="#2d6a45"/><rect x="12" y="12" width="1" height="1" fill="#367a50"/><rect class="mk-orn" x="5" y="4" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="8" y="6" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="5" y="8" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="8" y="9" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="4" y="10" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="7" y="10" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="3" y="11" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="9" y="11" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="6" y="12" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="2" y="12" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="10" y="12" width="1" height="1" fill="#e0636b"/><rect x="5" y="13" width="3" height="3" fill="#6b4a32"/>
+              </svg>
+              <svg class="mk-tree" viewBox="-3 -4 19 22" role="img" aria-label="A blocky pixel Christmas tree with twinkling ornaments">
+                <rect x="6" y="2" width="1" height="1" fill="#f6efe0"/><rect x="5" y="3" width="1" height="1" fill="#367a50"/><rect x="6" y="3" width="1" height="1" fill="#2d6a45"/><rect x="7" y="3" width="1" height="1" fill="#367a50"/><rect x="4" y="4" width="1" height="1" fill="#f6efe0"/><rect x="6" y="4" width="1" height="1" fill="#367a50"/><rect x="7" y="4" width="1" height="1" fill="#2d6a45"/><rect x="8" y="4" width="1" height="1" fill="#f6efe0"/><rect x="5" y="5" width="1" height="1" fill="#f6efe0"/><rect x="6" y="5" width="1" height="1" fill="#2d6a45"/><rect x="7" y="5" width="1" height="1" fill="#367a50"/><rect x="4" y="6" width="1" height="1" fill="#367a50"/><rect x="5" y="6" width="1" height="1" fill="#2d6a45"/><rect x="6" y="6" width="1" height="1" fill="#367a50"/><rect x="7" y="6" width="1" height="1" fill="#2d6a45"/><rect x="3" y="7" width="1" height="1" fill="#f6efe0"/><rect x="4" y="7" width="1" height="1" fill="#2d6a45"/><rect x="5" y="7" width="1" height="1" fill="#367a50"/><rect x="6" y="7" width="1" height="1" fill="#2d6a45"/><rect x="7" y="7" width="1" height="1" fill="#367a50"/><rect x="8" y="7" width="1" height="1" fill="#2d6a45"/><rect x="9" y="7" width="1" height="1" fill="#f6efe0"/><rect x="4" y="8" width="1" height="1" fill="#367a50"/><rect x="6" y="8" width="1" height="1" fill="#367a50"/><rect x="7" y="8" width="1" height="1" fill="#2d6a45"/><rect x="8" y="8" width="1" height="1" fill="#367a50"/><rect x="3" y="9" width="1" height="1" fill="#367a50"/><rect x="4" y="9" width="1" height="1" fill="#2d6a45"/><rect x="5" y="9" width="1" height="1" fill="#367a50"/><rect x="6" y="9" width="1" height="1" fill="#2d6a45"/><rect x="7" y="9" width="1" height="1" fill="#367a50"/><rect x="9" y="9" width="1" height="1" fill="#367a50"/><rect x="2" y="10" width="1" height="1" fill="#367a50"/><rect x="3" y="10" width="1" height="1" fill="#2d6a45"/><rect x="5" y="10" width="1" height="1" fill="#2d6a45"/><rect x="6" y="10" width="1" height="1" fill="#367a50"/><rect x="8" y="10" width="1" height="1" fill="#367a50"/><rect x="9" y="10" width="1" height="1" fill="#2d6a45"/><rect x="10" y="10" width="1" height="1" fill="#367a50"/><rect x="1" y="11" width="1" height="1" fill="#f6efe0"/><rect x="2" y="11" width="1" height="1" fill="#2d6a45"/><rect x="4" y="11" width="1" height="1" fill="#2d6a45"/><rect x="5" y="11" width="1" height="1" fill="#367a50"/><rect x="6" y="11" width="1" height="1" fill="#2d6a45"/><rect x="7" y="11" width="1" height="1" fill="#367a50"/><rect x="8" y="11" width="1" height="1" fill="#2d6a45"/><rect x="10" y="11" width="1" height="1" fill="#2d6a45"/><rect x="11" y="11" width="1" height="1" fill="#f6efe0"/><rect x="0" y="12" width="1" height="1" fill="#367a50"/><rect x="1" y="12" width="1" height="1" fill="#2d6a45"/><rect x="3" y="12" width="1" height="1" fill="#2d6a45"/><rect x="4" y="12" width="1" height="1" fill="#367a50"/><rect x="5" y="12" width="1" height="1" fill="#2d6a45"/><rect x="7" y="12" width="1" height="1" fill="#2d6a45"/><rect x="8" y="12" width="1" height="1" fill="#367a50"/><rect x="9" y="12" width="1" height="1" fill="#2d6a45"/><rect x="11" y="12" width="1" height="1" fill="#2d6a45"/><rect x="12" y="12" width="1" height="1" fill="#367a50"/><rect class="mk-orn" x="5" y="4" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="8" y="6" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="5" y="8" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="8" y="9" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="4" y="10" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="7" y="10" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="3" y="11" width="1" height="1" fill="#e0636b"/><rect class="mk-orn" x="9" y="11" width="1" height="1" fill="#f2b857"/><rect class="mk-orn" x="6" y="12" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="2" y="12" width="1" height="1" fill="#cfe6f0"/><rect class="mk-orn" x="10" y="12" width="1" height="1" fill="#e0636b"/><rect x="5" y="13" width="3" height="3" fill="#6b4a32"/><rect x="-2" y="16" width="17" height="1" fill="#f6efe0"/><rect x="0" y="17" width="13" height="1" fill="#e6dcc8"/><g class="mk-star" fill="#d9b25a"><rect x="6" y="0" width="1" height="1"/><rect x="5" y="1" width="3" height="1"/></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Clean Stat Callouts -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <div class="mk-glass-card rounded-2xl p-5 text-center">
+            <div class="font-display text-2xl font-extrabold text-white">15 Ranks (I–XV)</div>
+            <div class="text-xs text-slate-400 mt-1">From Newbie to Final Rank</div>
+          </div>
+          <div class="mk-glass-card rounded-2xl p-5 text-center">
+            <div class="font-display text-2xl font-extrabold text-pine">Lifetime Stats Kept</div>
+            <div class="text-xs text-slate-400 mt-1">Never reset or spent on rankup</div>
+          </div>
+          <button
+            type="button"
+            onclick="copyText('/rankinfo', 'Copied /rankinfo')"
+            class="mk-glass-card mk-glass-hover rounded-2xl p-5 text-center cursor-pointer"
+          >
+            <div class="font-mono text-xl font-bold text-ice">/rankinfo</div>
+            <div class="text-xs text-slate-400 mt-1">Click to copy progress command</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HOW TO RANK UP                                           -->
+      <!-- =================================================================== -->
+      <section id="how-to-rank" class="scroll-mt-28">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-ice">Getting Started</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">How to Rank Up</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Three quick steps to advance through Mokoko's rank ladder.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-ice/15 border border-ice/30 text-ice font-mono font-bold flex items-center justify-center">01</span>
+              <button type="button" onclick="copyText('/rankinfo', 'Copied /rankinfo')" class="text-xs font-mono text-ice bg-ice/10 hover:bg-ice/20 px-2.5 py-1 rounded-lg transition-colors">Copy Command</button>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Check Progress</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Run <span class="font-mono text-ice">/rankinfo</span> in-game to see every requirement left for your next rank.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-pine/15 border border-pine/30 text-pine font-mono font-bold flex items-center justify-center">02</span>
+              <button type="button" onclick="copyText('/rankup', 'Copied /rankup')" class="text-xs font-mono text-pine bg-pine/10 hover:bg-pine/20 px-2.5 py-1 rounded-lg transition-colors">Copy Command</button>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Confirm Rankup</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              When everything is complete, run <span class="font-mono text-pine">/rankup</span> and confirm the prompt.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 text-gold font-mono font-bold flex items-center justify-center">03</span>
+              <span class="text-xs font-mono text-gold bg-gold/10 px-2.5 py-1 rounded-lg">Instant</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Instant Rewards</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Money, EXP, and any required items are taken upon rankup, and your rewards are delivered immediately.
+            </p>
+          </div>
+        </div>
+
+        <!-- Clean Mechanics Note -->
+        <div class="mk-glass-card rounded-2xl px-5 py-4 border-pine/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+          <div class="flex items-center gap-3 text-slate-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-pine shrink-0"></span>
+            <span><strong class="text-white">Lifetime stats are never spent</strong> — you never lose stat progress when ranking up.</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+            <span>Only <strong class="text-gold">Money, EXP &amp; Rank XIII–XV Rare Items</strong> are consumed.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: INTERACTIVE RANK EXPLORER & COLLAPSIBLE CALCULATOR       -->
+      <!-- =================================================================== -->
+      <section id="rank-explorer" class="scroll-mt-28">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+          <div>
+            <span class="font-display italic text-lg text-gold">Progression Ladder</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">Interactive Rank Explorer</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Inspect all 15 ranks, save your current rank, and switch between <span class="font-mono text-ice">km</span> and <span class="font-mono text-ice">Blocks</span>.</p>
+          </div>
+
+          <!-- Distance Unit Toggle Pill -->
+          <div class="mk-glass-card rounded-xl p-1 inline-flex items-center gap-1 self-start lg:self-auto border-gold/20">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-2.5">Distance</span>
+            <button type="button" id="unit-btn-km" onclick="setDistanceUnit('km')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all">km</button>
+            <button type="button" id="unit-btn-blocks" onclick="setDistanceUnit('blocks')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all">Blocks</button>
+          </div>
+        </div>
+
+        <!-- Tier Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <button type="button" onclick="setExplorerTier('All')" data-tier="All" class="tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all">All (I–XV)</button>
+          <button type="button" onclick="setExplorerTier('Early')" data-tier="Early" class="tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all">Early (I–IV)</button>
+          <button type="button" onclick="setExplorerTier('Mid')" data-tier="Mid" class="tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all">Mid (V–IX)</button>
+          <button type="button" onclick="setExplorerTier('Late')" data-tier="Late" class="tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all">Late (X–XII)</button>
+          <button type="button" onclick="setExplorerTier('Endgame')" data-tier="Endgame" class="tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all">Endgame (XIII–XV)</button>
+        </div>
+
+        <!-- Rank Selector Ribbon (15-column single row on desktop) -->
+        <div id="rank-ladder" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-[repeat(15,minmax(0,1fr))] gap-2 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Spacious Rank Detail Card -->
+        <div id="rank-detail-card" class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-8 border-gold/20">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Collapsible Rankup Cost & Rewards Calculator Drawer -->
+        <div class="mt-5">
+          <button
+            type="button"
+            id="calc-drawer-btn"
+            onclick="toggleCalculatorDrawer()"
+            class="w-full mk-glass-card hover:border-gold/45 rounded-2xl px-5 py-4 flex items-center justify-between gap-4 transition-all text-left"
+            aria-expanded="false"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </span>
+              <div>
+                <div class="font-display font-bold text-white text-base">Rankup Cost &amp; Rewards Calculator</div>
+                <div class="text-xs text-slate-400">Compute total Money, EXP, Consumed Rare Items &amp; Claim Blocks earned from your Current Rank to any Target Rank</div>
+              </div>
+            </div>
+            <span id="calc-drawer-chevron" class="text-gold font-mono text-xs font-semibold px-3 py-1.5 rounded-lg bg-gold/10 border border-gold/25 shrink-0 transition-transform">
+              Open Calculator ↓
+            </span>
+          </button>
+
+          <div id="calc-drawer-body" class="hidden mt-3 mk-glass-card rounded-2xl p-6 border-gold/25">
+            <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-gold/10 mb-5">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="calc-current-select" class="text-[11px] font-semibold uppercase tracking-wider text-pine">Current Rank</label>
+                  <select id="calc-current-select" onchange="setCurrentRank(Number(this.value))" class="bg-night-950 border border-pine/35 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-gold"></select>
+                </div>
+                <span class="text-slate-500 font-bold mt-4">→</span>
+                <div class="flex flex-col gap-1">
+                  <label for="calc-target-select" class="text-[11px] font-semibold uppercase tracking-wider text-gold">Target Rank</label>
+                  <select id="calc-target-select" onchange="setCalcTargetRank(Number(this.value))" class="bg-night-950 border border-gold/35 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-gold"></select>
+                </div>
+              </div>
+              <div class="text-xs text-slate-400">Saved automatically to your browser</div>
+            </div>
+            <div id="calculator-output"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: COMPLETE RANK OVERVIEW TABLE                             -->
+      <!-- =================================================================== -->
+      <section id="overview-table" class="scroll-mt-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <span class="font-display italic text-lg text-pine">At A Glance</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">Rank Overview Table</h2>
+            <p class="text-sm text-slate-400 mt-1.5 mb-0">Tap or click any row to open that rank in the Rank Explorer.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative w-full sm:w-64">
+              <input
+                id="table-search"
+                type="text"
+                placeholder="Search rank or reward..."
+                oninput="renderOverviewTable()"
+                class="w-full bg-night-900/90 border border-gold/20 rounded-xl pl-3.5 pr-9 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="table-search-kbd" class="kb-hint hidden sm:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 bg-night-950 border border-gold/20 rounded pointer-events-none" title="Press / to search">/</kbd>
+              <button type="button" id="table-search-clear" onclick="clearTableSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Clear">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <select id="table-tier-filter" onchange="renderOverviewTable()" aria-label="Filter table by tier" class="bg-night-900/90 border border-gold/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-gold">
+              <option value="all">All Tiers</option>
+              <option value="Early">Early (I–IV)</option>
+              <option value="Mid">Mid (V–IX)</option>
+              <option value="Late">Late (X–XII)</option>
+              <option value="Endgame">Endgame (XIII–XV)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mk-glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gold/15 bg-night-950/60 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-4 px-5">Rank</th>
+                  <th class="py-4 px-4">Money</th>
+                  <th class="py-4 px-4">EXP</th>
+                  <th class="py-4 px-4">Playtime</th>
+                  <th class="py-4 px-5">Rewards</th>
+                </tr>
+              </thead>
+              <tbody id="overview-tbody" class="divide-y divide-gold/10 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-3 mb-0 text-right">Playtime is rounded to the nearest hour.</p>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: RANK XI CHAT COLORS (/color)                             -->
+      <!-- =================================================================== -->
+      <section id="chat-colors" class="scroll-mt-28">
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-9 border-gold/25">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold uppercase tracking-wider mb-3">
+                Rank XI Unlock
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">All Chat Colors</h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                Reaching <strong class="text-gold">Rank XI</strong> unlocks solid colors, gradients, festive patterns, and custom hex colors. Open the in-game menu anytime with
+                <button type="button" onclick="copyText('/color', 'Copied /color')" class="font-mono text-gold bg-gold/10 px-2 py-0.5 rounded hover:bg-gold/20 transition-colors">/color</button>.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                  <label for="chat-username-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Username</label>
+                  <input id="chat-username-input" type="text" value="MokokoPlayer" maxlength="20" oninput="updateChatPreview()" class="w-full bg-night-950/90 border border-gold/20 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                  <label for="chat-message-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Sample Message</label>
+                  <input id="chat-message-input" type="text" value="Happy Holidays on Mokoko!" maxlength="55" oninput="updateChatPreview()" class="w-full bg-night-950/90 border border-gold/20 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-gold">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="setChatMode('solid')" id="chat-btn-solid" class="chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all">Solid</button>
+                <button type="button" onclick="setChatMode('gradient')" id="chat-btn-gradient" class="chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all">Gradient</button>
+                <button type="button" onclick="setChatMode('pattern')" id="chat-btn-pattern" class="chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all">Festive Pattern</button>
+                <button type="button" onclick="setChatMode('hex')" id="chat-btn-hex" class="chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all">Custom Hex</button>
+              </div>
+
+              <div id="hex-picker-wrap" class="hidden mt-4 flex items-center gap-3">
+                <label for="hex-color-input" class="text-xs font-mono text-slate-300">Hex Color:</label>
+                <input id="hex-color-input" type="color" value="#f2b857" oninput="updateChatPreview()" class="w-9 h-9 rounded-lg cursor-pointer bg-transparent border border-white/20">
+                <span id="hex-value-label" class="font-mono text-xs text-ice bg-night-950 px-2.5 py-1 rounded-lg border border-gold/20">#f2b857</span>
+              </div>
+            </div>
+
+            <!-- Live Minecraft Chat Box -->
+            <div class="lg:col-span-6">
+              <div class="mk-chat-box rounded-2xl p-5 sm:p-6 font-mono text-sm space-y-3">
+                <div class="flex items-center justify-between text-[11px] text-slate-500 border-b border-white/10 pb-2.5">
+                  <span>MINECRAFT CHAT PREVIEW</span>
+                  <span class="text-pine">/color</span>
+                </div>
+                <div class="text-slate-400 text-xs sm:text-sm">
+                  <span class="text-ice">[V]</span> Ryvern: <span class="text-slate-200">Love the festive lights at spawn!</span>
+                </div>
+                <div class="text-sm sm:text-base leading-relaxed break-words">
+                  <span class="text-gold font-bold">[XI]</span> <span id="chat-preview-user" class="text-white font-semibold">MokokoPlayer</span><span class="text-slate-400">:</span>
+                  <span id="chat-preview-text" class="font-semibold ml-1">Happy Holidays on Mokoko!</span>
+                </div>
+                <div class="text-slate-400 text-xs sm:text-sm">
+                  <span class="text-crimson">[XV]</span> WinterKing: <span class="text-slate-200">Welcome to the holiday club!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: RANK V CLAIM FLY (/cfly)                                 -->
+      <!-- =================================================================== -->
+      <section id="claim-fly" class="scroll-mt-28">
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-9 border-gold/25">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold uppercase tracking-wider mb-3">Rank V Unlock</div>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">Claim Fly</h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Claim Fly access arrives with <strong class="text-gold">Rank V</strong>, together with a Mystic Key. Use <button type="button" onclick="copyText('/cfly', 'Copied /cfly')" class="font-mono text-gold bg-gold/10 px-2 py-0.5 rounded hover:bg-gold/20 transition-colors">/cfly</button> to fly while you are inside your claim. Try the interactive preview below!
+              </p>
+              <div id="fly-status" class="rounded-xl bg-night-950/70 border border-gold/20 px-4 py-3 text-sm text-slate-200 mb-4"></div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="fly-toggle" onclick="toggleFly()" aria-pressed="false" class="px-4 py-2 rounded-xl text-sm font-semibold border bg-gold/20 border-gold text-gold hover:bg-gold/30 transition-all">Start flying</button>
+                <button type="button" onclick="selectRank(5, true)" class="px-4 py-2 rounded-xl text-sm font-semibold border bg-night-950/70 border-gold/25 text-slate-200 hover:border-gold/60 transition-all">See Rank V</button>
+              </div>
+            </div>
+            <div class="lg:col-span-6">
+              <div id="fly-scene" class="relative h-64 rounded-2xl overflow-hidden border border-gold/20" style="background:linear-gradient(180deg,#1a1630 0%,#3a2433 62%,#5a3a30 100%)">
+                <div class="absolute left-[8%] right-[8%] top-[14%] bottom-[24%] rounded-lg border-2 border-dashed border-gold/50"><span class="absolute -top-3 left-3 px-2 bg-night-900 text-[11px] font-mono text-gold">Your claim</span></div>
+                <div class="absolute inset-x-0 bottom-0 h-[24%]" style="background:#efe6d4"></div>
+                <div class="absolute inset-x-0 bottom-[22%] h-1.5" style="background:#fff8ea"></div>
+                <div class="mk-fly-player absolute left-1/2 -translate-x-1/2 bottom-[18%]"><div class="mk-fly-bob"><svg viewBox="0 0 8 16" class="w-9 h-[72px]" style="shape-rendering:crispEdges" aria-hidden="true"><rect x="2" y="0" width="4" height="4" fill="#e8b98c"/><rect x="2" y="0" width="4" height="1" fill="#5a3a22"/><rect x="2" y="2" width="1" height="1" fill="#2b2b2b"/><rect x="5" y="2" width="1" height="1" fill="#2b2b2b"/><rect x="1" y="4" width="6" height="6" fill="#3fa7a0"/><rect x="0" y="4" width="1" height="6" fill="#e8b98c"/><rect x="7" y="4" width="1" height="6" fill="#e8b98c"/><rect x="2" y="10" width="2" height="6" fill="#3b4a8c"/><rect x="4" y="10" width="2" height="6" fill="#33417c"/></svg></div></div>
+                <div class="mk-chat-box absolute bottom-2 left-3 right-3 rounded-lg px-3 py-1.5 font-mono text-xs"><span class="text-ice">[V]</span> Ryvern: <span class="text-slate-200">Claim Fly is so nice!</span></div>
+              </div>
+              <p class="text-xs text-slate-400 mt-2 mb-0">Interactive preview — illustration only.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: EASY PLAYER GUIDE (REQUIREMENTS GLOSSARY)                -->
+      <!-- =================================================================== -->
+      <section id="player-guide" class="scroll-mt-28">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-display italic text-lg text-ice">How Requirements Work</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">Easy Player Guide</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Stuck on a requirement? Pick a category or search for it, and get a simple explanation with a handy tip to speed you up.</p>
+        </div>
+
+        <!-- 3-Pill Visual Legend -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pine/10 border border-pine/30 text-xs text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-pine"></span>
+            <span><strong class="text-pine">Lifetime Stat</strong> — Never resets or gets spent</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-xs text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span><strong class="text-gold">Consumed on Rankup</strong> — Taken from inventory/balance</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ice/10 border border-ice/30 text-xs text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-ice"></span>
+            <span><strong class="text-ice">Milestone / Level</strong> — Active goal to hold or beat</span>
+          </div>
+        </div>
+
+        <!-- Category Tabs + Compact Inline Quick-Search -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6">
+          <div id="guide-tabs" class="flex flex-wrap items-center gap-2">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="relative w-full lg:w-64 shrink-0">
+            <input
+              id="guide-search"
+              type="text"
+              placeholder="Quick search all 25 terms..."
+              oninput="renderPlayerGuide()"
+              class="w-full bg-night-900/90 border border-gold/20 rounded-xl pl-3.5 pr-8 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+            >
+            <button type="button" id="guide-search-clear" onclick="clearGuideSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Clear guide search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Distance Cheat Sheet Banner (Shown on Movement & Travel tab) -->
+        <div id="distance-cheat-sheet" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3.5 py-2 mb-4 rounded-xl bg-night-950/60 border border-gold/15 text-xs">
+          <span class="text-slate-300">📏 <strong class="text-white">Distance:</strong> <span class="font-mono text-gold">1 km = 1,000 blocks</span></span>
+          <span class="hidden sm:inline text-gold/30">|</span>
+          <span class="font-mono text-slate-300"><strong class="text-ice">0.2 km</strong> = 200</span>
+          <span class="font-mono text-slate-300"><strong class="text-ice">10 km</strong> = 10,000</span>
+          <span class="font-mono text-slate-300"><strong class="text-ice">600 km</strong> = 600,000</span>
+        </div>
+
+        <!-- Compact, Scannable Field Cards Grid (4-7 cards at a time) -->
+        <div id="guide-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: HELPFUL TIPS                                             -->
+      <!-- =================================================================== -->
+      <section id="tips" class="scroll-mt-28 mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-pine">Pro Advice</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">Helpful Tips</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/30 text-ice flex items-center justify-center text-lg shrink-0">📋</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Check progress often</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Use <button type="button" onclick="copyText('/rankinfo', 'Copied /rankinfo')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded">/rankinfo</button> often to see exactly what is left for your next rank.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/30 text-pine flex items-center justify-center text-lg shrink-0">🔄</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Overlapping progress</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Many requirements overlap. Farming, fishing, mining, and trading with villagers all count toward your next rank at the same time.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/30 text-crimson flex items-center justify-center text-lg shrink-0">💎</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Keep rare items safe</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-0">
+                Diamond Blocks, Netherite, and Nether Stars are taken from your inventory when you rank up to XIII, XIV, and XV.
+              </p>
+            </div>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover rounded-2xl p-6 flex items-start gap-4">
+            <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-lg shrink-0">🎫</span>
+            <div>
+              <h3 class="font-display font-bold text-white text-lg mb-1">Need staff help?</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                If you ever run into a problem with a rank or requirement, create a support ticket and the Mokoko staff will help you out.
+              </p>
+              <a
+                href="https://discord.com/channels/1536291359143759964/1539247560563105832"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                <span>Open Support Ticket</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="festive-banner">
-      <div class="festive-banner-icon" aria-hidden="true">★</div>
-      <div>
-        <strong>Lifetime stats are never spent</strong>
-        <span>Playtime, travel, fish caught and every other stat stay with you as you climb &mdash; only money, EXP and the Rank XIII&ndash;XV rare items are handed over.</span>
-      </div>
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../gameplay/limits">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Server Limits</span>
+      </a>
+      <a class="pagenav-card next" href="../gameplay/enchantments">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Enchantments</span>
+      </a>
     </div>
-
-    <div class="callout"><b>Quick start:</b> run <code class="inline">/rankinfo</code> in-game to see every requirement left for your next rank. When everything is done, run <code class="inline">/rankup</code> and confirm the prompt.</div>
-
-    <h2>How to rank up</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>01 · Check progress</h3>
-        <p>Run <code class="inline">/rankinfo</code> to see each remaining requirement, from playtime to mobs killed.</p>
-      </div>
-      <div class="card">
-        <h3>02 · Confirm rankup</h3>
-        <p>When every requirement is complete, run <code class="inline">/rankup</code> and confirm the prompt.</p>
-      </div>
-      <div class="card">
-        <h3>03 · Claim rewards</h3>
-        <p>Your money, EXP and any required items are taken instantly, and your rewards are delivered straight away.</p>
-      </div>
-    </div>
-
-    <div class="callout"><b>What gets spent:</b> only money, EXP and the rare items required by Rank XIII&ndash;XV. Your lifetime stats are never reset or consumed.</div>
-
-    <h2>The 15-rank ladder</h2>
-    <div class="rank-ladder rank-ladder-15" aria-label="Rank progression from I to XV">
-      <div class="rank-step"><span class="rank-tier">Start</span><span class="rank-name">I</span><span class="rank-note">Newbie &middot; free</span></div>
-      <div class="rank-step"><span class="rank-tier">Early</span><span class="rank-name">II</span><span class="rank-note">2h &middot; $500</span></div>
-      <div class="rank-step"><span class="rank-tier">Early</span><span class="rank-name">III</span><span class="rank-note">4h &middot; Vote Key x2</span></div>
-      <div class="rank-step"><span class="rank-tier">Early</span><span class="rank-name">IV</span><span class="rank-note">6h &middot; 300 Claim Blocks</span></div>
-      <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">V</span><span class="rank-note">10h &middot; Claim Fly</span></div>
-      <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">VI</span><span class="rank-note">17h &middot; Radiant Key</span></div>
-      <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">VII</span><span class="rank-note">25h &middot; $1,000</span></div>
-      <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">VIII</span><span class="rank-note">35h &middot; Vote Key x5</span></div>
-      <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">IX</span><span class="rank-note">48h &middot; 500 Claim Blocks</span></div>
-      <div class="rank-step"><span class="rank-tier">Late</span><span class="rank-name">X</span><span class="rank-note">78h &middot; Elytra</span></div>
-      <div class="rank-step"><span class="rank-tier">Late</span><span class="rank-name">XI</span><span class="rank-note">106h &middot; Chat colors</span></div>
-      <div class="rank-step"><span class="rank-tier">Late</span><span class="rank-name">XII</span><span class="rank-note">139h &middot; 700 Claim Blocks</span></div>
-      <div class="rank-step"><span class="rank-tier">Endgame</span><span class="rank-name">XIII</span><span class="rank-note">181h &middot; Mystic Key x2</span></div>
-      <div class="rank-step"><span class="rank-tier">Endgame</span><span class="rank-name">XIV</span><span class="rank-note">228h &middot; Radiant Key x3</span></div>
-      <div class="rank-step"><span class="rank-tier">Endgame</span><span class="rank-name">XV</span><span class="rank-note">278h &middot; Final rank</span></div>
-    </div>
-
-    <h2>Rank-up costs at a glance</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Rank</th><th>Tier</th><th>Money cost</th><th>EXP cost</th><th>Playtime</th><th>Instant rewards</th><th>Items consumed</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><b>I</b></td><td>Early</td><td>Free</td><td>Free</td><td>Free</td><td>Starting rank</td><td>&mdash;</td></tr>
-          <tr><td><b>II</b></td><td>Early</td><td>$500</td><td>50</td><td>2h</td><td>$500</td><td>&mdash;</td></tr>
-          <tr><td><b>III</b></td><td>Early</td><td>$1,200</td><td>100</td><td>4h</td><td>Vote Key x2</td><td>&mdash;</td></tr>
-          <tr><td><b>IV</b></td><td>Early</td><td>$2,500</td><td>200</td><td>6h</td><td>300 Claim Blocks</td><td>&mdash;</td></tr>
-          <tr><td><b>V</b></td><td>Mid</td><td>$5,000</td><td>400</td><td>10h</td><td>Mystic Key, Claim Fly access</td><td>&mdash;</td></tr>
-          <tr><td><b>VI</b></td><td>Mid</td><td>$12,000</td><td>700</td><td>17h</td><td>Radiant Key</td><td>&mdash;</td></tr>
-          <tr><td><b>VII</b></td><td>Mid</td><td>$15,000</td><td>800</td><td>25h</td><td>$1,000</td><td>&mdash;</td></tr>
-          <tr><td><b>VIII</b></td><td>Mid</td><td>$30,000</td><td>1,400</td><td>35h</td><td>Vote Key x5</td><td>&mdash;</td></tr>
-          <tr><td><b>IX</b></td><td>Mid</td><td>$55,000</td><td>2,200</td><td>48h</td><td>500 Claim Blocks</td><td>&mdash;</td></tr>
-          <tr><td><b>X</b></td><td>Late</td><td>$90,000</td><td>3,200</td><td>78h</td><td>Radiant Key x2, Elytra</td><td>&mdash;</td></tr>
-          <tr><td><b>XI</b></td><td>Late</td><td>$90,900</td><td>4,400</td><td>106h</td><td>Vote Key x3, $2,000, All Chat Colors</td><td>&mdash;</td></tr>
-          <tr><td><b>XII</b></td><td>Late</td><td>$91,800</td><td>5,800</td><td>139h</td><td>700 Claim Blocks</td><td>&mdash;</td></tr>
-          <tr><td><b>XIII</b></td><td>Endgame</td><td>$92,700</td><td>7,500</td><td>181h</td><td>Mystic Key x2</td><td>16 Diamond Blocks</td></tr>
-          <tr><td><b>XIV</b></td><td>Endgame</td><td>$93,700</td><td>9,500</td><td>228h</td><td>Radiant Key x3, $5,000</td><td>32 Diamond Blocks, 16 Netherite Ingots</td></tr>
-          <tr><td><b>XV</b></td><td>Endgame</td><td>$94,600</td><td>12,000</td><td>278h</td><td>Radiant Key x5</td><td>64 Diamond Blocks, 4 Netherite Blocks, 5 Nether Stars</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p><small>Money and EXP are the rank-up cost. Playtime is rounded to the nearest hour. Rank XV also requires surviving 48 hours without dying.</small></p>
-
-    <h2>Milestone unlocks</h2>
-    <div class="cards rank-cards">
-      <div class="card rank-card">
-        <h3>Claim Fly</h3>
-        <span class="rank-tag">Rank V</span>
-        <ul class="perk-list">
-          <li>Rankup also awards a Mystic Key.</li>
-          <li><code class="inline">/cfly</code> lets you fly while inside your own claim.</li>
-          <li>Unlocks once the 10 hour playtime goal and travel stats are done.</li>
-        </ul>
-      </div>
-      <div class="card rank-card">
-        <h3>Elytra</h3>
-        <span class="rank-tag">Rank X</span>
-        <ul class="perk-list">
-          <li>Rankup awards a bonus Elytra.</li>
-          <li>You still need an Elytra already to finish the 20 km Elytra Flight requirement.</li>
-          <li>Radiant Keys x2 come with the rank.</li>
-        </ul>
-      </div>
-      <div class="card rank-card">
-        <h3>All Chat Colors</h3>
-        <span class="rank-tag">Rank XI</span>
-        <ul class="perk-list">
-          <li>Unlocks solid colors, gradients, festive patterns and custom hex colors.</li>
-          <li>Open the in-game menu any time with <code class="inline">/color</code>.</li>
-          <li>Comes with Vote Key x3 and $2,000.</li>
-        </ul>
-      </div>
-      <div class="card rank-card">
-        <h3>Final Rank</h3>
-        <span class="rank-tag">Rank XV</span>
-        <ul class="perk-list">
-          <li>Reach the top of the ladder and earn Radiant Key x5.</li>
-          <li>Bring 64 Diamond Blocks, 4 Netherite Blocks and 5 Nether Stars.</li>
-          <li>Survive 48 hours without dying to prove you earned it.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h2>Helpful tips</h2>
-    <div class="cards">
-      <div class="card"><h3>Check progress often</h3><p>Use <code class="inline">/rankinfo</code> whenever you are unsure what is left. It lists every requirement for the next rank.</p></div>
-      <div class="card"><h3>Bank before you rank</h3><p>Money and EXP are taken on rankup, so keep enough spare before you run <code class="inline">/rankup</code>.</p></div>
-      <div class="card"><h3>Save rare items early</h3><p>Diamond Blocks, Netherite and Nether Stars are only needed for Rank XIII&ndash;XV, but they are worth storing as soon as you can.</p></div>
-      <div class="card"><h3>Play your way</h3><p>Fishing, building, mining, farming and combat all count. Every hour and every stat stays with you for life.</p></div>
-    </div>
-
-    <div class="callout"><b>Looking for the staff-earned premium ranks?</b> The <a href="../community/ranks">Ranks &amp; Perks</a> page covers Ink, Tofu, Cat and Moko. Those are separate from the 15 rankup tiers on this page.</div>
-
-    <div class="pagenav"><a class="pagenav-card prev" href="../community/ranks"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Ranks &amp; Perks</span></a><a class="pagenav-card next" href="../community/events"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Events</span></a></div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  // =========================================================================
+  // 1. EXACT RANKS DATA (300 / 500 / 700 ACB REPLACED WITH CLAIM BLOCKS)
+  // =========================================================================
+  const DISTANCE_KEYS = new Set([
+    'Travel', 'Swim', 'Horse Travel', 'Strider Travel', 'Elytra Flight', 'Underwater Dive'
+  ]);
+
+  const RANKS = [
+    {
+      id: 1, roman: 'I', subtitle: 'Newbie', tier: 'Early',
+      money: 0, moneyDisplay: 'Free', exp: 0, expDisplay: 'Free', playtime: 'Free',
+      rewardsText: 'Starting rank',
+      rewards: [{ label: 'Starting rank', type: 'info' }],
+      items: [],
+      note: 'Everyone starts here. Reach Rank II to begin.',
+      reqs: {}
+    },
+    {
+      id: 2, roman: 'II', subtitle: '', tier: 'Early',
+      money: 500, moneyDisplay: '$500', exp: 50, expDisplay: '50', playtime: '2h',
+      rewardsText: '$500',
+      rewards: [{ label: '$500', type: 'money' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '2h', 'Travel': 3000, 'Swim': 200 },
+        farming: { 'Fish Caught': '30', 'Animals Bred': '20', 'Traded with Villager': '10', 'Bell Ring': '5' },
+        mining: { 'Blocks Mined': '500', 'Items Crafted': '100' },
+        combat: { 'Mobs Killed': '100' }
+      }
+    },
+    {
+      id: 3, roman: 'III', subtitle: '', tier: 'Early',
+      money: 1200, moneyDisplay: '$1,200', exp: 100, expDisplay: '100', playtime: '4h',
+      rewardsText: 'Vote Key x2',
+      rewards: [{ label: 'Vote Key x2', type: 'key' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '4h', 'Travel': 5000, 'Swim': 400 },
+        farming: { 'Fish Caught': '50', 'Animals Bred': '35', 'Traded with Villager': '20', 'Bell Ring': '10' },
+        mining: { 'Blocks Mined': '1,000', 'Items Crafted': '200' },
+        combat: { 'Mobs Killed': '200' }
+      }
+    },
+    {
+      id: 4, roman: 'IV', subtitle: '', tier: 'Early',
+      money: 2500, moneyDisplay: '$2,500', exp: 200, expDisplay: '200', playtime: '6h',
+      rewardsText: '300 Claim Blocks',
+      rewards: [{ label: '300 Claim Blocks', type: 'claimblocks' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '6h', 'Travel': 8000, 'Swim': 600 },
+        farming: { 'Fish Caught': '75', 'Animals Bred': '50', 'Traded with Villager': '30', 'Bell Ring': '15' },
+        mining: { 'Blocks Mined': '2,000', 'Items Crafted': '350' },
+        combat: { 'Mobs Killed': '350' }
+      }
+    },
+    {
+      id: 5, roman: 'V', subtitle: '', tier: 'Mid',
+      money: 5000, moneyDisplay: '$5,000', exp: 400, expDisplay: '400', playtime: '10h',
+      rewardsText: 'Mystic Key, Claim Fly access',
+      rewards: [
+        { label: 'Mystic Key', type: 'key' },
+        { label: 'Claim Fly access', type: 'perk', badge: 'Special Perk' }
+      ],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '10h', 'Travel': 12000, 'Swim': 900, 'Horse Travel': 3000, 'Strider Travel': 500 },
+        farming: { 'Fish Caught': '110', 'Animals Bred': '75', 'Traded with Villager': '45', 'Bell Ring': '25' },
+        mining: { 'Blocks Mined': '3,500', 'Items Crafted': '500' },
+        combat: { 'Mobs Killed': '550', 'Raids Triggered': '3' },
+        jobs: { 'Job Levels': 'Miner 15, Fisherman 15' }
+      }
+    },
+    {
+      id: 6, roman: 'VI', subtitle: '', tier: 'Mid',
+      money: 12000, moneyDisplay: '$12,000', exp: 700, expDisplay: '700', playtime: '17h',
+      rewardsText: 'Radiant Key',
+      rewards: [{ label: 'Radiant Key', type: 'key' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '17h', 'Travel': 20000, 'Swim': 1500, 'Horse Travel': 6000, 'Strider Travel': 1200 },
+        farming: { 'Fish Caught': '160', 'Animals Bred': '110', 'Traded with Villager': '65', 'Bell Ring': '40' },
+        mining: { 'Blocks Mined': '6,000', 'Items Crafted': '800' },
+        combat: { 'Mobs Killed': '900', 'Raids Triggered': '6' },
+        jobs: { 'Job Levels': 'Miner 15, Fisherman 15' }
+      }
+    },
+    {
+      id: 7, roman: 'VII', subtitle: '', tier: 'Mid',
+      money: 15000, moneyDisplay: '$15,000', exp: 800, expDisplay: '800', playtime: '25h',
+      rewardsText: '$1,000',
+      rewards: [{ label: '$1,000', type: 'money' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '25h', 'Travel': 32000, 'Swim': 2200, 'Horse Travel': 10000, 'Strider Travel': 2000 },
+        farming: { 'Fish Caught': '220', 'Animals Bred': '150', 'Traded with Villager': '90', 'Bell Ring': '60' },
+        mining: { 'Blocks Mined': '10,000', 'Items Crafted': '1,200' },
+        combat: { 'Mobs Killed': '1,400', 'Raids Triggered': '10' },
+        jobs: { 'Job Levels': 'Miner 15, Fisherman 15' }
+      }
+    },
+    {
+      id: 8, roman: 'VIII', subtitle: '', tier: 'Mid',
+      money: 30000, moneyDisplay: '$30,000', exp: 1400, expDisplay: '1,400', playtime: '35h',
+      rewardsText: 'Vote Key x5',
+      rewards: [{ label: 'Vote Key x5', type: 'key' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '35h', 'Travel': 48000, 'Swim': 3200, 'Horse Travel': 15000, 'Strider Travel': 3200 },
+        farming: { 'Fish Caught': '300', 'Animals Bred': '200', 'Traded with Villager': '120', 'Bell Ring': '85' },
+        mining: { 'Blocks Mined': '15,000', 'Items Crafted': '1,800' },
+        combat: { 'Mobs Killed': '2,100', 'Raids Triggered': '15' },
+        jobs: { 'Job Levels': 'Miner 15, Fisherman 15' }
+      }
+    },
+    {
+      id: 9, roman: 'IX', subtitle: '', tier: 'Mid',
+      money: 55000, moneyDisplay: '$55,000', exp: 2200, expDisplay: '2,200', playtime: '48h',
+      rewardsText: '500 Claim Blocks',
+      rewards: [{ label: '500 Claim Blocks', type: 'claimblocks' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '48h', 'Travel': 70000, 'Swim': 4500, 'Horse Travel': 22000, 'Strider Travel': 5000 },
+        farming: { 'Fish Caught': '400', 'Animals Bred': '260', 'Traded with Villager': '160', 'Bell Ring': '115' },
+        mining: { 'Blocks Mined': '22,000', 'Items Crafted': '2,600' },
+        combat: { 'Mobs Killed': '3,000', 'Raids Triggered': '20' },
+        jobs: { 'Job Levels': 'Miner 15, Fisherman 15' }
+      }
+    },
+    {
+      id: 10, roman: 'X', subtitle: '', tier: 'Late',
+      money: 90000, moneyDisplay: '$90,000', exp: 3200, expDisplay: '3,200', playtime: '78h',
+      rewardsText: 'Radiant Key x2, Elytra',
+      rewards: [
+        { label: 'Radiant Key x2', type: 'key' },
+        { label: 'Elytra', type: 'perk', badge: 'Rare Gear' }
+      ],
+      items: [],
+      tipNote: 'Elytra Note: You will need an Elytra from the End or player trade/auction to complete the 20 km Elytra Flight requirement — ranking up to Rank X then awards you a bonus Elytra.',
+      reqs: {
+        movement: { 'Playtime': '78h', 'Travel': 130000, 'Swim': 8500, 'Horse Travel': 40000, 'Strider Travel': 10000, 'Elytra Flight': 20000 },
+        farming: { 'Fish Caught': '700', 'Animals Bred': '450', 'Traded with Villager': '280', 'Bell Ring': '200' },
+        mining: { 'Blocks Mined': '45,000', 'Items Crafted': '5,000', 'Items Enchanted': '150' },
+        combat: { 'Mobs Killed': '6,000', 'Raids Triggered': '35' }
+      }
+    },
+    {
+      id: 11, roman: 'XI', subtitle: '', tier: 'Late',
+      money: 90900, moneyDisplay: '$90,900', exp: 4400, expDisplay: '4,400', playtime: '106h',
+      rewardsText: 'Vote Key x3, $2,000, All Chat Colors',
+      rewards: [
+        { label: 'Vote Key x3', type: 'key' },
+        { label: '$2,000', type: 'money' },
+        { label: 'All Chat Colors', type: 'perk', badge: '/color' }
+      ],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '106h', 'Travel': 190000, 'Swim': 12000, 'Underwater Dive': 5000, 'Horse Travel': 58000, 'Strider Travel': 15000, 'Elytra Flight': 40000 },
+        farming: { 'Fish Caught': '950', 'Animals Bred': '600', 'Traded with Villager': '380', 'Bell Ring': '270' },
+        mining: { 'Blocks Mined': '65,000', 'Items Crafted': '7,000', 'Items Enchanted': '300' },
+        combat: { 'Mobs Killed': '8,500', 'Raids Triggered': '48', 'Raids Won': '5' }
+      }
+    },
+    {
+      id: 12, roman: 'XII', subtitle: '', tier: 'Late',
+      money: 91800, moneyDisplay: '$91,800', exp: 5800, expDisplay: '5,800', playtime: '139h',
+      rewardsText: '700 Claim Blocks',
+      rewards: [{ label: '700 Claim Blocks', type: 'claimblocks' }],
+      items: [],
+      reqs: {
+        movement: { 'Playtime': '139h', 'Travel': 270000, 'Swim': 17000, 'Underwater Dive': 9000, 'Horse Travel': 80000, 'Strider Travel': 21000, 'Elytra Flight': 70000 },
+        farming: { 'Fish Caught': '1,250', 'Animals Bred': '780', 'Traded with Villager': '490', 'Bell Ring': '350' },
+        mining: { 'Blocks Mined': '90,000', 'Items Crafted': '9,500', 'Items Enchanted': '500', 'Beacon Uses': '50' },
+        combat: { 'Mobs Killed': '11,500', 'Raids Triggered': '65', 'Raids Won': '12', 'Withers Killed': '3' }
+      }
+    },
+    {
+      id: 13, roman: 'XIII', subtitle: '', tier: 'Endgame',
+      money: 92700, moneyDisplay: '$92,700', exp: 7500, expDisplay: '7,500', playtime: '181h',
+      rewardsText: 'Mystic Key x2',
+      rewards: [{ label: 'Mystic Key x2', type: 'key' }],
+      items: [{ name: 'Diamond Blocks', qty: 16 }],
+      reqs: {
+        movement: { 'Playtime': '181h', 'Travel': 360000, 'Swim': 23000, 'Underwater Dive': 15000, 'Horse Travel': 110000, 'Strider Travel': 28000, 'Elytra Flight': 110000 },
+        farming: { 'Fish Caught': '1,600', 'Animals Bred': '1,000', 'Traded with Villager': '620', 'Bell Ring': '450' },
+        mining: { 'Blocks Mined': '120,000', 'Items Crafted': '12,500', 'Items Enchanted': '750', 'Beacon Uses': '120', 'Anvil Uses': '500', 'Smithing Table Uses': '100' },
+        combat: { 'Mobs Killed': '15,000', 'Raids Triggered': '85', 'Raids Won': '25', 'Withers Killed': '8', 'Shield Damage Blocked': '5,000' },
+        jobs: { 'Required Items (Consumed)': '16 Diamond Blocks' }
+      }
+    },
+    {
+      id: 14, roman: 'XIV', subtitle: '', tier: 'Endgame',
+      money: 93700, moneyDisplay: '$93,700', exp: 9500, expDisplay: '9,500', playtime: '228h',
+      rewardsText: 'Radiant Key x3, $5,000',
+      rewards: [
+        { label: 'Radiant Key x3', type: 'key' },
+        { label: '$5,000', type: 'money' }
+      ],
+      items: [
+        { name: 'Diamond Blocks', qty: 32 },
+        { name: 'Netherite Ingots', qty: 16 }
+      ],
+      reqs: {
+        movement: { 'Playtime': '228h', 'Travel': 470000, 'Swim': 30000, 'Underwater Dive': 22000, 'Horse Travel': 145000, 'Strider Travel': 37000, 'Elytra Flight': 160000 },
+        farming: { 'Fish Caught': '2,000', 'Animals Bred': '1,250', 'Traded with Villager': '780', 'Bell Ring': '570' },
+        mining: { 'Blocks Mined': '155,000', 'Items Crafted': '16,000', 'Items Enchanted': '1,000', 'Beacon Uses': '250', 'Anvil Uses': '1,500', 'Smithing Table Uses': '300' },
+        combat: { 'Mobs Killed': '19,500', 'Raids Triggered': '105', 'Raids Won': '40', 'Withers Killed': '15', 'Wardens Killed': '3', 'Shield Damage Blocked': '12,000' },
+        jobs: { 'Required Items (Consumed)': '32 Diamond Blocks, 16 Netherite Ingots' }
+      }
+    },
+    {
+      id: 15, roman: 'XV', subtitle: 'Final Rank', tier: 'Endgame',
+      money: 94600, moneyDisplay: '$94,600', exp: 12000, expDisplay: '12,000', playtime: '278h',
+      rewardsText: 'Radiant Key x5',
+      rewards: [{ label: 'Radiant Key x5', type: 'key' }],
+      items: [
+        { name: 'Diamond Blocks', qty: 64 },
+        { name: 'Netherite Blocks', qty: 4 },
+        { name: 'Nether Stars', qty: 5 }
+      ],
+      reqs: {
+        movement: { 'Playtime': '278h', 'Travel': 600000, 'Swim': 40000, 'Underwater Dive': 32000, 'Horse Travel': 190000, 'Strider Travel': 48000, 'Elytra Flight': 230000 },
+        farming: { 'Fish Caught': '2,600', 'Animals Bred': '1,600', 'Traded with Villager': '980', 'Bell Ring': '720' },
+        mining: { 'Blocks Mined': '200,000', 'Items Crafted': '20,000', 'Items Enchanted': '1,400', 'Beacon Uses': '400', 'Anvil Uses': '3,000', 'Smithing Table Uses': '600' },
+        combat: { 'Mobs Killed': '25,000', 'Raids Triggered': '130', 'Raids Won': '60', 'Withers Killed': '30', 'Wardens Killed': '10', 'Shield Damage Blocked': '25,000' },
+        jobs: {
+          'Required Items (Consumed)': '64 Diamond Blocks, 4 Netherite Blocks, 5 Nether Stars',
+          'Survival Challenge': 'Survive 48 hours without dying'
+        }
+      }
+    }
+  ];
+
+  // =========================================================================
+  // 2. EASY PLAYER GUIDE DATA (4 CATEGORIES, 25 SCANNABLE FIELD CARDS)
+  // =========================================================================
+  const GUIDE_CATEGORIES = [
+    { id: 'movement', label: 'Movement & Travel', count: 7 },
+    { id: 'farming',  label: 'Farming & Village', count: 4 },
+    { id: 'mining',   label: 'Mining & Crafting', count: 7 },
+    { id: 'combat',   label: 'Combat & Endgame',  count: 7 }
+  ];
+
+  const PLAYER_GUIDE_ITEMS = [
+    // Movement & Travel (7)
+    {
+      cat: 'movement', icon: '⏱️', title: 'Playtime', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total hours you have spent playing on Mokoko.',
+      tip: 'Rounded to the nearest hour — just keep playing normally!'
+    },
+    {
+      cat: 'movement', icon: '🥾', title: 'Travel (km)', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total distance you have walked, sprinted, or moved around the world.',
+      tip: '1 km equals 1,000 blocks. Exploring biomes builds this fast.'
+    },
+    {
+      cat: 'movement', icon: '🏊', title: 'Swim (km)', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total distance swum on or through water.',
+      tip: 'Depth Strider boots make swimming much faster.'
+    },
+    {
+      cat: 'movement', icon: '🤿', title: 'Underwater Dive (km)', status: 'Lifetime Stat', startsAt: 'Rank XI',
+      desc: 'Distance swum completely submerged underwater.',
+      tip: 'Bring Aqua Affinity / Respiration or a Conduit.'
+    },
+    {
+      cat: 'movement', icon: '🐴', title: 'Horse Travel (km)', status: 'Lifetime Stat', startsAt: 'Rank V',
+      desc: 'Total distance ridden on a tamed horse.',
+      tip: 'Breed a fast horse and ride along Nether highways or flat plains.'
+    },
+    {
+      cat: 'movement', icon: '🔥', title: 'Strider Travel (km)', status: 'Lifetime Stat', startsAt: 'Rank V',
+      desc: 'Total distance ridden on a Strider across Nether lava.',
+      tip: 'Hold a Warped Fungus on a Stick to steer and boost speed.'
+    },
+    {
+      cat: 'movement', icon: '🪽', title: 'Elytra Flight (km)', status: 'Lifetime Stat', startsAt: 'Rank X',
+      desc: 'Total distance flown through the air using an Elytra.',
+      tip: 'Got an Elytra already? Start flying now — distance counts even before Rank X.'
+    },
+
+    // Farming & Village (4)
+    {
+      cat: 'farming', icon: '🎣', title: 'Fish Caught', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total fish or treasure reeled in with a fishing rod.',
+      tip: 'Use Luck of the Sea III and Lure III to speed up catches.'
+    },
+    {
+      cat: 'farming', icon: '🐄', title: 'Animals Bred', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total baby animals bred across your farms.',
+      tip: 'Feed wheat, carrots, or seeds to two animals.'
+    },
+    {
+      cat: 'farming', icon: '🧑‍🌾', title: 'Traded with Villager', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total individual trades completed with villagers.',
+      tip: 'Every single trade click counts, even cheap sticks or paper.'
+    },
+    {
+      cat: 'farming', icon: '🔔', title: 'Bell Ring', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total times you rang a village bell.',
+      tip: 'Right-click any village bell — easy to do while trading!'
+    },
+
+    // Mining & Crafting (7)
+    {
+      cat: 'mining', icon: '⛏️', title: 'Blocks Mined', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total blocks you have broken with tools or by hand.',
+      tip: 'Use Efficiency V + Haste II beacon to rack up thousands quickly.'
+    },
+    {
+      cat: 'mining', icon: '🛠️', title: 'Items Crafted', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total items crafted in your inventory or crafting table.',
+      tip: 'Bulk-crafting blocks, torches, or paper counts every item.'
+    },
+    {
+      cat: 'mining', icon: '✨', title: 'Items Enchanted', status: 'Lifetime Stat', startsAt: 'Rank X',
+      desc: 'Total items enchanted at an Enchanting Table.',
+      tip: 'Level 1 enchants on cheap books or stone tools still count!'
+    },
+    {
+      cat: 'mining', icon: '🔨', title: 'Anvil Uses', status: 'Lifetime Stat', startsAt: 'Rank XIII',
+      desc: 'Total times you combined, repaired, or renamed items on an Anvil.',
+      tip: 'Renaming or combining cheap tools/books counts every time.'
+    },
+    {
+      cat: 'mining', icon: '🛡️', title: 'Smithing Table Uses', status: 'Lifetime Stat', startsAt: 'Rank XIII',
+      desc: 'Total times you upgraded gear or applied trims at a Smithing Table.',
+      tip: 'Armor trims and Netherite upgrades both count here.'
+    },
+    {
+      cat: 'mining', icon: '🔦', title: 'Beacon Uses', status: 'Lifetime Stat', startsAt: 'Rank XII',
+      desc: 'Total times you interacted with and set a Beacon.',
+      tip: 'Click your beacon and confirm effects whenever you visit base.'
+    },
+    {
+      cat: 'mining', icon: '💼', title: 'Job Levels', status: 'Job Level', startsAt: 'Rank V',
+      desc: 'Your active level in server jobs (Miner Lv 15 & Fisherman Lv 15).',
+      tip: 'Level both Miner and Fisherman to Lv 15 via /jobs.'
+    },
+
+    // Combat & Endgame (7)
+    {
+      cat: 'combat', icon: '⚔️', title: 'Mobs Killed', status: 'Lifetime Stat', startsAt: 'Rank II',
+      desc: 'Total hostile or passive mobs defeated.',
+      tip: 'Mob grinders and Enderman farms make this super fast.'
+    },
+    {
+      cat: 'combat', icon: '🚩', title: 'Raids Triggered', status: 'Lifetime Stat', startsAt: 'Rank V',
+      desc: 'Total village raids you started with Bad Omen.',
+      tip: 'Drink an Ominous Bottle and walk into a village to trigger one.'
+    },
+    {
+      cat: 'combat', icon: '🏆', title: 'Raids Won', status: 'Lifetime Stat', startsAt: 'Rank XI',
+      desc: 'Total village raids you cleared to victory.',
+      tip: 'Defeat all waves while keeping at least one villager alive.'
+    },
+    {
+      cat: 'combat', icon: '🧱', title: 'Shield Damage Blocked', status: 'Lifetime Stat', startsAt: 'Rank XIII',
+      desc: 'Total incoming damage absorbed while holding up a Shield.',
+      tip: 'Block skeleton arrows, creepers, or pillagers to build this up.'
+    },
+    {
+      cat: 'combat', icon: '💀', title: 'Withers Killed', status: 'Lifetime Stat', startsAt: 'Rank XII',
+      desc: 'Total Wither bosses you dealt the killing blow to.',
+      tip: 'Use a Smite V sword and fight underground for control.'
+    },
+    {
+      cat: 'combat', icon: '👁️', title: 'Wardens Killed', status: 'Lifetime Stat', startsAt: 'Rank XIV',
+      desc: 'Total Deep Dark Wardens you defeated.',
+      tip: 'Bring Totems, Golden Apples, and strong ranged/melee gear.'
+    },
+    {
+      cat: 'combat', icon: '💎', title: 'Required Items & 48h Survival', status: 'Consumed', startsAt: 'Rank XIII',
+      desc: 'Rare items (Diamond Blocks, Netherite, Nether Stars) are taken on rankup; Rank XV also requires surviving 48h without dying.',
+      tip: 'Keep rare items safe in an Ender Chest and play extra carefully for the 48h streak!'
+    }
+  ];
+
+  const TIER_STYLES = {
+    Early:   { text: 'text-pine',    bg: 'bg-pine/15',    border: 'border-pine/40',    ring: 'ring-pine' },
+    Mid:     { text: 'text-ice',     bg: 'bg-ice/15',     border: 'border-ice/40',     ring: 'ring-ice' },
+    Late:    { text: 'text-gold',    bg: 'bg-gold/15',    border: 'border-gold/40',    ring: 'ring-gold' },
+    Endgame: { text: 'text-crimson', bg: 'bg-crimson/15', border: 'border-crimson/40', ring: 'ring-crimson' }
+  };
+
+  const CATEGORY_META = {
+    movement: { title: 'Movement & Travel', color: 'text-ice' },
+    farming:  { title: 'Farming & Village', color: 'text-pine' },
+    mining:   { title: 'Mining & Crafting', color: 'text-gold' },
+    combat:   { title: 'Combat & Endgame',  color: 'text-crimson' },
+    jobs:     { title: 'Jobs & Challenges', color: 'text-purple-300' }
+  };
+
+  // State
+  let selectedRankId = 5;
+  let currentRankId = 1;
+  let calcTargetRankId = 15;
+  let explorerTier = 'All';
+  let distanceUnit = 'km';
+  let chatMode = 'gradient';
+  let activeGuideTab = 'movement';
+  let snowEnabled = true;
+  let calcDrawerOpen = false;
+  let flyOn = false;
+
+  try {
+    const saved = localStorage.getItem('mokoko_current_rank');
+    if (saved && Number(saved) >= 1 && Number(saved) <= 15) {
+      currentRankId = Number(saved);
+      selectedRankId = Math.min(currentRankId + 1, 15);
+      calcTargetRankId = Math.min(Math.max(currentRankId + 1, 10), 15);
+    }
+  } catch (e) {}
+
+  // Candlelight Cursor Hover Sheen
+  document.addEventListener('mousemove', (e) => {
+    if (document.documentElement.classList.contains('calm')) return;
+    const card = e.target.closest('.mk-sheen-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. UTILITIES (ESCAPE HTML, DISTANCE FORMAT, TOAST, CLIPBOARD)
+  // =========================================================================
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDistanceValue(blocks) {
+    const kmVal = blocks / 1000;
+    const kmStr = Number.isInteger(kmVal) ? `${kmVal.toLocaleString()} km` : `${kmVal.toFixed(1)} km`;
+    const blkStr = `${blocks.toLocaleString()} blocks`;
+    return distanceUnit === 'km'
+      ? `<div class="text-right leading-tight tabular-nums"><div class="font-mono font-bold text-white">${kmStr}</div><div class="font-mono text-[11px] text-slate-400">${blkStr}</div></div>`
+      : `<div class="text-right leading-tight tabular-nums"><div class="font-mono font-bold text-white">${blkStr}</div><div class="font-mono text-[11px] text-slate-400">${kmStr}</div></div>`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    }, 2500);
+  }
+
+  function fallbackCopyText(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(msg || `Copied: ${text}`);
+    } catch (e) {
+      showToast('Could not copy automatically.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text)
+        .then(() => showToast(msg || `Copied: ${text}`))
+        .catch(() => fallbackCopyText(text, msg));
+    } else {
+      fallbackCopyText(text, msg);
+    }
+  }
+
+  // Claim Fly Interactive Preview
+  function toggleFly() {
+    flyOn = !flyOn;
+    document.getElementById('fly-scene').classList.toggle('fly-on', flyOn);
+    const b = document.getElementById('fly-toggle');
+    b.textContent = flyOn ? 'Land' : 'Start flying';
+    b.setAttribute('aria-pressed', String(flyOn));
+  }
+
+  function updateFlyStatus() {
+    const el = document.getElementById('fly-status');
+    if (!el) return;
+    const r = RANKS[currentRankId - 1];
+    el.innerHTML = currentRankId >= 5
+      ? `<span class="text-pine font-semibold">✓ Unlocked</span> at your current rank (Rank ${r.roman}).`
+      : `<span class="text-gold font-semibold">Locked in-game until Rank V</span> (you are Rank ${r.roman}) — you can still try the interactive preview below!`;
+    const btn = document.getElementById('fly-toggle');
+    btn.textContent = flyOn ? 'Land' : 'Start flying';
+  }
+
+  // =========================================================================
+  // 4. RANK EXPLORER & COLLAPSIBLE CALCULATOR
+  // =========================================================================
+  function setDistanceUnit(unit) {
+    distanceUnit = unit;
+    const kmBtn = document.getElementById('unit-btn-km');
+    const blBtn = document.getElementById('unit-btn-blocks');
+    kmBtn.className = unit === 'km'
+      ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-ice/20 text-ice border border-ice/40 transition-all'
+      : 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white border border-transparent transition-all';
+    blBtn.className = unit === 'blocks'
+      ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-ice/20 text-ice border border-ice/40 transition-all'
+      : 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-slate-400 hover:text-white border border-transparent transition-all';
+    renderRankDetail();
+  }
+
+  function setExplorerTier(tier) {
+    explorerTier = tier;
+    document.querySelectorAll('.tier-tab').forEach(btn => {
+      const active = btn.dataset.tier === tier;
+      btn.className = active
+        ? 'tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold'
+        : 'tier-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-900/75 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white';
+    });
+    const visible = tier === 'All' ? RANKS : RANKS.filter(r => r.tier === tier);
+    if (!visible.some(r => r.id === selectedRankId)) selectedRankId = visible[0].id;
+    renderRankLadder();
+    renderRankDetail();
+  }
+
+  function selectRank(id, shouldScroll = false) {
+    selectedRankId = Math.max(1, Math.min(15, id));
+    const target = RANKS[selectedRankId - 1];
+    if (explorerTier !== 'All' && target.tier !== explorerTier) {
+      setExplorerTier('All');
+    } else {
+      renderRankLadder();
+      renderRankDetail();
+    }
+    if (shouldScroll) {
+      document.getElementById('rank-explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setCurrentRank(id) {
+    currentRankId = id;
+    try { localStorage.setItem('mokoko_current_rank', String(id)); } catch (e) {}
+    if (calcTargetRankId <= currentRankId && currentRankId < 15) calcTargetRankId = currentRankId + 1;
+    populateRankDropdowns();
+    renderRankLadder();
+    renderRankDetail();
+    renderCalculator();
+    renderOverviewTable();
+    updateFlyStatus();
+    showToast(`Saved Current Rank: Rank ${RANKS[id - 1].roman}`);
+  }
+
+  function setCalcTargetRank(id) {
+    calcTargetRankId = id;
+    renderCalculator();
+  }
+
+  function toggleCalculatorDrawer() {
+    calcDrawerOpen = !calcDrawerOpen;
+    document.getElementById('calc-drawer-body').classList.toggle('hidden', !calcDrawerOpen);
+    document.getElementById('calc-drawer-btn').setAttribute('aria-expanded', String(calcDrawerOpen));
+    document.getElementById('calc-drawer-chevron').textContent = calcDrawerOpen ? 'Close ↑' : 'Open Calculator ↓';
+  }
+
+  function renderRankLadder() {
+    const container = document.getElementById('rank-ladder');
+    const visible = explorerTier === 'All' ? RANKS : RANKS.filter(r => r.tier === explorerTier);
+    container.innerHTML = visible.map(r => {
+      const st = TIER_STYLES[r.tier];
+      const sel = r.id === selectedRankId;
+      const done = r.id <= currentRankId;
+      return `
+        <button
+          type="button"
+          onclick="selectRank(${r.id})"
+          class="relative flex items-center justify-center py-2.5 px-1 rounded-xl border font-mono text-sm font-bold transition-all
+            ${sel ? `${st.bg} ${st.border} ${st.text} ring-2 ${st.ring} scale-[1.03]` : 'bg-night-900/75 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white'}"
+          title="Rank ${r.roman}"
+        >
+          ${done ? `<span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-pine text-night-950 flex items-center justify-center text-[10px] font-bold">✓</span>` : ''}
+          <span>${r.roman}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderRankDetail() {
+    const r = RANKS[selectedRankId - 1];
+    const st = TIER_STYLES[r.tier];
+    const isCur = r.id === currentRankId;
+
+    const catsHtml = Object.entries(r.reqs).map(([catKey, stats]) => {
+      const meta = CATEGORY_META[catKey];
+      const rows = Object.entries(stats).map(([label, val]) => {
+        const valHtml = DISTANCE_KEYS.has(label)
+          ? formatDistanceValue(val)
+          : `<span class="font-mono font-semibold text-white text-right tabular-nums">${val}</span>`;
+        return `
+          <div class="flex items-center justify-between gap-3 py-2 border-b border-white/5 last:border-0 text-sm">
+            <span class="text-slate-300">${label}</span>
+            ${valHtml}
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="rounded-2xl bg-night-950/65 border border-gold/12 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider ${meta.color} mb-2.5">${meta.title}</div>
+          <div>${rows}</div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('rank-detail-card').innerHTML = `
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gold/15 mb-6">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl ${st.bg} border ${st.border} ${st.text} font-mono font-extrabold text-2xl flex items-center justify-center shrink-0">
+            ${r.roman}
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">Rank ${r.roman}${r.subtitle ? ` <span class="text-slate-400 font-semibold text-xl">(${r.subtitle})</span>` : ''}</h3>
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider ${st.bg} ${st.text} border ${st.border}">${r.tier}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 mb-0">Playtime: <span class="font-mono text-white font-semibold tabular-nums">${r.playtime}</span></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="setCurrentRank(${r.id})"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all
+              ${isCur ? 'bg-pine/20 border-pine text-pine' : 'bg-night-950/80 border-pine/35 text-pine hover:bg-pine/15'}"
+          >
+            ${isCur ? '✓ My Current Rank' : 'Set as My Rank'}
+          </button>
+          <button type="button" onclick="selectRank(${r.id - 1})" ${r.id === 1 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-night-950/80 border border-gold/20 text-xs font-semibold text-slate-200 hover:border-ice/50 disabled:opacity-35 transition-all">← Prev</button>
+          <button type="button" onclick="selectRank(${r.id + 1})" ${r.id === 15 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-night-950/80 border border-gold/20 text-xs font-semibold text-slate-200 hover:border-ice/50 disabled:opacity-35 transition-all">Next →</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <!-- Costs -->
+        <div class="rounded-2xl bg-night-950/60 border border-gold/15 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Rank-Up Cost</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-night-900/90 border border-white/5 p-3.5">
+              <div class="text-xs text-slate-400 mb-1">Money</div>
+              <div class="font-mono text-lg font-bold text-pine tabular-nums">${r.moneyDisplay}</div>
+            </div>
+            <div class="rounded-xl bg-night-900/90 border border-white/5 p-3.5">
+              <div class="text-xs text-slate-400 mb-1">EXP</div>
+              <div class="font-mono text-lg font-bold text-ice tabular-nums">${r.expDisplay}${r.exp > 0 ? ' EXP' : ''}</div>
+            </div>
+          </div>
+          ${r.items.length > 0 ? `
+            <div class="mt-3.5 rounded-xl bg-crimson/10 border border-crimson/35 p-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-crimson mb-2">Required Items (Consumed)</div>
+              <div class="flex flex-wrap gap-2">
+                ${r.items.map(it => `<span class="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-night-950/90 border border-crimson/30 text-white tabular-nums">${it.qty} ${it.name}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Rewards -->
+        <div class="rounded-2xl bg-gradient-to-br from-gold/10 via-night-950/75 to-pine/10 border border-gold/25 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-gold mb-3">Instant Rewards</div>
+          <div class="flex flex-wrap gap-2.5">
+            ${r.rewards.map(rew => `
+              <div class="inline-flex items-center gap-2 rounded-xl bg-night-950/85 border ${rew.type === 'claimblocks' ? 'border-pine/40' : 'border-gold/25'} px-3.5 py-2.5">
+                <span class="font-semibold text-sm ${rew.type === 'claimblocks' ? 'text-pine' : 'text-white'}">${rew.label}</span>
+                ${rew.badge ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-ice/15 text-ice border border-ice/30">${rew.badge}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${r.tipNote ? `
+        <div class="mb-5 rounded-2xl bg-ice/10 border border-ice/30 px-4 py-3 text-xs sm:text-sm text-slate-200 flex items-start gap-2.5">
+          <span class="text-ice font-bold shrink-0">🪽</span>
+          <span>${r.tipNote}</span>
+        </div>
+      ` : ''}
+
+      ${r.note ? `
+        <div class="rounded-2xl bg-night-950/60 border border-pine/25 p-6 text-center text-slate-200 font-medium">${r.note}</div>
+      ` : `
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${catsHtml}</div>
+      `}
+    `;
+  }
+
+  function populateRankDropdowns() {
+    const navSelect = document.getElementById('nav-rank-select');
+    if (navSelect) {
+      navSelect.innerHTML = RANKS.map(r =>
+        `<option value="${r.id}" class="bg-night-950 text-white" ${r.id === currentRankId ? 'selected' : ''}>${r.roman}</option>`
+      ).join('');
+    }
+    document.getElementById('calc-current-select').innerHTML = RANKS.map(r =>
+      `<option value="${r.id}" ${r.id === currentRankId ? 'selected' : ''}>Rank ${r.roman}${r.subtitle ? ' (' + r.subtitle + ')' : ''}</option>`
+    ).join('');
+    document.getElementById('calc-target-select').innerHTML = RANKS.map(r =>
+      `<option value="${r.id}" ${r.id === calcTargetRankId ? 'selected' : ''}>Rank ${r.roman}${r.subtitle ? ' (' + r.subtitle + ')' : ''}</option>`
+    ).join('');
+  }
+
+  function renderCalculator() {
+    const out = document.getElementById('calculator-output');
+    const tar = RANKS[calcTargetRankId - 1];
+    if (calcTargetRankId <= currentRankId) {
+      out.innerHTML = `<div class="rounded-xl bg-pine/10 border border-pine/30 p-4 text-sm text-slate-200">You have already reached <strong>Rank ${tar.roman}</strong>. Pick a higher Target Rank to calculate remaining costs.</div>`;
+      return;
+    }
+
+    let money = 0, exp = 0, claimBlocks = 0, rewardMoney = 0;
+    const items = {};
+    const keys = {};
+    const perks = [];
+
+    for (let i = currentRankId; i < calcTargetRankId; i++) {
+      money += RANKS[i].money;
+      exp += RANKS[i].exp;
+      RANKS[i].items.forEach(it => { items[it.name] = (items[it.name] || 0) + it.qty; });
+      RANKS[i].rewards.forEach(rew => {
+        const cbMatch = rew.label.match(/^(\d+)\s+Claim Blocks$/);
+        const moneyMatch = rew.label.match(/^\$([\d,]+)$/);
+        const keyMultiMatch = rew.label.match(/^(.+?\s+Key)\s+x(\d+)$/);
+        const keySingleMatch = rew.label.match(/^(.+?\s+Key)$/);
+        if (cbMatch) {
+          claimBlocks += Number(cbMatch[1]);
+        } else if (moneyMatch) {
+          rewardMoney += Number(moneyMatch[1].replace(/,/g, ''));
+        } else if (keyMultiMatch) {
+          keys[keyMultiMatch[1]] = (keys[keyMultiMatch[1]] || 0) + Number(keyMultiMatch[2]);
+        } else if (keySingleMatch) {
+          keys[keySingleMatch[1]] = (keys[keySingleMatch[1]] || 0) + 1;
+        } else if (rew.type !== 'info') {
+          perks.push(rew.label);
+        }
+      });
+    }
+
+    const itemEntries = Object.entries(items);
+    const rewardPills = [];
+    if (claimBlocks > 0) rewardPills.push(`<span class="px-2.5 py-1 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine tabular-nums">+${claimBlocks.toLocaleString()} Claim Blocks</span>`);
+    if (rewardMoney > 0) rewardPills.push(`<span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-xs font-bold text-gold tabular-nums">+$${rewardMoney.toLocaleString()}</span>`);
+    Object.entries(keys).forEach(([k, q]) => {
+      rewardPills.push(`<span class="px-2.5 py-1 rounded-lg bg-night-900 border border-gold/25 font-mono text-xs font-semibold text-white tabular-nums">${q}× ${k}</span>`);
+    });
+    perks.forEach(p => {
+      rewardPills.push(`<span class="px-2.5 py-1 rounded-lg bg-ice/15 border border-ice/35 text-xs font-semibold text-ice">${p}</span>`);
+    });
+
+    out.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-night-950/75 border border-pine/30 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Total Money Cost</div>
+          <div class="font-mono text-2xl font-extrabold text-pine tabular-nums">$${money.toLocaleString()}</div>
+        </div>
+        <div class="rounded-xl bg-night-950/75 border border-ice/30 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Total EXP Cost</div>
+          <div class="font-mono text-2xl font-extrabold text-ice tabular-nums">${exp.toLocaleString()} EXP</div>
+        </div>
+        <div class="rounded-xl bg-night-950/75 border border-gold/30 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Playtime Goal</div>
+          <div class="font-mono text-2xl font-extrabold text-gold tabular-nums">${tar.playtime}</div>
+        </div>
+        <div class="rounded-xl bg-night-950/75 border border-crimson/35 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-crimson mb-1">Consumed Items</div>
+          ${itemEntries.length > 0
+            ? itemEntries.map(([n, q]) => `<div class="font-mono text-xs font-bold text-white mt-1 tabular-nums">${q} × ${n}</div>`).join('')
+            : `<div class="text-sm font-semibold text-slate-400 mt-1.5">None required</div>`}
+        </div>
+      </div>
+      ${rewardPills.length > 0 ? `
+        <div class="mt-4 pt-4 border-t border-gold/10 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gold mr-1">🎁 Rewards Earned:</span>
+          ${rewardPills.join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // =========================================================================
+  // 5. OVERVIEW TABLE
+  // =========================================================================
+  function clearTableSearch() {
+    const el = document.getElementById('table-search');
+    el.value = '';
+    renderOverviewTable();
+    el.focus();
+  }
+
+  function renderOverviewTable() {
+    const q = (document.getElementById('table-search').value || '').toLowerCase().trim();
+    const tier = document.getElementById('table-tier-filter').value;
+    const hasQuery = q.length > 0;
+    document.getElementById('table-search-clear').classList.toggle('hidden', !hasQuery);
+    const kbd = document.getElementById('table-search-kbd');
+    if (kbd) {
+      kbd.classList.toggle('sm:inline-flex', !hasQuery);
+      kbd.classList.toggle('hidden', hasQuery);
+    }
+
+    const filtered = RANKS.filter(r => {
+      if (tier !== 'all' && r.tier !== tier) return false;
+      if (!q) return true;
+      return `rank ${r.roman}`.toLowerCase().includes(q) || r.rewardsText.toLowerCase().includes(q) || r.tier.toLowerCase().includes(q);
+    });
+
+    const tbody = document.getElementById('overview-tbody');
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No matching ranks found.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(r => {
+      const st = TIER_STYLES[r.tier];
+      const done = r.id <= currentRankId;
+      return `
+        <tr onclick="selectRank(${r.id}, true)" class="hover:bg-gold/5 cursor-pointer transition-colors group">
+          <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg ${st.bg} ${st.text} border ${st.border} flex items-center justify-center text-xs">${r.roman}</span>
+              <span class="text-white group-hover:text-gold transition-colors">Rank ${r.roman}</span>
+              ${done ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-pine/15 text-pine font-sans font-semibold">Done</span>' : ''}
+            </div>
+          </td>
+          <td class="py-3.5 px-4 font-mono text-pine whitespace-nowrap tabular-nums">${r.moneyDisplay}</td>
+          <td class="py-3.5 px-4 font-mono text-ice whitespace-nowrap tabular-nums">${r.expDisplay}</td>
+          <td class="py-3.5 px-4 font-mono text-slate-200 whitespace-nowrap tabular-nums">${r.playtime}</td>
+          <td class="py-3.5 px-5 text-slate-200">${r.rewardsText}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // =========================================================================
+  // 6. RANK XI CHAT COLORS PREVIEW
+  // =========================================================================
+  function setChatMode(mode) {
+    chatMode = mode;
+    ['solid', 'gradient', 'pattern', 'hex'].forEach(m => {
+      const btn = document.getElementById(`chat-btn-${m}`);
+      btn.className = m === mode
+        ? 'chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold'
+        : 'chat-mode-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/20 text-slate-300 hover:border-ice/50 hover:text-white';
+    });
+    document.getElementById('hex-picker-wrap').classList.toggle('hidden', mode !== 'hex');
+    updateChatPreview();
+  }
+
+  function updateChatPreview() {
+    const user = (document.getElementById('chat-username-input').value || 'MokokoPlayer').trim();
+    const msg = document.getElementById('chat-message-input').value || 'Happy Holidays on Mokoko!';
+    document.getElementById('chat-preview-user').textContent = user;
+
+    const el = document.getElementById('chat-preview-text');
+    if (chatMode === 'solid') {
+      el.className = 'font-semibold ml-1 text-pine';
+      el.style = '';
+      el.textContent = msg;
+    } else if (chatMode === 'gradient') {
+      el.className = 'font-bold ml-1 mk-text-gradient-holiday';
+      el.style = '';
+      el.textContent = msg;
+    } else if (chatMode === 'pattern') {
+      el.className = 'font-bold ml-1';
+      el.style = '';
+      const pal = ['#e0636b', '#fff4e2', '#7dbf8a', '#f2b857'];
+      el.innerHTML = msg.split('').map((c, i) => c === ' ' ? ' ' : `<span style="color:${pal[i % pal.length]}">${escapeHtml(c)}</span>`).join('');
+    } else {
+      const hex = document.getElementById('hex-color-input').value;
+      document.getElementById('hex-value-label').textContent = hex;
+      el.className = 'font-semibold ml-1';
+      el.style.color = hex;
+      el.textContent = msg;
+    }
+  }
+
+  // =========================================================================
+  // 7. EASY PLAYER GUIDE (TABBED + INSTANT SEARCH)
+  // =========================================================================
+  function setGuideTab(tabId) {
+    activeGuideTab = tabId;
+    document.getElementById('guide-search').value = '';
+    renderPlayerGuide();
+  }
+
+  function clearGuideSearch() {
+    const el = document.getElementById('guide-search');
+    el.value = '';
+    renderPlayerGuide();
+    el.focus();
+  }
+
+  function getStatusBadgeClass(status) {
+    if (status === 'Consumed') return 'bg-gold/15 text-gold border-gold/30';
+    if (status === 'Job Level' || status === 'Challenge') return 'bg-ice/15 text-ice border-ice/30';
+    return 'bg-pine/15 text-pine border-pine/30';
+  }
+
+  function renderPlayerGuide() {
+    const rawQuery = (document.getElementById('guide-search').value || '').trim();
+    const query = rawQuery.toLowerCase();
+    document.getElementById('guide-search-clear').classList.toggle('hidden', query.length === 0);
+
+    document.getElementById('guide-tabs').innerHTML = GUIDE_CATEGORIES.map(cat => {
+      const active = !query && activeGuideTab === cat.id;
+      return `
+        <button
+          type="button"
+          onclick="setGuideTab('${cat.id}')"
+          class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-2
+            ${active ? 'bg-ice/20 border-ice text-ice' : 'bg-night-900/75 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white'}"
+        >
+          <span>${cat.label}</span>
+          <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono ${active ? 'bg-ice/25 text-white' : 'bg-white/5 text-slate-400'}">${cat.count}</span>
+        </button>
+      `;
+    }).join('');
+
+    document.getElementById('distance-cheat-sheet').classList.toggle('hidden', Boolean(query) || activeGuideTab !== 'movement');
+
+    const items = query
+      ? PLAYER_GUIDE_ITEMS.filter(it =>
+          it.title.toLowerCase().includes(query) ||
+          it.desc.toLowerCase().includes(query) ||
+          it.tip.toLowerCase().includes(query) ||
+          it.startsAt.toLowerCase().includes(query)
+        )
+      : PLAYER_GUIDE_ITEMS.filter(it => it.cat === activeGuideTab);
+
+    const grid = document.getElementById('guide-cards-grid');
+    if (items.length === 0) {
+      grid.innerHTML = `<div class="col-span-full mk-glass-card rounded-2xl p-8 text-center text-slate-400 text-sm">No requirements match "${escapeHtml(rawQuery)}".</div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map(it => `
+      <div class="mk-glass-card mk-glass-hover rounded-2xl overflow-hidden flex flex-col justify-between">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-night-950/90 border border-gold/20 flex items-center justify-center text-lg shrink-0">${it.icon}</span>
+              <div>
+                <h3 class="font-display font-bold text-white text-base leading-snug mb-0">${it.title}</h3>
+                <span class="text-[11px] font-mono text-slate-400">Starts at ${it.startsAt}</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border shrink-0 ${getStatusBadgeClass(it.status)}">
+              ${it.status}
+            </span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed mb-0">${it.desc}</p>
+        </div>
+        <div class="px-5 py-3 bg-night-950/65 border-t border-gold/10 text-xs text-slate-300 flex items-start gap-2">
+          <span class="text-gold font-bold shrink-0">Tip:</span>
+          <span>${it.tip}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // =========================================================================
+  // 8. SCROLL-SPY, KEYBOARD SHORTCUTS, BACK TO TOP, CALM MODE & SNOWFALL
+  // =========================================================================
+  function initScrollSpy() {
+    const navContainer = document.getElementById('desktop-nav');
+    const navLinks = Array.from(document.querySelectorAll('#desktop-nav .nav-link[href^="#"]'));
+    const sections = navLinks
+      .map(link => document.getElementById(link.dataset.section))
+      .filter(Boolean);
+
+    if (sections.length === 0) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = (href) => {
+      navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === href;
+        link.classList.toggle('active', isMatch);
+        if (isMatch) {
+          link.setAttribute('aria-current', 'true');
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref('#' + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? '#' + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        setActiveHref(link.getAttribute('href'));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+      e.preventDefault();
+      const el = document.getElementById('table-search');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.focus({ preventScroll: true }), 220);
+    } else if (e.key === 'Escape') {
+      if (document.activeElement && document.activeElement.id === 'table-search') {
+        if (document.activeElement.value) clearTableSearch();
+        document.activeElement.blur();
+      } else if (document.activeElement && document.activeElement.id === 'guide-search') {
+        if (document.activeElement.value) clearGuideSearch();
+        document.activeElement.blur();
+      }
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('back-to-top');
+    if (window.scrollY > 450) {
+      btn.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+    } else {
+      btn.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+    }
+  }, { passive: true });
+
+  // Subtle Depth-Layered Snowfall
+  const snowCanvas = document.getElementById('snow-canvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  let flakes = [];
+  let snowAnimId = null;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.documentElement.classList.contains('calm')) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function toggleSnow() {
+    snowEnabled = !snowEnabled;
+    const label = document.getElementById('snow-toggle-label');
+    document.getElementById('snow-toggle').setAttribute('aria-pressed', String(snowEnabled));
+    if (snowEnabled && !document.documentElement.classList.contains('calm')) {
+      label.textContent = 'Snow: On';
+      snowCanvas.style.display = 'block';
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      label.textContent = snowEnabled ? 'Snow: Paused' : 'Snow: Off';
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = 'none';
+    }
+  }
+
+  // Calm Mode Toggle
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains('calm');
+    const btn = document.getElementById('calm-toggle');
+    btn.setAttribute('aria-pressed', String(on));
+    document.getElementById('calm-ico').textContent = on ? '🌿' : '🍃';
+    document.getElementById('calm-label').textContent = on ? 'Calm: On' : 'Calm';
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = 'none';
+      if (snowEnabled) document.getElementById('snow-toggle-label').textContent = 'Snow: Paused';
+    } else if (snowEnabled) {
+      document.getElementById('snow-toggle-label').textContent = 'Snow: On';
+      snowCanvas.style.display = 'block';
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    }
+  }
+
+  function toggleCalm() {
+    document.documentElement.classList.toggle('calm');
+    try { localStorage.setItem('mk-calm', document.documentElement.classList.contains('calm') ? '1' : '0'); } catch (e) {}
+    updateCalmUI();
+  }
+
+  try {
+    const c = localStorage.getItem('mk-calm');
+    if (c === '1' || (c === null && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('calm');
+    }
+  } catch (e) {}
+
+  // Expose handlers cleanly to inline HTML attributes
+  Object.assign(window, {
+    copyText,
+    setCurrentRank,
+    setCalcTargetRank,
+    toggleCalculatorDrawer,
+    setDistanceUnit,
+    setExplorerTier,
+    selectRank,
+    renderOverviewTable,
+    clearTableSearch,
+    setChatMode,
+    updateChatPreview,
+    toggleFly,
+    setGuideTab,
+    clearGuideSearch,
+    renderPlayerGuide,
+    toggleSnow,
+    toggleCalm
+  });
+
+  window.addEventListener('resize', resizeSnow);
+
+  function initRanksPage() {
+    populateRankDropdowns();
+    setDistanceUnit('km');
+    setExplorerTier('All');
+    renderCalculator();
+    renderOverviewTable();
+    setChatMode('gradient');
+    renderPlayerGuide();
+    updateFlyStatus();
+    initScrollSpy();
+    resizeSnow();
+    updateCalmUI();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      snowEnabled = false;
+      document.getElementById('snow-toggle').setAttribute('aria-pressed', 'false');
+      document.getElementById('snow-toggle-label').textContent = 'Snow: Off';
+    } else if (!document.documentElement.classList.contains('calm')) {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    initRanksPage();
+  } else {
+    window.addEventListener('load', initRanksPage);
+  }
+})();
+</script>
 </body>
 </html>
