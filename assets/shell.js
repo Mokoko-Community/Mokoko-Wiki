@@ -75,6 +75,13 @@
     + '    <kbd>/</kbd>'
     + '  </div>'
     + '  <div class="topbar-right">'
+    + '    <div class="menu-wrap toc-wrap" id="tocWrap" hidden>'
+    + '      <button class="toc-button" id="tocBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tocDropdown">'
+    + '        <span>On this page</span>'
+    + '        ' + icon('<path d="M6 9l6 6 6-6"/>')
+    + '      </button>'
+    + '      <nav class="dropdown toc-dropdown" id="tocDropdown" aria-label="On this page"></nav>'
+    + '    </div>'
     + '    <a class="icon-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
