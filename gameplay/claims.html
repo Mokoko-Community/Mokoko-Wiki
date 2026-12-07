@@ -634,7 +634,7 @@
               </button>
               <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-ice/30 text-xs font-semibold text-slate-200">
                 <span class="w-2 h-2 rounded-full bg-ice"></span>
-                <span class="font-mono font-bold text-white">23</span> Player Commands
+                <span class="font-mono font-bold text-white">19</span> Player Commands
               </span>
             </div>
           </div>
@@ -907,9 +907,9 @@
           <div>
             <span class="font-display italic text-lg text-pine">Command Reference</span>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">📜 Managing Trust &amp; Claims</h2>
-            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">All 23 GriefPrevention player commands with short aliases. Click any command to copy it instantly, or enter a friend's name below.</p>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">All 19 GriefPrevention player commands. Click any command to copy it instantly, or enter a friend's name below.</p>
           </div>
-          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">23 Player Commands</span>
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">19 Player Commands</span>
         </div>
 
         <!-- Interactive Quick Trust Builder + Search Filter Bar -->
@@ -940,7 +940,7 @@
               <input
                 id="cmd-search"
                 type="search"
-                placeholder="🔍 Filter commands, aliases, or effects (e.g. /t, /ct, subdivide, claimblocks, trapped)…"
+                placeholder="🔍 Filter commands or effects (e.g. trust, subdivide, claimblocks, trapped)…"
                 aria-label="Filter claim commands"
                 class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
               >
@@ -956,11 +956,11 @@
             </div>
 
             <div class="flex flex-wrap gap-1.5" id="cmd-cats" aria-label="Filter commands by category">
-              <button type="button" data-cmd-cat="All" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold">✨ All (23)</button>
+              <button type="button" data-cmd-cat="All" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold">✨ All (19)</button>
               <button type="button" data-cmd-cat="Trust" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🤝 Trust (7)</button>
-              <button type="button" data-cmd-cat="Claims" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🗺️ Claims &amp; Modes (6)</button>
-              <button type="button" data-cmd-cat="Blocks" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🧱 Claim Blocks (2)</button>
-              <button type="button" data-cmd-cat="Utility" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🛡️ Utility &amp; Chat (8)</button>
+              <button type="button" data-cmd-cat="Claims" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🗺️ Claims &amp; Modes (5)</button>
+              <button type="button" data-cmd-cat="Blocks" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🧱 Claim Blocks (1)</button>
+              <button type="button" data-cmd-cat="Utility" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white">🛡️ Utility &amp; Chat (6)</button>
             </div>
           </div>
         </div>
@@ -971,7 +971,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  <th class="py-3.5 px-5">Command &amp; Alias</th>
+                  <th class="py-3.5 px-5">Command</th>
                   <th class="py-3.5 px-4">Effect</th>
                   <th class="py-3.5 px-4 hidden sm:table-cell">Category</th>
                   <th class="py-3.5 px-5 text-right">Action</th>
@@ -1062,13 +1062,12 @@
   const $ = id => document.getElementById(id);
 
   // =========================================================================
-  // 1. ALL 23 GRIEFPREVENTION PLAYER COMMANDS (WITH ALIASES)
+  // 1. ALL 19 GRIEFPREVENTION PLAYER COMMANDS
   // =========================================================================
   const COMMANDS = [
     // Trust Commands (7)
     {
       cmd: "/trust <player/public>",
-      alias: "/t",
       copy: "/trust ",
       effect: "Gives another player permission to edit in your claim",
       cat: "Trust",
@@ -1076,7 +1075,6 @@
     },
     {
       cmd: "/untrust <player>",
-      alias: "/ut",
       copy: "/untrust ",
       effect: "Revokes any permissions granted to a player in your claim",
       cat: "Trust",
@@ -1084,7 +1082,6 @@
     },
     {
       cmd: "/accesstrust <player>",
-      alias: "/at",
       copy: "/accesstrust ",
       effect: "Gives a player permission to use your buttons, levers, and beds",
       cat: "Trust",
@@ -1092,7 +1089,6 @@
     },
     {
       cmd: "/containertrust <player>",
-      alias: "/ct",
       copy: "/containertrust ",
       effect: "Gives a player permission to use your buttons, levers, beds, crafting gear, containers, and animals",
       cat: "Trust",
@@ -1100,7 +1096,6 @@
     },
     {
       cmd: "/permissiontrust <player>",
-      alias: "/pt",
       copy: "/permissiontrust ",
       effect: "Grants a player permission to share their permission level with others",
       cat: "Trust",
@@ -1108,7 +1103,6 @@
     },
     {
       cmd: "/trustlist",
-      alias: "",
       copy: "/trustlist",
       effect: "Lists the permissions for the claim you're standing in",
       cat: "Trust",
@@ -1116,17 +1110,15 @@
     },
     {
       cmd: "/untrust all",
-      alias: "",
       copy: "/untrust all",
       effect: "Removes all permissions for all players in your claim",
       cat: "Trust",
       tone: "crimson"
     },
 
-    // Claims & Shovel Modes (6)
+    // Claims & Shovel Modes (5)
     {
       cmd: "/abandonclaim",
-      alias: "",
       copy: "/abandonclaim",
       effect: "Deletes the claim you're standing in",
       cat: "Claims",
@@ -1134,7 +1126,6 @@
     },
     {
       cmd: "/abandonallclaims",
-      alias: "",
       copy: "/abandonallclaims",
       effect: "Deletes all of your claims",
       cat: "Claims",
@@ -1142,7 +1133,6 @@
     },
     {
       cmd: "/claimslist",
-      alias: "",
       copy: "/claimslist",
       effect: "Lists your claims and claim block details",
       cat: "Claims",
@@ -1150,7 +1140,6 @@
     },
     {
       cmd: "/subdivideclaims",
-      alias: "/sc",
       copy: "/subdivideclaims",
       effect: "Switches your shovel to subdivision mode, so you can subdivide your claims",
       cat: "Claims",
@@ -1158,43 +1147,24 @@
     },
     {
       cmd: "/restrictsubclaim",
-      alias: "/rsc",
       copy: "/restrictsubclaim",
       effect: "Restricts a subclaim, so that it inherits no permissions from the parent claim",
       cat: "Claims",
       tone: "gold"
     },
-    {
-      cmd: "/basicclaims",
-      alias: "/bc",
-      copy: "/basicclaims",
-      effect: "Puts your shovel back in basic claims mode",
-      cat: "Claims",
-      tone: "pine"
-    },
 
-    // Claim Blocks Economy (2)
+    // Claim Blocks Economy (1)
     {
       cmd: "/buyclaimblocks <amount>",
-      alias: "/buyclaim",
       copy: "/buyclaimblocks ",
       effect: "Converts server money to claim blocks",
       cat: "Blocks",
       tone: "pine"
     },
-    {
-      cmd: "/sellclaimblocks <amount>",
-      alias: "/sellclaim",
-      copy: "/sellclaimblocks ",
-      effect: "Converts claim blocks to server money",
-      cat: "Blocks",
-      tone: "gold"
-    },
 
-    // Utility, Safety & Chat (8)
+    // Utility, Safety & Chat (6)
     {
       cmd: "/claimexplosions",
-      alias: "",
       copy: "/claimexplosions",
       effect: "Toggles if explosions are allowed in the claim",
       cat: "Utility",
@@ -1202,7 +1172,6 @@
     },
     {
       cmd: "/givepet <player>",
-      alias: "",
       copy: "/givepet ",
       effect: "Gives away a tamed animal to another player",
       cat: "Utility",
@@ -1210,31 +1179,13 @@
     },
     {
       cmd: "/trapped",
-      alias: "",
       copy: "/trapped",
       effect: "Gets you out of a land claim you're trapped inside",
       cat: "Utility",
       tone: "pine"
     },
     {
-      cmd: "/unlockdrops",
-      alias: "",
-      copy: "/unlockdrops",
-      effect: "Allows other players to pick up items you dropped when you died",
-      cat: "Utility",
-      tone: "ice"
-    },
-    {
-      cmd: "/siege <player>",
-      alias: "",
-      copy: "/siege ",
-      effect: "Besieges a player (disabled by default)",
-      cat: "Utility",
-      tone: "crimson"
-    },
-    {
       cmd: "/ignoreplayer <player>",
-      alias: "/ignore",
       copy: "/ignoreplayer ",
       effect: "Ignores a target player's chat messages",
       cat: "Utility",
@@ -1242,7 +1193,6 @@
     },
     {
       cmd: "/unignoreplayer <player>",
-      alias: "/unignore",
       copy: "/unignoreplayer ",
       effect: "Un-ignores a target player's chat messages",
       cat: "Utility",
@@ -1250,7 +1200,6 @@
     },
     {
       cmd: "/ignoredplayerlist",
-      alias: "/ignorelist",
       copy: "/ignoredplayerlist",
       effect: "Lists all players currently ignored",
       cat: "Utility",
@@ -1357,6 +1306,10 @@
   // =========================================================================
   const playerInput = $("trust-player-input");
 
+  function formatPlayerCmd(template, name) {
+    return name ? template.replace(/<player(?:\/public)?>/g, name) : template;
+  }
+
   function updateQuickPlayerButtons() {
     const name = playerInput.value.trim();
     document.querySelectorAll("#quick-player-cmds button[data-player-cmd]").forEach(btn => {
@@ -1365,7 +1318,10 @@
     });
   }
 
-  playerInput.addEventListener("input", updateQuickPlayerButtons);
+  playerInput.addEventListener("input", () => {
+    updateQuickPlayerButtons();
+    renderCommands();
+  });
 
   $("quick-player-cmds").addEventListener("click", e => {
     const btn = e.target.closest("button[data-player-cmd]");
@@ -1379,14 +1335,16 @@
   function renderCommands() {
     const rawQ = $("cmd-search").value;
     const q = rawQ.toLowerCase().trim();
+    const friendName = playerInput.value.trim();
     $("cmd-clear").hidden = rawQ.length === 0;
     $("cmd-kbd").hidden = rawQ.length > 0;
 
     const filtered = COMMANDS.filter(item => {
       if (curCmdCat !== "All" && item.cat !== curCmdCat) return false;
       if (!q) return true;
+      const resolvedCmd = formatPlayerCmd(item.cmd, friendName).toLowerCase();
       return item.cmd.toLowerCase().includes(q) ||
-        (item.alias && item.alias.toLowerCase().includes(q)) ||
+        resolvedCmd.includes(q) ||
         item.effect.toLowerCase().includes(q) ||
         item.cat.toLowerCase().includes(q);
     });
@@ -1397,29 +1355,32 @@
       return;
     }
 
-    tbody.innerHTML = filtered.map(item => `
-      <tr class="hover:bg-gold/5 transition-colors group">
-        <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">${esc(item.cmd)}</code>
-            ${item.alias ? `<span class="px-2 py-0.5 rounded-md bg-night-900 border border-gold/20 text-[11px] font-semibold text-slate-300" title="Short alias">${esc(item.alias)}</span>` : ""}
-          </div>
-        </td>
-        <td class="py-3.5 px-4 text-slate-200">${esc(item.effect)}</td>
-        <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap">
-          <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border ${TONE_BADGES[item.tone]}">${esc(item.cat)}</span>
-        </td>
-        <td class="py-3.5 px-5 text-right whitespace-nowrap">
-          <button
-            type="button"
-            data-copy-cmd="${esc(item.copy)}"
-            class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-all"
-          >
-            📋 Copy
-          </button>
-        </td>
-      </tr>
-    `).join("");
+    tbody.innerHTML = filtered.map(item => {
+      const hasPlaceholder = /<player(?:\/public)?>/.test(item.cmd);
+      const displayCmd = formatPlayerCmd(item.cmd, friendName);
+      const copyCmd = (hasPlaceholder && friendName) ? displayCmd : item.copy;
+
+      return `
+        <tr class="hover:bg-gold/5 transition-colors group">
+          <td class="py-3.5 px-5 font-mono font-bold whitespace-nowrap">
+            <code class="px-2.5 py-1 rounded-lg bg-night-950/90 border border-gold/25 text-gold text-xs sm:text-sm">${esc(displayCmd)}</code>
+          </td>
+          <td class="py-3.5 px-4 text-slate-200">${esc(item.effect)}</td>
+          <td class="py-3.5 px-4 hidden sm:table-cell whitespace-nowrap">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold border ${TONE_BADGES[item.tone]}">${esc(item.cat)}</span>
+          </td>
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <button
+              type="button"
+              data-copy-cmd="${esc(copyCmd)}"
+              class="px-3 py-1.5 rounded-xl bg-night-950/85 hover:bg-gold/20 border border-gold/25 hover:border-gold text-xs font-mono font-semibold text-slate-200 hover:text-gold transition-all"
+            >
+              📋 Copy
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
   }
 
   $("cmd-tbody").addEventListener("click", e => {
