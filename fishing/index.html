@@ -1,31 +1,395 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Fishing · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Fishing · Mokoko! Community Wiki</title>
+  <meta name="description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 16 fishing commands.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO FISHING — HARBOR DOCK & ANGLER'S LOGBOOK EDITION
+       Same Cocoa & Candlelight palette, unique pier & tackle-box
+       architecture scoped under .mk-fishing.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(165, 201, 217, .15), transparent 64%),
+        radial-gradient(ellipse 55% 40% at 12% 95%, rgba(242, 184, 87, .13), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-fishing,
+    .mk-fishing *,
+    .mk-fishing *::before,
+    .mk-fishing *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-fishing button,
+    .mk-fishing input,
+    .mk-fishing select {
+      font-family: inherit;
+    }
+
+    .mk-fishing button {
+      cursor: pointer;
+    }
+
+    .mk-fishing h1,
+    .mk-fishing h2,
+    .mk-fishing h3,
+    .mk-fishing .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-fishing h1,
+    .mk-fishing h2,
+    .mk-fishing h3,
+    .mk-fishing p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-fishing .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-fishing .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-fishing .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-fishing .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Harbor Dock Hero Card (Reversed Split: Interactive Pier on Left, Title on Right) */
+    .mk-harbor-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 55% at 22% 100%, rgba(165, 201, 217, .16), transparent 68%),
+        radial-gradient(ellipse 55% 50% at 85% 0%, rgba(242, 184, 87, .16), transparent 68%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .26);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #a5c9d9 38%, #ffd479 72%, #7dbf8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(165, 201, 217, .38)) drop-shadow(0 0 28px rgba(242, 184, 87, .24));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(165, 201, 217, .3)) drop-shadow(0 0 24px rgba(242, 184, 87, .18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(165, 201, 217, .55)) drop-shadow(0 0 36px rgba(242, 184, 87, .32)); }
+    }
+
+    /* Interactive Harbor Pier & Bobber Scene */
+    .mk-pier-stage {
+      background: linear-gradient(180deg, #1b1726 0%, #2a2133 48%, #1d3547 50%, #132533 100%);
+      border: 1px solid rgba(165, 201, 217, .30);
+      box-shadow: inset 0 2px 16px rgba(0, 0, 0, .65);
+    }
+    .mk-water-shimmer {
+      animation: mkWaterWave 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes mkWaterWave {
+      from { transform: translateX(-4px); opacity: .55; }
+      to { transform: translateX(4px); opacity: .9; }
+    }
+    .mk-bobber-float {
+      transform-origin: 186px 96px;
+      animation: mkBobberFloat 2.4s ease-in-out infinite;
+      transition: transform .25s ease;
+    }
+    .mk-bobber-bite {
+      animation: mkBobberBite .32s ease-in-out infinite !important;
+    }
+    @keyframes mkBobberFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes mkBobberBite {
+      0%, 100% { transform: translateY(2px) rotate(-6deg); }
+      50% { transform: translateY(9px) rotate(6deg); }
+    }
+    .mk-ripple {
+      transform-origin: 186px 98px;
+      animation: mkRippleExpand 2.2s ease-out infinite;
+    }
+    @keyframes mkRippleExpand {
+      0% { opacity: .75; transform: scale(.6); }
+      100% { opacity: 0; transform: scale(1.7); }
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    #cmd-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-fishing *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-fishing [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-fishing .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-fishing .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-fishing .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-harbor-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-fishing .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-fishing .text-slate-200,
+    [data-theme="light"] .mk-fishing .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-fishing .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-fishing .bg-night-950,
+    [data-theme="light"] .mk-fishing .bg-night-950\/70,
+    [data-theme="light"] .mk-fishing .bg-night-950\/75,
+    [data-theme="light"] .mk-fishing .bg-night-950\/80,
+    [data-theme="light"] .mk-fishing .bg-night-950\/85,
+    [data-theme="light"] .mk-fishing .bg-night-950\/90,
+    [data-theme="light"] .mk-fishing .bg-night-900,
+    [data-theme="light"] .mk-fishing .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #1b4e6b 0%, #9c6114 45%, #266b43 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-pier-stage .text-slate-200 {
+      color: #e2d2bb !important;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,58 +399,809 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Fishing</div>
-    <h1>Fishing</h1>
-    <p class="lede">Mokoko's fishing runs on PyroFishingPro &mdash; cast for custom-tier fish, level up, and earn entropy to spend on rod augments.</p>
+    <div class="mk-fishing font-sans antialiased selection:bg-ice/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🎣 Mokoko's fishing runs on PyroFishingPro. Enable JavaScript for the interactive Casting Pier Simulator, Tier XP Calculator, and command search.
+        </p>
+      </noscript>
 
-<p>Cast your rod into any body of water and wait for a bite &mdash; PyroFishingPro layers custom fish, levels, and currency on top of vanilla fishing. If you're not landing custom fish after a few pulls, check your fish codex to see where each one can be found.</p>
-<h2>Core mechanics</h2>
-<div class="cards">
-  <div class="card"><h3>Level</h3><p>Rises from catching fish. Unlocks augment crafting, the Fishing Totem (level 20), and skill points.</p></div>
-  <div class="card"><h3>Entropy</h3><p>The plugin's currency &mdash; earned by catching and gutting fish, spent on augments.</p></div>
-  <div class="card"><h3>Augments</h3><p>Custom rod enchantments bought with entropy. See <a href="../fishing/augments">Augments</a>.</p></div>
-</div>
-<h2>Fishing XP by tier</h2>
-<div class="table-wrap">
-<table>
-  <tr><th>Tier</th><th>XP</th></tr>
-  <tr><td>Bronze</td><td>75</td></tr>
-  <tr><td>Silver</td><td>150</td></tr>
-  <tr><td>Gold</td><td>300</td></tr>
-  <tr><td>Diamond</td><td>700</td></tr>
-  <tr><td>Platinum</td><td>1,900</td></tr>
-  <tr><td>Mythical</td><td>6,000</td></tr>
-</table>
-</div>
-<p>Check your level anytime with <code class="inline">/fish stats</code>. Note this is entirely separate from mcMMO or similar leveling plugins.</p>
-<div class="callout"><b>Server rule:</b> autofishing is allowed with any client, but only one account per person may autofish &mdash; no alts. See <a href="../getting-started/rules">Server Rules</a>.</div>
-<h2>Commands</h2>
-<div class="table-wrap">
-<table>
-  <tr><th>Command</th><th>What it does</th></tr>
-  <tr><td><code class="inline">/fish</code></td><td>Opens the basic fishing help menu</td></tr>
-  <tr><td><code class="inline">/fish menu</code></td><td>Opens the main fishing menu</td></tr>
-  <tr><td><code class="inline">/fish codex</code></td><td>Browse the fish codex</td></tr>
-  <tr><td><code class="inline">/fish shop</code></td><td>Sell your caught fish</td></tr>
-  <tr><td><code class="inline">/fish scales</code></td><td>Risk fish for a scaled price &mdash; higher or lower</td></tr>
-  <tr><td><code class="inline">/fish gut</code></td><td>Gut fish for entropy</td></tr>
-  <tr><td><code class="inline">/fish bait</code></td><td>Opens the bait store</td></tr>
-  <tr><td><code class="inline">/fish stats &lt;player&gt;</code></td><td>View fishing stats for yourself or another player</td></tr>
-  <tr><td><code class="inline">/fish bag</code></td><td>Opens your Fish Bag</td></tr>
-  <tr><td><code class="inline">/fish augment</code></td><td>Opens the Augment menu</td></tr>
-  <tr><td><code class="inline">/fish augments</code></td><td>View all available augments</td></tr>
-  <tr><td><code class="inline">/fish entropy</code></td><td>Check your entropy balance</td></tr>
-  <tr><td><code class="inline">/fish boosters</code></td><td>View your active entropy boosters</td></tr>
-  <tr><td><code class="inline">/fish deliveries</code></td><td>Opens the Deliveries menu</td></tr>
-  <tr><td><code class="inline">/fish skills</code></td><td>View and spend Fishing Skill points</td></tr>
-  <tr><td><code class="inline">/ft info</code></td><td>View info on the current fishing tournament</td></tr>
-</table>
-</div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../gameplay/tv"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Time & Weather Voting</span></a><a class="pagenav-card next" href="../fishing/selling"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">How to Sell Fish</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#core-mechanics" data-section="core-mechanics" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚙️ Core Mechanics</a>
+          <a href="#tier-xp" data-section="tier-xp" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🐟 Tier XP &amp; Calc</a>
+          <a href="#commands-sec" data-section="commands-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Commands (16)</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            title="Search commands (press /)"
+            aria-label="Search commands"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- REVERSED SPLIT HARBOR DOCK HERO (INTERACTIVE PIER LEFT, COPY RIGHT) -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland mb-4" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="mk-harbor-hero rounded-3xl p-5 sm:p-8 lg:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <!-- Left Column (5 cols): Interactive Harbor Pier & Bobber Simulator -->
+            <div class="lg:col-span-5 order-2 lg:order-1">
+              <div class="mk-pier-stage rounded-2xl p-4 relative overflow-hidden">
+                <div class="flex items-center justify-between text-[11px] font-mono text-ice mb-2">
+                  <span>HARBOR PIER</span>
+                  <span id="pier-catch-badge" class="px-2 py-0.5 rounded bg-night-950/85 border border-ice/30 text-ice font-bold">Ready to cast</span>
+                </div>
+
+                <svg viewBox="0 0 260 144" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <!-- Moon & Stars -->
+                  <circle cx="216" cy="24" r="10" fill="#fff4e2" opacity=".88"/>
+                  <circle cx="152" cy="18" r="1.4" fill="#fff4e2"/>
+                  <circle cx="182" cy="32" r="1.2" fill="#f2b857"/>
+                  <circle cx="44" cy="20" r="1.3" fill="#a5c9d9"/>
+
+                  <!-- Wooden Dock Planks & Pilings -->
+                  <rect x="20" y="88" width="16" height="52" fill="#4f3522"/>
+                  <rect x="86" y="88" width="16" height="52" fill="#4f3522"/>
+                  <rect x="0" y="78" width="116" height="12" rx="3" fill="#825b3e" stroke="#472e1d" stroke-width="1.5"/>
+                  <!-- Snow on Pier -->
+                  <path d="M2 78h112" stroke="#fff4e2" stroke-width="3.5" stroke-linecap="round"/>
+
+                  <!-- Lantern Post on Pier -->
+                  <rect x="24" y="42" width="5" height="36" fill="#5c3d26"/>
+                  <rect x="22" y="42" width="18" height="4" rx="1.5" fill="#5c3d26"/>
+                  <circle cx="37" cy="54" r="12" fill="#f2b857" opacity=".22"/>
+                  <rect x="33" y="48" width="8" height="11" rx="2" fill="#f2b857" stroke="#3d2819" stroke-width="1.2"/>
+
+                  <!-- Fishing Rod & Line -->
+                  <line x1="88" y1="78" x2="124" y2="46" stroke="#9b703c" stroke-width="3" stroke-linecap="round"/>
+                  <path id="pier-line" d="M124 46 Q155 72 186 94" stroke="#fff4e2" stroke-width="1.2" stroke-dasharray="2 2" fill="none" opacity=".85"/>
+
+                  <!-- Water Surface Ripples -->
+                  <ellipse class="mk-ripple" cx="186" cy="98" rx="16" ry="4.5" fill="none" stroke="#a5c9d9" stroke-width="1.3"/>
+                  <path class="mk-water-shimmer" d="M126 112h34M172 122h46M134 132h28" stroke="#a5c9d9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+
+                  <!-- Red & White Bobber -->
+                  <g id="pier-bobber" class="mk-bobber-float">
+                    <circle cx="186" cy="95" r="6" fill="#e0636b"/>
+                    <path d="M180 95a6 6 0 0 0 12 0z" fill="#fff4e2"/>
+                    <rect x="185" y="87" width="2" height="4" fill="#f2b857"/>
+                  </g>
+                </svg>
+
+                <!-- Interactive Cast / Reel Bar -->
+                <div class="mt-2 pt-2.5 border-t border-ice/20 flex items-center justify-between gap-2">
+                  <span id="pier-catch-text" class="text-xs text-slate-200 truncate">Cast into any water for custom fish!</span>
+                  <button
+                    type="button"
+                    id="pier-cast-btn"
+                    class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold font-mono text-xs font-bold transition-all shrink-0"
+                  >
+                    🎣 Cast Line
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column (7 cols): Title, Intro & Command Pills -->
+            <div class="lg:col-span-7 order-1 lg:order-2 text-center lg:text-left">
+              <p class="font-display italic text-lg text-ice mb-1.5">PyroFishingPro · Custom Tiers &amp; Augments</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Fishing</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-4">
+                Mokoko's fishing runs on <strong class="text-white">PyroFishingPro</strong> — cast for custom-tier fish, level up, and earn entropy to spend on rod augments.
+              </p>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                Cast your rod into any body of water and wait for a bite — PyroFishingPro layers custom fish, levels, and currency on top of vanilla fishing. If you're not landing custom fish after a few pulls, check your fish codex to see where each one can be found.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyText('/fish menu', 'Copied /fish menu')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                >
+                  <span>📋</span>
+                  <span class="font-mono font-bold">/fish menu</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish codex', 'Copied /fish codex')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-ice/15 border border-ice/35 text-xs font-semibold text-ice transition-all"
+                >
+                  <span>📖</span>
+                  <span class="font-mono font-bold">/fish codex</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish stats', 'Copied /fish stats')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-all"
+                >
+                  <span>📊</span>
+                  <span class="font-mono font-bold">/fish stats</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: CORE MECHANICS + SERVER AUTOFISHING RULE               -->
+      <!-- =================================================================== -->
+      <section id="core-mechanics" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">PyroFishingPro</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⚙️ Core Mechanics</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+          <!-- Level -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6 border-pine/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-xl">📈</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-pine/15 border border-pine/35 font-mono text-[11px] font-bold text-pine">Totem @ Lv 20</span>
+            </div>
+            <h3 class="font-display font-bold text-white text-xl mb-2">Level</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Rises from catching fish. Unlocks augment crafting, the <strong class="text-white">Fishing Totem (level 20)</strong>, and skill points.
+            </p>
+          </div>
+
+          <!-- Entropy -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6 border-ice/30">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl">✨</span>
+              <button type="button" onclick="copyText('/fish entropy', 'Copied /fish entropy')" class="px-2.5 py-0.5 rounded-lg bg-ice/15 hover:bg-ice/25 border border-ice/35 font-mono text-[11px] font-bold text-ice transition-colors">/fish entropy</button>
+            </div>
+            <h3 class="font-display font-bold text-white text-xl mb-2">Entropy</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              The plugin's currency — earned by catching and gutting fish, spent on augments.
+            </p>
+          </div>
+
+          <!-- Augments -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6 border-gold/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-xl">🪄</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[11px] font-bold text-gold">Rod Upgrades</span>
+              </div>
+              <h3 class="font-display font-bold text-white text-xl mb-2">Augments</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                Custom rod enchantments bought with entropy. See <a href="../fishing/augments" class="text-gold underline font-semibold">Augments</a>.
+              </p>
+            </div>
+            <a href="../fishing/augments" class="text-xs font-mono font-bold text-gold hover:underline">Browse Rod Augments →</a>
+          </div>
+        </div>
+
+        <!-- Server Rule Callout Ribbon (Verbatim Preserved) -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-5 py-4 border-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: linear-gradient(95deg, rgba(242,184,87,.14), rgba(34,24,19,.92) 60%);">
+          <div class="flex items-start sm:items-center gap-3 text-sm text-slate-200">
+            <span class="w-8 h-8 rounded-xl bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-base shrink-0">⚖️</span>
+            <span><b class="text-gold">Server rule:</b> autofishing is allowed with any client, but <strong class="text-white">only one account per person</strong> may autofish — <strong class="text-crimson">no alts</strong>. See <a href="../getting-started/rules" class="text-ice underline font-semibold">Server Rules</a>.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FISHING XP BY TIER + INTERACTIVE CATCH XP CALCULATOR     -->
+      <!-- =================================================================== -->
+      <section id="tier-xp" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">6 Fish Tiers</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🐟 Fishing XP by Tier</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 mb-5">
+          Check your level anytime with <button type="button" onclick="copyText('/fish stats', 'Copied /fish stats')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish stats</button>. Note this is entirely separate from mcMMO or similar leveling plugins.
+        </p>
+
+        <!-- 6 Tier Plaques Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5" id="tier-cards-grid"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: ANGLER'S COMMAND DECK (16 PYROFISHINGPRO COMMANDS)       -->
+      <!-- =================================================================== -->
+      <section id="commands-sec" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">16 Commands</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Fishing Commands</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Search & Filter Dock -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 shadow-xl mb-5 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <input
+                id="cmd-search"
+                type="search"
+                placeholder="🔍 Search commands or descriptions (e.g. codex, gut, scales, bait, augments, tournament)…"
+                aria-label="Search fishing commands"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="cmd-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="cmd-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+              >✕</button>
+            </div>
+            <div id="cmd-count" class="text-xs font-mono text-slate-400 shrink-0" aria-live="polite"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-2.5 border-t border-gold/10" id="cmd-cats" aria-label="Filter fishing commands by group"></div>
+        </div>
+
+        <!-- 2-Column Command Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="cmd-grid"></div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../gameplay/tv">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Time &amp; Weather Voting</span>
+      </a>
+      <a class="pagenav-card next" href="../fishing/selling">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">How to Sell Fish</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT FISHING TIERS & ALL 16 COMMANDS (100% VERBATIM PRESERVED)
+  // =========================================================================
+  const FISH_TIERS = [
+    { name: "Bronze",   xp: 75,   color: "#d49a6a", badge: "bg-[#d49a6a]/15 text-[#d49a6a] border-[#d49a6a]/35", icon: "🥉" },
+    { name: "Silver",   xp: 150,  color: "#c8d6e5", badge: "bg-[#c8d6e5]/15 text-[#c8d6e5] border-[#c8d6e5]/35", icon: "🥈" },
+    { name: "Gold",     xp: 300,  color: "#f2b857", badge: "bg-[#f2b857]/15 text-[#f2b857] border-[#f2b857]/35", icon: "🥇" },
+    { name: "Diamond",  xp: 700,  color: "#69c8cf", badge: "bg-[#69c8cf]/15 text-[#69c8cf] border-[#69c8cf]/35", icon: "💎" },
+    { name: "Platinum", xp: 1900, color: "#7dbf8a", badge: "bg-[#7dbf8a]/15 text-[#7dbf8a] border-[#7dbf8a]/35", icon: "💠" },
+    { name: "Mythical", xp: 6000, color: "#e0636b", badge: "bg-[#e0636b]/15 text-[#e0636b] border-[#e0636b]/35", icon: "🐉" }
+  ];
+
+  const COMMANDS = [
+    { cmd: "/fish",                copy: "/fish",            effect: "Opens the basic fishing help menu",                    cat: "Menus",    tone: "ice" },
+    { cmd: "/fish menu",           copy: "/fish menu",       effect: "Opens the main fishing menu",                          cat: "Menus",    tone: "gold" },
+    { cmd: "/fish codex",          copy: "/fish codex",      effect: "Browse the fish codex",                                cat: "Menus",    tone: "ice" },
+    { cmd: "/fish shop",           copy: "/fish shop",       effect: "Sell your caught fish",                                cat: "Economy",  tone: "pine" },
+    { cmd: "/fish scales",         copy: "/fish scales",     effect: "Risk fish for a scaled price — higher or lower",       cat: "Economy",  tone: "gold" },
+    { cmd: "/fish gut",            copy: "/fish gut",        effect: "Gut fish for entropy",                                 cat: "Economy",  tone: "crimson" },
+    { cmd: "/fish bait",           copy: "/fish bait",       effect: "Opens the bait store",                                 cat: "Economy",  tone: "gold" },
+    { cmd: "/fish stats <player>", copy: "/fish stats",      effect: "View fishing stats for yourself or another player",    cat: "Progress", tone: "ice" },
+    { cmd: "/fish bag",            copy: "/fish bag",        effect: "Opens your Fish Bag",                                  cat: "Menus",    tone: "pine" },
+    { cmd: "/fish augment",        copy: "/fish augment",    effect: "Opens the Augment menu",                               cat: "Augments", tone: "gold" },
+    { cmd: "/fish augments",       copy: "/fish augments",   effect: "View all available augments",                          cat: "Augments", tone: "gold" },
+    { cmd: "/fish entropy",        copy: "/fish entropy",    effect: "Check your entropy balance",                           cat: "Progress", tone: "ice" },
+    { cmd: "/fish boosters",       copy: "/fish boosters",   effect: "View your active entropy boosters",                    cat: "Progress", tone: "pine" },
+    { cmd: "/fish deliveries",     copy: "/fish deliveries", effect: "Opens the Deliveries menu",                            cat: "Progress", tone: "gold" },
+    { cmd: "/fish skills",         copy: "/fish skills",     effect: "View and spend Fishing Skill points",                  cat: "Progress", tone: "pine" },
+    { cmd: "/ft info",             copy: "/ft info",         effect: "View info on the current fishing tournament",          cat: "Events",   tone: "crimson" }
+  ];
+
+  const CMD_CATEGORIES = [
+    { k: "All",      label: "✨ All (16)" },
+    { k: "Menus",    label: "📖 Menus & Codex (4)" },
+    { k: "Economy",  label: "💰 Sell, Gut & Bait (4)" },
+    { k: "Progress", label: "📊 Stats & Skills (5)" },
+    { k: "Augments", label: "🪄 Augments (2)" },
+    { k: "Events",   label: "🏆 Tournaments (1)" }
+  ];
+
+  const TONE_STYLES = {
+    pine:    { border: "border-l-pine",    badge: "bg-pine/15 text-pine border-pine/35",       code: "text-pine" },
+    ice:     { border: "border-l-ice",     badge: "bg-ice/15 text-ice border-ice/35",          code: "text-ice" },
+    gold:    { border: "border-l-gold",    badge: "bg-gold/15 text-gold border-gold/35",       code: "text-gold" },
+    crimson: { border: "border-l-crimson", badge: "bg-crimson/15 text-crimson border-crimson/35", code: "text-crimson" }
+  };
+
+  let curCmdCat = "All";
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. INTERACTIVE HARBOR PIER CASTING SIMULATOR
+  // =========================================================================
+  const castBtn = $("pier-cast-btn");
+  const bobber = $("pier-bobber");
+  const badge = $("pier-catch-badge");
+  const catchText = $("pier-catch-text");
+  let pierState = "idle"; // "idle" | "waiting" | "bite"
+  let biteTimer = null;
+
+  castBtn.onclick = () => {
+    clearTimeout(biteTimer);
+    if (pierState === "idle") {
+      pierState = "waiting";
+      bobber.classList.remove("mk-bobber-bite");
+      badge.textContent = "Line cast…";
+      badge.className = "px-2 py-0.5 rounded bg-night-950/85 border border-gold/35 text-gold font-bold";
+      catchText.textContent = "Waiting for a nibble on the bobber…";
+      castBtn.textContent = "⏳ Waiting…";
+      biteTimer = setTimeout(() => {
+        pierState = "bite";
+        bobber.classList.add("mk-bobber-bite");
+        badge.textContent = "❗ BITE!";
+        badge.className = "px-2 py-0.5 rounded bg-crimson/25 border border-crimson text-crimson font-bold";
+        catchText.textContent = "Bobber dipped! Click Reel In now!";
+        castBtn.textContent = "🎣 Reel In!";
+      }, 1100);
+    } else if (pierState === "waiting") {
+      pierState = "idle";
+      badge.textContent = "Reeled early";
+      catchText.textContent = "Wait for the bobber to dip before reeling!";
+      castBtn.textContent = "🎣 Cast Line";
+    } else {
+      // Weighted random tier catch (purely for fun!)
+      const roll = Math.random();
+      const tier = roll < 0.34 ? FISH_TIERS[0] :
+                   roll < 0.60 ? FISH_TIERS[1] :
+                   roll < 0.80 ? FISH_TIERS[2] :
+                   roll < 0.92 ? FISH_TIERS[3] :
+                   roll < 0.98 ? FISH_TIERS[4] : FISH_TIERS[5];
+      pierState = "idle";
+      bobber.classList.remove("mk-bobber-bite");
+      badge.textContent = `${tier.icon} ${tier.name}`;
+      badge.className = `px-2 py-0.5 rounded border font-bold ${tier.badge}`;
+      catchText.textContent = `Reeled in a ${tier.name} tier catch!`;
+      castBtn.textContent = "🎣 Cast Again";
+      showToast(`${tier.icon} Reeled in a ${tier.name} catch!`);
+    }
+  };
+
+  // =========================================================================
+  // 4. FISHING XP BY TIER CARDS
+  // =========================================================================
+  $("tier-cards-grid").innerHTML = FISH_TIERS.map((t, idx) => {
+    const barPct = Math.round(((idx + 1) / FISH_TIERS.length) * 100);
+    return `
+      <div
+        class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-4 flex flex-col justify-between gap-3.5"
+        style="border-color: color-mix(in srgb, ${t.color} 42%, rgba(242,184,87,.18)); box-shadow: inset 0 3px 0 ${t.color}, 0 16px 32px -18px rgba(0,0,0,.75);"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="w-9 h-9 rounded-xl bg-night-950/85 border flex items-center justify-center text-lg shadow-inner" style="border-color: color-mix(in srgb, ${t.color} 45%, transparent)">${t.icon}</span>
+            <span class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider border ${t.badge}">Tier ${idx + 1}</span>
+          </div>
+          <div class="font-display font-extrabold text-lg leading-tight" style="color:${t.color}">${t.name}</div>
+          <div class="h-1.5 rounded-full bg-night-950/90 mt-2.5 overflow-hidden">
+            <div class="h-full rounded-full" style="width:${barPct}%;background:${t.color};box-shadow:0 0 8px ${t.color}"></div>
+          </div>
+        </div>
+        <div class="mk-brass-plaque rounded-xl px-3 py-2 flex items-baseline justify-between">
+          <span class="font-mono text-xl font-extrabold tabular-nums text-white">${t.xp.toLocaleString()}</span>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider" style="color:${t.color}">XP</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // =========================================================================
+  // 5. ANGLER'S COMMAND DECK (16 COMMANDS)
+  // =========================================================================
+  function renderCommandCategories() {
+    $("cmd-cats").innerHTML = CMD_CATEGORIES.map(c => {
+      const active = c.k === curCmdCat;
+      return `<button type="button" data-cmd-cat="${c.k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${c.label}</button>`;
+    }).join("");
+  }
+
+  function renderCommandDeck() {
+    const rawQ = $("cmd-search").value;
+    const q = rawQ.toLowerCase().trim();
+
+    $("cmd-clear").hidden = rawQ.length === 0;
+    $("cmd-kbd").hidden = rawQ.length > 0;
+
+    const filtered = COMMANDS.filter(item => {
+      if (curCmdCat !== "All" && item.cat !== curCmdCat) return false;
+      if (!q) return true;
+      return item.cmd.toLowerCase().includes(q) || item.effect.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+    });
+
+    $("cmd-count").textContent = `Showing ${filtered.length} of ${COMMANDS.length} commands`;
+
+    const grid = $("cmd-grid");
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="col-span-full mk-glass-card rounded-2xl p-9 text-center">
+          <div class="text-3xl mb-2">🎣</div>
+          <h3 class="font-display font-bold text-white text-lg mb-1">No fishing commands match "${esc(rawQ)}"</h3>
+          <p class="text-sm text-slate-400 mb-4">Try searching for another keyword or reset the category filter.</p>
+          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all">🔄 Show All 16 Commands</button>
+        </div>
+      `;
+      const rb = $("cmd-reset-all");
+      if (rb) rb.onclick = () => {
+        $("cmd-search").value = "";
+        curCmdCat = "All";
+        renderCommandCategories();
+        renderCommandDeck();
+      };
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const st = TONE_STYLES[item.tone];
+      return `
+        <div class="mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-4 flex items-center justify-between gap-3 border-l-[3px] ${st.border}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <code class="font-mono text-sm sm:text-base font-bold ${st.code}">${esc(item.cmd)}</code>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold border ${st.badge}">${esc(item.cat)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-snug mb-0">${esc(item.effect)}</p>
+          </div>
+          <button
+            type="button"
+            data-copy-cmd="${esc(item.copy)}"
+            class="px-3 py-2 rounded-xl bg-night-950/90 hover:bg-gold/20 border border-gold/25 hover:border-gold font-mono text-xs font-bold text-slate-200 hover:text-gold transition-all shrink-0"
+            title="Copy ${esc(item.cmd)}"
+          >
+            📋 Copy
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  $("cmd-grid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy-cmd]");
+    if (!btn) return;
+    const cmd = btn.dataset.copyCmd;
+    copyText(cmd, `📋 Copied: ${cmd}`);
+  });
+
+  $("cmd-cats").addEventListener("click", e => {
+    const btn = e.target.closest("[data-cmd-cat]");
+    if (!btn) return;
+    curCmdCat = btn.dataset.cmdCat;
+    renderCommandCategories();
+    renderCommandDeck();
+  });
+
+  $("cmd-search").addEventListener("input", renderCommandDeck);
+  $("cmd-clear").addEventListener("click", () => {
+    $("cmd-search").value = "";
+    $("cmd-search").focus();
+    renderCommandDeck();
+  });
+
+  // =========================================================================
+  // 6. SNOWFALL, KEYBOARD SHORTCUTS & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", resizeSnow);
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("commands-sec").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("commands-sec").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("cmd-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape" && document.activeElement === $("cmd-search")) {
+      $("cmd-search").value = "";
+      $("cmd-search").blur();
+      renderCommandDeck();
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initFishingPage() {
+    renderCommandCategories();
+    renderCommandDeck();
+    initScrollSpy();
+    resizeSnow();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initFishingPage();
+  } else {
+    window.addEventListener("load", initFishingPage);
+  }
+})();
+</script>
 </body>
 </html>
