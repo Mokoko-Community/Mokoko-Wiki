@@ -1,31 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>How to Sell Fish · Mokoko! Community Wiki</title>
-<link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko!">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>How to Sell Fish · Mokoko! Community Wiki</title>
+  <meta name="description" content="How to sell fish on the Mokoko Minecraft server using /fish shop, weigh fish for bonus payouts with /fish scales, or gut catches for entropy with /fish gut.">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko!">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO HOW TO SELL FISH — FISHMONGER'S COUNTER & SCALE UI
+       Same Cocoa & Candlelight palette, unique Brass Balance Scale
+       & Entropy Ledger architecture scoped under .mk-selling.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 10% 95%, rgba(165, 201, 217, .12), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(224, 99, 107, .12), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-selling,
+    .mk-selling *,
+    .mk-selling *::before,
+    .mk-selling *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-selling button,
+    .mk-selling input,
+    .mk-selling select {
+      font-family: inherit;
+    }
+
+    .mk-selling button {
+      cursor: pointer;
+    }
+
+    .mk-selling h1,
+    .mk-selling h2,
+    .mk-selling h3,
+    .mk-selling .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-selling h1,
+    .mk-selling h2,
+    .mk-selling h3,
+    .mk-selling p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-selling .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-selling .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-selling .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-selling .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Fishmonger Hero Banner */
+    .mk-market-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 58% at 84% 50%, rgba(242, 184, 87, .17), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(165, 201, 217, .14), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 38%, #a5c9d9 72%, #7dbf8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.06em;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(165, 201, 217, .24));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .32)) drop-shadow(0 0 24px rgba(165, 201, 217, .18)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 36px rgba(165, 201, 217, .34)); }
+    }
+
+    /* Animated Brass Balance Scale */
+    .mk-scale-beam {
+      transform-origin: 90px 44px;
+      transition: transform .65s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .mk-scale-pan {
+      transition: transform .65s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.5rem 0 1.5rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    .mk-selling *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-selling [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-selling .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-selling .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-selling .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-market-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97));
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-selling .text-white {
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-selling .text-slate-200,
+    [data-theme="light"] .mk-selling .text-slate-300 {
+      color: #4a3525 !important;
+    }
+    [data-theme="light"] .mk-selling .text-slate-400 {
+      color: #6e5440 !important;
+    }
+    [data-theme="light"] .mk-selling .bg-night-950,
+    [data-theme="light"] .mk-selling .bg-night-950\/65,
+    [data-theme="light"] .mk-selling .bg-night-950\/70,
+    [data-theme="light"] .mk-selling .bg-night-950\/75,
+    [data-theme="light"] .mk-selling .bg-night-950\/80,
+    [data-theme="light"] .mk-selling .bg-night-950\/85,
+    [data-theme="light"] .mk-selling .bg-night-950\/90,
+    [data-theme="light"] .mk-selling .bg-night-900,
+    [data-theme="light"] .mk-selling .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 45%, #2b6a3d 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,38 +354,659 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Fishing</div>
-    <h1>How to Sell Fish</h1>
-    <p class="lede">Two ways to cash in your catch: sell straight to the shop, or gut fish for extra entropy instead.</p>
+    <div class="mk-selling font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🐟 Two ways to cash in your catch: sell straight to the shop with <strong>/fish shop</strong>, weigh for bonus payouts with <strong>/fish scales</strong>, or gut fish for entropy with <strong>/fish gut</strong>.
+        </p>
+      </noscript>
 
-<h2>Selling at the Fish Shop</h2>
-<p>The simplest option &mdash; run <code class="inline">/fish shop</code> to sell whatever's in your inventory for its base price.</p>
-<h2>Fish Scales &mdash; risk it for more</h2>
-<p>Open <code class="inline">/fish scales</code> (or through the main menu), drag fish into the GUI, pick a scale type &mdash; Low, Medium, High, or Extreme &mdash; and press the anvil. Your fish gets a random weight tied directly to a percentage price swing, up or down, off its normal sell price.</p>
-<ul>
-  <li>Stack fish into one slot and they all scale together for the same result; split them into separate slots to risk each one individually.</li>
-  <li>Scaled fish don't count toward the shop's "special fish" bonus payout.</li>
-</ul>
-<h2>Gutting for Entropy</h2>
-<p>Gutting trades a fish for pure <a href="../fishing">entropy</a> &mdash; less than you'd get catching an equivalent fish fresh, but a useful top-up. Run <code class="inline">/fish gut</code> or open the Gutting Station from the main menu, drag fish in, and close the menu to gut them. It's one-way &mdash; there's no undoing a gut once it's done, and you only ever get entropy back, never items.</p>
-<div class="table-wrap">
-<table>
-  <tr><th>Tier</th><th>Entropy from Catching</th><th>Entropy from Gutting</th></tr>
-  <tr><td>Bronze</td><td>45</td><td>40</td></tr>
-  <tr><td>Silver</td><td>110</td><td>120</td></tr>
-  <tr><td>Gold</td><td>200</td><td>200</td></tr>
-  <tr><td>Diamond</td><td>350</td><td>500</td></tr>
-  <tr><td>Platinum</td><td>1,250</td><td>1,000</td></tr>
-  <tr><td>Mythical</td><td>10,000</td><td>Not guttable</td></tr>
-</table>
-</div>
-<p>The <a href="../fishing/augments">Precision Cutting</a> augment and the Better Gutting fishing skill both boost gutting income &mdash; they don't stack with each other, so pick one.</p>
-<div class="callout">Don't sell or gut Platinum or Mythical fish early &mdash; they matter more as you progress. Values above are server defaults and can be changed by staff.</div>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../fishing"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Fishing</span></a><a class="pagenav-card next" href="../fishing/augments"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Augments</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#sell-vs-gut" data-section="sell-vs-gut" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🪙 Sell vs. Gut</a>
+          <a href="#fish-scales" data-section="fish-scales" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚖️ Fish Scales</a>
+          <a href="#entropy-table" data-section="entropy-table" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">✨ Entropy Table</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- FISHMONGER'S COUNTER HERO + BRASS BALANCE SCALE SHOWCASE            -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-2">
+        <div class="mk-market-hero rounded-3xl p-6 sm:p-9">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <p class="font-display italic text-lg text-gold mb-1.5">Coins for your wallet, or entropy for your rod</p>
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">How to Sell Fish</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Two ways to cash in your catch: sell straight to the shop, or gut fish for extra entropy instead.
+              </p>
+
+              <!-- 3 Action Command Pills -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyText('/fish shop', 'Copied /fish shop')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 text-xs font-semibold text-pine transition-all"
+                >
+                  <span>🪙</span>
+                  <span class="font-mono font-bold">/fish shop</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish scales', 'Copied /fish scales')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                >
+                  <span>⚖️</span>
+                  <span class="font-mono font-bold">/fish scales</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyText('/fish gut', 'Copied /fish gut')"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-all"
+                >
+                  <span>✨</span>
+                  <span class="font-mono font-bold">/fish gut</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Brass Fishmonger Balance Scale -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
+                <svg viewBox="0 0 180 144" class="w-full h-36 mx-auto" aria-hidden="true">
+                  <!-- Wooden Base & Brass Pillar -->
+                  <rect x="52" y="122" width="76" height="10" rx="4" fill="#6b4a32" stroke="#3d2819" stroke-width="1.5"/>
+                  <rect x="87" y="34" width="6" height="88" rx="2" fill="#f2b857"/>
+                  <circle cx="90" cy="30" r="6" fill="#ffe196" stroke="#b8861f" stroke-width="1.5"/>
+
+                  <!-- Tilting Balance Beam -->
+                  <g id="hero-scale-beam" class="mk-scale-beam">
+                    <rect x="30" y="42" width="120" height="4.5" rx="2" fill="#f2b857"/>
+                    <circle cx="90" cy="44" r="4.5" fill="#fff4e2" stroke="#b8861f" stroke-width="1.5"/>
+
+                    <!-- Left Pan (Fish) -->
+                    <line x1="38" y1="46" x2="26" y2="82" stroke="#bfae97" stroke-width="1.2"/>
+                    <line x1="38" y1="46" x2="50" y2="82" stroke="#bfae97" stroke-width="1.2"/>
+                    <path d="M22 82 Q38 92 54 82 Z" fill="#f2b857" stroke="#b8861f" stroke-width="1.2"/>
+                    <text x="38" y="79" text-anchor="middle" font-size="14">🐟</text>
+
+                    <!-- Right Pan (Coins / Entropy) -->
+                    <line x1="142" y1="46" x2="130" y2="82" stroke="#bfae97" stroke-width="1.2"/>
+                    <line x1="142" y1="46" x2="154" y2="82" stroke="#bfae97" stroke-width="1.2"/>
+                    <path d="M126 82 Q142 92 158 82 Z" fill="#f2b857" stroke="#b8861f" stroke-width="1.2"/>
+                    <text id="hero-pan-right" x="142" y="79" text-anchor="middle" font-size="14">🪙</text>
+                  </g>
+                </svg>
+
+                <button
+                  type="button"
+                  id="tip-scale-btn"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-all"
+                >
+                  ⚖️ Tip Scale: <span id="tip-scale-label">Coins (/fish shop)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: TWO WAYS TO CASH IN (SHOP VS. GUTTING STATION)           -->
+      <!-- =================================================================== -->
+      <section id="sell-vs-gut" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">2 Paths</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🪙 Selling vs. Gutting</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Path 1: Selling at the Fish Shop -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 sm:p-7 border-pine/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-2xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-xl">🪙</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-pine">Earn Server Money</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Selling at the Fish Shop</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine">Base Price</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
+                The simplest option — run <button type="button" onclick="copyText('/fish shop', 'Copied /fish shop')" class="font-mono text-pine bg-pine/10 px-1.5 py-0.5 rounded hover:bg-pine/20 transition-colors">/fish shop</button> to sell whatever's in your inventory for its base price.
+              </p>
+
+              <div class="rounded-2xl bg-night-950/75 border border-pine/20 p-4 text-xs sm:text-sm text-slate-300 space-y-1.5">
+                <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-pine">Quick Summary</div>
+                <div>• Instant server currency payout (<code class="font-mono text-xs text-white">$</code>)</div>
+                <div>• Unscaled fish remain eligible for the shop's "special fish" bonus payout</div>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-5 border-t border-gold/10 flex items-center justify-between gap-3">
+              <code class="font-mono text-sm font-bold text-pine">/fish shop</code>
+              <button
+                type="button"
+                onclick="copyText('/fish shop', 'Copied /fish shop')"
+                class="px-4 py-2 rounded-xl bg-pine/20 hover:bg-pine/30 border border-pine font-mono text-xs font-bold text-pine transition-all"
+              >
+                📋 Copy /fish shop
+              </button>
+            </div>
+          </div>
+
+          <!-- Path 2: Gutting for Entropy -->
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 sm:p-7 border-ice/30 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-2xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl">✨</span>
+                  <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-ice">Earn Rod Currency</span>
+                    <h3 class="font-display font-bold text-white text-2xl mb-0">Gutting for Entropy</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-xs font-bold text-crimson">One-Way</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-4">
+                Gutting trades a fish for pure <a href="../fishing" class="text-ice underline font-semibold">entropy</a> — less than you'd get catching an equivalent fish fresh, but a useful top-up. Run <button type="button" onclick="copyText('/fish gut', 'Copied /fish gut')" class="font-mono text-ice bg-ice/10 px-1.5 py-0.5 rounded hover:bg-ice/20 transition-colors">/fish gut</button> or open the Gutting Station from the main menu, drag fish in, and close the menu to gut them.
+              </p>
+
+              <div class="rounded-2xl bg-crimson/10 border border-crimson/35 p-3.5 text-xs sm:text-sm text-slate-200">
+                <strong class="text-crimson">⚠️ Permanent action:</strong> It's one-way — there's no undoing a gut once it's done, and you only ever get entropy back, never items.
+              </div>
+            </div>
+
+            <div class="pt-4 mt-5 border-t border-gold/10 flex items-center justify-between gap-3">
+              <code class="font-mono text-sm font-bold text-ice">/fish gut</code>
+              <button
+                type="button"
+                onclick="copyText('/fish gut', 'Copied /fish gut')"
+                class="px-4 py-2 rounded-xl bg-ice/20 hover:bg-ice/30 border border-ice font-mono text-xs font-bold text-ice transition-all"
+              >
+                📋 Copy /fish gut
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: FISH SCALES — RISK IT FOR MORE + INTERACTIVE ANVIL SIM   -->
+      <!-- =================================================================== -->
+      <section id="fish-scales" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Risk &amp; Reward</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⚖️ Fish Scales — Risk It for More</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-8 border-gold/25">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+            <!-- Left Column (7 cols): Rules & Bullet Points -->
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-0">
+                Open <button type="button" onclick="copyText('/fish scales', 'Copied /fish scales')" class="font-mono text-gold bg-gold/10 px-1.5 py-0.5 rounded hover:bg-gold/20 transition-colors">/fish scales</button> (or through the main menu), drag fish into the GUI, pick a scale type — <strong class="text-white">Low, Medium, High, or Extreme</strong> — and press the anvil. Your fish gets a random weight tied directly to a percentage price swing, up or down, off its normal sell price.
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-slate-200 list-none pl-0 mb-0">
+                <li class="flex items-start gap-3 rounded-xl bg-night-950/75 border border-gold/15 p-3.5">
+                  <span class="text-gold font-bold shrink-0">📦</span>
+                  <span>Stack fish into one slot and they all scale together for the same result; split them into separate slots to risk each one individually.</span>
+                </li>
+                <li class="flex items-start gap-3 rounded-xl bg-night-950/75 border border-crimson/25 p-3.5">
+                  <span class="text-crimson font-bold shrink-0">⚠️</span>
+                  <span>Scaled fish don't count toward the shop's <strong class="text-white">"special fish"</strong> bonus payout.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right Column (5 cols): Interactive Anvil Weigh-In Preview -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl bg-night-950/85 border border-gold/25 p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">ANVIL WEIGH-IN DEMO</span>
+                  <span class="px-2 py-0.5 rounded bg-gold/15 border border-gold/30 font-mono text-[10px] font-bold text-gold">/fish scales</span>
+                </div>
+
+                <!-- 4 Scale Tiers -->
+                <div class="grid grid-cols-2 gap-2" id="scale-tier-btns">
+                  <button type="button" data-stier="Low" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-pine/20 border-pine text-pine">Low Risk</button>
+                  <button type="button" data-stier="Medium" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Medium Risk</button>
+                  <button type="button" data-stier="High" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">High Risk</button>
+                  <button type="button" data-stier="Extreme" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Extreme Risk</button>
+                </div>
+
+                <!-- Result Readout -->
+                <div class="mk-brass-plaque rounded-xl p-3.5 text-center">
+                  <div id="scale-result-title" class="font-mono text-xs text-slate-400">Select a scale &amp; press the anvil</div>
+                  <div id="scale-result-swing" class="font-mono text-2xl font-extrabold text-gold mt-1 tabular-nums">1.00× (Base Price)</div>
+                </div>
+
+                <button
+                  type="button"
+                  id="press-anvil-btn"
+                  class="w-full py-2.5 px-4 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-all"
+                >
+                  🔨 Press Anvil (Weigh Fish)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: ENTROPY FROM CATCHING VS. GUTTING TABLE & CALLOUT        -->
+      <!-- =================================================================== -->
+      <section id="entropy-table" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-ice/15 border border-ice/30 text-ice text-xs font-mono font-bold uppercase tracking-wider">6 Tiers</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">✨ Entropy: Catching vs. Gutting</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Styled 6-Tier Entropy Comparison Table -->
+        <div class="mk-glass-card rounded-2xl overflow-hidden mb-5">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gold/15 bg-night-950/65 text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-5">Tier</th>
+                  <th class="py-3.5 px-4">Entropy from Catching</th>
+                  <th class="py-3.5 px-5">Entropy from Gutting</th>
+                </tr>
+              </thead>
+              <tbody id="entropy-tbody" class="divide-y divide-gold/10 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Precision Cutting vs Better Gutting Note + Progression Callout -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="mk-glass-card rounded-2xl p-5 border-ice/30 flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-lg shrink-0">🔪</span>
+            <p class="text-sm text-slate-200 leading-relaxed mb-0">
+              The <a href="../fishing/augments" class="text-gold underline font-semibold">Precision Cutting</a> augment and the <strong class="text-white">Better Gutting</strong> fishing skill both boost gutting income — <strong class="text-ice">they don't stack with each other</strong>, so pick one.
+            </p>
+          </div>
+
+          <div class="mk-glass-card rounded-2xl p-5 border-gold/40 flex items-start gap-3.5" style="background: linear-gradient(165deg, rgba(242,184,87,.14), rgba(34,24,19,.92));">
+            <span class="w-9 h-9 rounded-xl bg-gold/20 border border-gold/45 text-gold flex items-center justify-center text-lg shrink-0">💎</span>
+            <p class="text-sm text-slate-200 leading-relaxed mb-0">
+              <strong class="text-gold">Progression tip:</strong> Don't sell or gut <strong class="text-pine">Platinum</strong> or <strong class="text-crimson">Mythical</strong> fish early — they matter more as you progress. Values above are server defaults and can be changed by staff.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../fishing">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Fishing</span>
+      </a>
+      <a class="pagenav-card next" href="../fishing/augments">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Augments</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. EXACT ENTROPY CATCHING VS. GUTTING DATA (ALL 6 TIERS VERBATIM)
+  // =========================================================================
+  const ENTROPY_TIERS = [
+    { tier: "Bronze",   catchXp: "45",     gutXp: "40",            guttable: true,  color: "#d49a6a", icon: "🥉" },
+    { tier: "Silver",   catchXp: "110",    gutXp: "120",           guttable: true,  color: "#c8d6e5", icon: "🥈" },
+    { tier: "Gold",     catchXp: "200",    gutXp: "200",           guttable: true,  color: "#f2b857", icon: "🥇" },
+    { tier: "Diamond",  catchXp: "350",    gutXp: "500",           guttable: true,  color: "#69c8cf", icon: "💎" },
+    { tier: "Platinum", catchXp: "1,250",  gutXp: "1,000",         guttable: true,  color: "#7dbf8a", icon: "💠" },
+    { tier: "Mythical", catchXp: "10,000", gutXp: "Not guttable",  guttable: false, color: "#e0636b", icon: "🐉" }
+  ];
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. INTERACTIVE HERO BALANCE SCALE & FISH SCALES ANVIL SIMULATOR
+  // =========================================================================
+  let scaleMode = "coins"; // "coins" | "entropy"
+  $("tip-scale-btn").onclick = () => {
+    scaleMode = scaleMode === "coins" ? "entropy" : "coins";
+    const isCoins = scaleMode === "coins";
+    $("hero-scale-beam").style.transform = isCoins ? "rotate(-7deg)" : "rotate(7deg)";
+    $("hero-pan-right").textContent = isCoins ? "🪙" : "✨";
+    $("tip-scale-label").textContent = isCoins ? "Coins (/fish shop)" : "Entropy (/fish gut)";
+  };
+  $("hero-scale-beam").style.transform = "rotate(-7deg)";
+
+  // Anvil Weigh-In Simulator
+  const SCALE_RANGES = {
+    Low:     { min: -12, max: 18 },
+    Medium:  { min: -25, max: 35 },
+    High:    { min: -45, max: 65 },
+    Extreme: { min: -75, max: 120 }
+  };
+  let curScaleTier = "Low";
+
+  function updateScaleTierButtons() {
+    document.querySelectorAll("#scale-tier-btns button[data-stier]").forEach(btn => {
+      const active = btn.dataset.stier === curScaleTier;
+      btn.className = active
+        ? "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-gold/20 border-gold text-gold"
+        : "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white";
+    });
+  }
+
+  $("scale-tier-btns").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-stier]");
+    if (!btn) return;
+    curScaleTier = btn.dataset.stier;
+    updateScaleTierButtons();
+    $("scale-result-title").textContent = `${curScaleTier} scale selected — press the anvil!`;
+    $("scale-result-swing").textContent = "Ready to weigh";
+    $("scale-result-swing").className = "font-mono text-2xl font-extrabold text-gold mt-1 tabular-nums";
+  });
+
+  $("press-anvil-btn").onclick = () => {
+    const r = SCALE_RANGES[curScaleTier];
+    const pct = Math.floor(Math.random() * (r.max - r.min + 1)) + r.min;
+    const weight = (1 + pct / 100).toFixed(2);
+    const positive = pct >= 0;
+    $("scale-result-title").textContent = `${curScaleTier} Scale Result · Weight ${weight} kg`;
+    $("scale-result-swing").textContent = `${positive ? "+" : ""}${pct}% (${weight}× value)`;
+    $("scale-result-swing").className = `font-mono text-2xl font-extrabold mt-1 tabular-nums ${positive ? "text-pine" : "text-crimson"}`;
+  };
+
+  // =========================================================================
+  // 4. ENTROPY CATCHING VS. GUTTING TABLE
+  // =========================================================================
+  $("entropy-tbody").innerHTML = ENTROPY_TIERS.map(row => `
+    <tr class="hover:bg-gold/5 transition-colors">
+      <td class="py-3.5 px-5 font-display font-bold whitespace-nowrap">
+        <span class="inline-flex items-center gap-2 text-base" style="color:${row.color}">
+          <span>${row.icon}</span>
+          <span>${row.tier}</span>
+        </span>
+      </td>
+      <td class="py-3.5 px-4 font-mono font-bold text-white tabular-nums whitespace-nowrap">
+        <span class="px-2.5 py-1 rounded-lg bg-night-950/85 border border-ice/25 text-ice">${row.catchXp}</span>
+      </td>
+      <td class="py-3.5 px-5 font-mono font-bold tabular-nums whitespace-nowrap">
+        ${row.guttable
+          ? `<span class="px-2.5 py-1 rounded-lg bg-night-950/85 border border-pine/30 text-pine">${row.gutXp}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg bg-crimson/15 border border-crimson/35 text-crimson font-sans text-xs font-bold uppercase tracking-wider">${row.gutXp}</span>`}
+      </td>
+    </tr>
+  `).join("");
+
+  // =========================================================================
+  // 5. SNOWFALL, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", resizeSnow);
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + sections[sections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initSellingPage() {
+    updateScaleTierButtons();
+    initScrollSpy();
+    resizeSnow();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    } else {
+      animateSnow();
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initSellingPage();
+  } else {
+    window.addEventListener("load", initSellingPage);
+  }
+})();
+</script>
 </body>
 </html>
