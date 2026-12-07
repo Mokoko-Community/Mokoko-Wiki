@@ -280,11 +280,12 @@
     var parts = pathStr.split('/').filter(Boolean).map(function(s){
       return s.toLowerCase().replace(/\.html$/, '');
     });
+    if(parts.length > 1 && parts[parts.length - 1] === 'index') parts.pop();
     return parts.slice(-2).join('/');
   }
   var here = normalize(location.pathname);
   document.querySelectorAll('.navlink').forEach(function(l){
-    var href = normalize(l.getAttribute('href'));
+    var href = normalize(new URL(l.getAttribute('href'), location.href).pathname);
     if(href === here){
       l.classList.add('active');
       l.setAttribute('aria-current', 'page');
