@@ -12,6 +12,7 @@ gameplay/
 fishing/
 tycoon/
 community/
+rankup/        rankup ladder, costs and milestone rewards
 index.html     welcome page (served at /)
 _redirects     Legacy welcome URL redirects
 sw.js          service worker (offline cache)
