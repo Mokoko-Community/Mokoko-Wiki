@@ -150,6 +150,11 @@ html{
   to{ opacity: 1; }
 }
 
+@keyframes page-enter{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
 /* Keep the default native scrollbar (and its little arrow buttons) out of the
    dark theme. It is also less likely to pop while a page is repainting. */
 html::-webkit-scrollbar{
@@ -657,6 +662,7 @@ main{
   max-width: 860px;
   justify-self: center;
   padding: 52px 0 96px;
+  animation: page-enter .24s ease-out both;
 }
 
 main:not(.home-main){
@@ -849,6 +855,7 @@ nav.sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-r
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-left: 12px;
   color: var(--accent-2);
   font-size: .76rem;
   font-weight: 700;
@@ -1238,6 +1245,11 @@ tbody tr:hover td{ background: rgba(255,255,255,.02); }
 .pagenav-card.next{
   align-items: flex-end;
   text-align: right;
+}
+
+.pagenav-card.prev{
+  align-items: flex-start;
+  text-align: left;
 }
 
 .pagenav-card.next .label{ flex-direction: row-reverse; }
@@ -2947,8 +2959,6 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   .home-pagenav{ padding-top: 52px; padding-bottom: 60px; }
 
   .pagenav{ grid-template-columns: 1fr; gap: 10px; margin-top: 44px; }
-  .pagenav-card.next{ align-items: flex-start; text-align: left; }
-  .pagenav-card.next .label{ flex-direction: row; }
 
   .cards{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -3710,6 +3720,11 @@ body::before{
   .mk-tackle-hero,
   .mk-diner-hero,
   .mk-crimson-callout,
+  [class*="mk-"][class*="card"],
+  [class*="mk-"][class*="panel"],
+  [class*="mk-"][class*="box"],
+  [class*="mk-"][class*="stage"],
+  [class*="mk-"][class*="tile"],
   .mk-tab,
   .mk-vibe,
   .mk-check,
