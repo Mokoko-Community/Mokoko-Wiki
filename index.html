@@ -55,7 +55,7 @@
        snowfall, and sticky jump-bar architecture under .mk-home.
        ========================================================= */
     html {
-      scroll-padding-top: 136px;
+      scroll-padding-top: calc(var(--mk-jump-top, 66px) + 70px);
     }
 
     body::before {
@@ -73,6 +73,9 @@
     [data-theme="light"] body::before {
       display: none;
     }
+
+    #topbarSlot { position: relative; z-index: 200; }
+    #mk-top-mask { position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: 150; pointer-events: none; }
 
     #snow-canvas {
       position: fixed;
@@ -133,7 +136,7 @@
     /* Sticky Section Jump Pill Bar */
     .mk-jumpbar {
       position: sticky;
-      top: 66px;
+      top: var(--mk-jump-top, 66px);
       z-index: 25;
       background: rgba(29, 19, 16, 0.88);
       backdrop-filter: blur(14px);
@@ -390,7 +393,7 @@
     }
 
     @media (max-width: 760px) {
-      .mk-jumpbar { top: 58px; }
+      .mk-jumpbar { top: var(--mk-jump-top, 58px); }
     }
 
     @media (hover: none), (max-width: 760px) {
@@ -644,7 +647,7 @@
 
               <!-- Hero Action Buttons -->
               <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="/getting-started/joining">
+                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="getting-started/joining.html">
                   Join the server
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
@@ -658,7 +661,7 @@
             <div class="lg:col-span-5 flex flex-col items-center justify-center">
               <div class="w-full max-w-[320px] rounded-2xl bg-night-950/85 border border-gold/25 p-5 text-center shadow-2xl">
                 <div class="mk-join mb-3 text-left" id="join-steps">
-                  <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko"><button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="/gameplay/survival" data-cta="Survival basics →">Build</button><button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="/fishing" data-cta="Go fishing →" tabindex="-1">Fish</button><button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="/tycoon/restaurant-tycoon" data-cta="Open shop →" tabindex="-1">Cook</button><button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="/rankup" data-cta="See the ranks →" tabindex="-1">Climb</button></div>
+                  <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko"><button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="gameplay/survival.html" data-cta="Survival basics →">Build</button><button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="fishing/" data-cta="Go fishing →" tabindex="-1">Fish</button><button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="tycoon/restaurant-tycoon.html" data-cta="Open shop →" tabindex="-1">Cook</button><button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="rankup/" data-cta="See the ranks →" tabindex="-1">Climb</button></div>
                   <div class="mk-hl" id="jp-build" role="tabpanel" aria-labelledby="jt-build"><div class="mk-hl-title">🏡 Claim your corner</div><p>Claim land, build at your own pace and make a home that is truly yours.</p></div><div class="mk-hl" id="jp-fish" role="tabpanel" aria-labelledby="jt-fish" hidden><div class="mk-hl-title">🎣 Cast a line</div><p>Sell your catch, collect augments and hunt for the perfect bait.</p></div><div class="mk-hl" id="jp-cook" role="tabpanel" aria-labelledby="jt-cook" hidden><div class="mk-hl-title">🍣 Run a shop</div><p>Open a café, sushi bar or fast-food spot with friends.</p></div><div class="mk-hl" id="jp-climb" role="tabpanel" aria-labelledby="jt-climb" hidden><div class="mk-hl-title">🏆 Climb the ranks</div><p>Fifteen ranks of rewards, from crate keys to an Elytra.</p></div>
                 </div>
 <div class="grid grid-cols-3 gap-2 mb-3" aria-label="Server at a glance">
@@ -676,7 +679,7 @@
                   </div>
                 </div>
 
-                <a id="hl-link" href="/gameplay/survival" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
+                <a id="hl-link" href="gameplay/survival.html" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
               </div>
             </div>
           </div>
@@ -697,7 +700,7 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/getting-started/joining">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/joining.html">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
@@ -713,7 +716,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/gameplay/survival">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="gameplay/survival.html">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
@@ -729,7 +732,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/fishing">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="fishing/">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center">
@@ -745,7 +748,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/tycoon/restaurant-tycoon">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="tycoon/restaurant-tycoon.html">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
@@ -761,7 +764,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/community/ranks">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="community/ranks.html">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-lavender/15 border border-lavender/35 text-lavender flex items-center justify-center">
@@ -777,7 +780,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/getting-started/rules">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/rules.html">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
@@ -857,37 +860,37 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/getting-started/joining">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/joining.html">
             <span class="text-2xl" aria-hidden="true">🚪</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Joining the Server</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">Connect on Java or Bedrock in a minute.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/getting-started/rules">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/rules.html">
             <span class="text-2xl" aria-hidden="true">📜</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Server Rules</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">How we keep Mokoko friendly and fair.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/gameplay/claims">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/claims.html">
             <span class="text-2xl" aria-hidden="true">🗺️</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Land Claims</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">Protect your builds and manage your land.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/gameplay/enchantments">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/enchantments.html">
             <span class="text-2xl" aria-hidden="true">✨</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Enchantments</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">What is available and how to get it.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/community/ranks">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="community/ranks.html">
             <span class="text-2xl" aria-hidden="true">⭐</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Ranks &amp; Perks</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">See what each rank unlocks.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/rankup">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="rankup/">
             <span class="text-2xl" aria-hidden="true">🪜</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Rankup Guide</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">Costs and rewards for all 15 ranks.</p>
@@ -995,11 +998,11 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3">
-            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="/rankup">
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="rankup/">
               Open the Rankup Guide
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="/community/ranks">
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="community/ranks.html">
               Ranks &amp; Perks
             </a>
           </div>
@@ -1033,7 +1036,7 @@
     <div class="home-inner home-pagenav">
       <div class="pagenav">
         <span></span>
-        <a class="pagenav-card next" href="/getting-started/joining">
+        <a class="pagenav-card next" href="getting-started/joining.html">
           <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
           <span class="title">Joining the Server</span>
         </a>
@@ -1358,6 +1361,31 @@
         n.focus(); show(n);
       });
     });
+  })();
+
+  // Keep page content from showing above/behind the floating topbar
+  (function initTopbarFit() {
+    const slot = $("topbarSlot");
+    if (!slot) return;
+    const mask = document.createElement("div");
+    mask.id = "mk-top-mask";
+    mask.setAttribute("aria-hidden", "true");
+    document.body.appendChild(mask);
+    const fit = () => {
+      const bar = slot.firstElementChild;
+      if (!bar) return;
+      const r = bar.getBoundingClientRect();
+      if (!r.height || r.bottom <= 0) return;
+      document.documentElement.style.setProperty("--mk-jump-top", Math.round(r.bottom + 8) + "px");
+      const bg = getComputedStyle(document.documentElement).backgroundColor;
+      mask.style.height = Math.max(0, Math.round(r.top)) + "px";
+      mask.style.background = bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#140d0a";
+    };
+    new MutationObserver(fit).observe(slot, { childList: true });
+    new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    window.addEventListener("resize", fit, { passive: true });
+    window.addEventListener("load", () => { fit(); setTimeout(fit, 400); });
+    fit();
   })();
 
   if (document.readyState === "complete") {
