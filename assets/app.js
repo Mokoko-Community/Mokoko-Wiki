@@ -245,6 +245,7 @@
     if(!pageMain) return null;
 
     var targets = [];
+    var cardSelector = '.card, .pagenav-card, [class*="mk-"][class*="card"]:not(.fixed):not([hidden]), .mk-faq-item';
     if(document.body.classList.contains('home')){
       targets = Array.prototype.slice.call(pageMain.querySelectorAll(
         '.home-section .section-head, .home-grid > .home-card, '
@@ -265,6 +266,11 @@
           targets.push(el);
         }
       });
+      Array.prototype.forEach.call(pageMain.querySelectorAll(
+        cardSelector
+      ), function(card){
+        if(targets.indexOf(card) === -1) targets.push(card);
+      });
     }
 
     if(!targets.length) return null;
@@ -283,11 +289,46 @@
       });
     }, { rootMargin: '0px 0px -4% 0px', threshold: 0.08 });
 
-    targets.forEach(function(el){
+    function observeTarget(el){
+      if(targets.indexOf(el) !== -1) return;
+      targets.push(el);
       el.classList.add('reveal-pending');
       try{ observer.observe(el); }
       catch(e){ el.classList.remove('reveal-pending'); }
-    });
+    }
+
+    var initialTargets = targets;
+    targets = [];
+    initialTargets.forEach(observeTarget);
+
+    if(!document.body.classList.contains('home') && 'MutationObserver' in window){
+      function findCards(node){
+        if(!node || node.nodeType !== 1) return [];
+        var cards = [];
+        if(node.matches(cardSelector)) cards.push(node);
+        Array.prototype.forEach.call(node.querySelectorAll(cardSelector), function(card){
+          cards.push(card);
+        });
+        return cards;
+      }
+
+      var mutationObserver = new MutationObserver(function(records){
+        records.forEach(function(record){
+          Array.prototype.forEach.call(record.removedNodes, function(node){
+            findCards(node).forEach(function(card){
+              var index = targets.indexOf(card);
+              if(index === -1) return;
+              observer.unobserve(card);
+              targets.splice(index, 1);
+            });
+          });
+          Array.prototype.forEach.call(record.addedNodes, function(node){
+            findCards(node).forEach(observeTarget);
+          });
+        });
+      });
+      mutationObserver.observe(pageMain, { childList: true, subtree: true });
+    }
 
     // Reset only fully off-screen content, and only while moving upwards.
     // That is what makes the same section fade in again on the next pass.
