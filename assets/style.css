@@ -841,6 +841,7 @@ nav.sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-r
 
 .sidebar-foot p{
   margin: 7px 0 12px;
+  padding-left: 12px;
   color: var(--muted);
   font-size: .76rem;
   line-height: 1.45;
