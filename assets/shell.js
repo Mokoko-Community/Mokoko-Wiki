@@ -49,13 +49,6 @@
   var ROOT = stylesheet ? new URL('../', stylesheet.href).pathname : "../";
   var currentTheme = document.documentElement.dataset.theme === 'frost' ? 'frost' : 'warm';
 
-  function themeChoice(theme, label){
-    return '<button class="theme-choice" type="button" data-theme-choice="' + theme
-      + '" aria-pressed="' + (currentTheme === theme ? 'true' : 'false') + '">'
-      + '<span class="theme-swatch theme-swatch-' + theme + '" aria-hidden="true"></span>'
-      + '<span>' + label + '</span></button>';
-  }
-
   function icon(d){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   }
@@ -66,12 +59,7 @@
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>'
     + '  </button>'
     + '  <a class="brand" href="' + ROOT + '">'
-    + '    <span class="logo-mark"><img src="' + ROOT + 'assets/brand-mark.svg" alt=""></span>'
-    + '    <img class="brand-custom-logo" alt="Mokoko! Community" hidden>'
-    + '    <span class="brand-text">'
-    + '      <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
-    + '      <span class="brand-sub">A quieter kind of Minecraft</span>'
-    + '    </span>'
+    + '    <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '  </a>'
     + '  <nav class="home-nav" aria-label="Main sections">'
     + '    <a href="#explore">Explore</a>'
@@ -87,6 +75,10 @@
     + '  </div>'
     + '  <div class="topbar-right">'
     + '    <a class="icon-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
+    + '    <div class="theme-switch" role="group" aria-label="Color theme">'
+    + '      <button class="theme-pick" type="button" data-theme-choice="warm" aria-pressed="' + (currentTheme === 'warm' ? 'true' : 'false') + '" aria-label="Warm theme" title="Warm theme"><span class="theme-swatch theme-swatch-warm" aria-hidden="true"></span></button>'
+    + '      <button class="theme-pick" type="button" data-theme-choice="frost" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Frost theme" title="Frost theme"><span class="theme-swatch theme-swatch-frost" aria-hidden="true"></span></button>'
+    + '    </div>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
     + '        ' + icon('<path d="M6 9l6 6 6-6"/>')
@@ -101,14 +93,7 @@
     + '</header>';
 
   function sidebarInner(){
-    return '<div class="navgroup theme-group">'
-      + '  <div class="navgroup-title" id="themeLabel">Theme</div>'
-      + '  <div class="theme-options" role="group" aria-labelledby="themeLabel">'
-      +       themeChoice('warm', 'Warm')
-      +       themeChoice('frost', 'Frost')
-      + '  </div>'
-      + '</div>'
-      + NAV.map(function(g){
+    return NAV.map(function(g){
           var items = g.items.map(function(it){
             var href = ROOT + it.href.replace(/^\//, '');
             var badge = it.soon ? '<span class="soon-badge">Soon</span>' : '';
@@ -174,14 +159,14 @@
     img.src = logoPaths[logoIndex];
   });
 
-  var themeOptions = document.querySelector('.theme-options');
-  if(themeOptions){
-    themeOptions.addEventListener('click', function(event){
+  var themeGroup = document.querySelector('.theme-switch, .theme-options');
+  if(themeGroup){
+    themeGroup.addEventListener('click', function(event){
       var choice = event.target.closest('[data-theme-choice]');
       if(!choice) return;
       currentTheme = choice.dataset.themeChoice === 'frost' ? 'frost' : 'warm';
       document.documentElement.dataset.theme = currentTheme;
-      themeOptions.querySelectorAll('[data-theme-choice]').forEach(function(button){
+      themeGroup.querySelectorAll('[data-theme-choice]').forEach(function(button){
         button.setAttribute('aria-pressed', button === choice ? 'true' : 'false');
       });
       var themeColor = document.getElementById('themeColorMeta');
