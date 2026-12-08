@@ -1,131 +1,399 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Staff Team · Mokoko! Community Wiki</title>
-<meta name="description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mokoko! Community Wiki">
-<meta property="og:title" content="Staff Team · Mokoko! Community Wiki">
-<meta property="og:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
-<meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<meta property="og:image:type" content="image/gif">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="540">
-<meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Staff Team · Mokoko! Community Wiki">
-<meta name="twitter:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
-<meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<link rel="icon" href="../logo.gif?v=2" type="image/gif">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
-<style>
-.staff-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
-  gap:16px;
-  margin:24px 0 40px;
-}
-.staff-card{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:24px 20px;
-  text-align:center;
-  transition:transform 180ms ease,border-color 180ms ease;
-}
-.staff-card:hover{
-  transform:translateY(-4px);
-  border-color:var(--accent);
-}
-.staff-avatar{
-  display:grid;
-  width:104px;
-  height:104px;
-  place-items:center;
-  overflow:hidden;
-  border:1px solid var(--border);
-  border-radius:22px;
-  background:var(--surface-2);
-}
-.staff-avatar img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  image-rendering:pixelated;
-}
-.staff-avatar-placeholder{
-  color:var(--accent-2);
-  font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:1.5rem;
-  font-weight:700;
-}
-.staff-role{
-  margin:16px 0 8px;
-  padding:5px 10px;
-  border:1px solid var(--border);
-  border-radius:999px;
-  background:var(--accent-soft);
-  color:var(--accent-2);
-  font-family:"JetBrains Mono",ui-monospace,monospace;
-  font-size:.7rem;
-  font-weight:700;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-}
-.staff-name{
-  margin:0 0 8px;
-  color:var(--text);
-  font-family:"Fraunces",Georgia,serif;
-  font-size:1.3rem;
-  font-weight:700;
-}
-.staff-duties{
-  margin:0;
-  color:var(--muted);
-  font-size:.9rem;
-  line-height:1.55;
-}
-.staff-empty{
-  margin:24px 0 40px;
-  padding:24px;
-  text-align:center;
-}
-.staff-empty h2{
-  margin:0 0 8px;
-  color:var(--accent-2);
-  font-family:"Fraunces",Georgia,serif;
-}
-.staff-empty p{
-  margin:0;
-  color:var(--muted);
-}
-@media(prefers-reduced-motion:reduce){
-  .staff-card{transition:none}
-  .staff-card:hover{transform:none}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Staff Team · Mokoko! Community Wiki</title>
+  <meta name="description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Staff Team · Mokoko! Community Wiki">
+  <meta property="og:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Staff Team · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
+            gold: '#f2b857',
+            crimson: '#e0636b',
+            pine: '#7dbf8a',
+            ice: '#a5c9d9',
+            lavender: '#b39eeb',
+            white: '#fff4e2',
+            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       MOKOKO STAFF TEAM — COCOA & CANDLELIGHT UI
+       Scoped under .mk-staff so ../assets/shell.js & style.css
+       control the topbar, sidebar, and page navigation cleanly.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+      background-attachment: fixed;
+    }
+    [data-theme="light"] body {
+      background-image: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-staff,
+    .mk-staff *,
+    .mk-staff *::before,
+    .mk-staff *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-staff button,
+    .mk-staff input,
+    .mk-staff select {
+      font-family: inherit;
+    }
+
+    .mk-staff button {
+      cursor: pointer;
+    }
+
+    .mk-staff h1,
+    .mk-staff h2,
+    .mk-staff h3,
+    .mk-staff h4,
+    .mk-staff .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-staff h1,
+    .mk-staff h2,
+    .mk-staff h3,
+    .mk-staff h4,
+    .mk-staff p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-staff .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-staff .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-staff .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-staff .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Cards */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Minimalist Frost Divider */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3.75rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 4.75rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Hero Title Glow */
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
+    }
+
+    /* Hero Right-Column Aura */
+    .mk-roster-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mk-roster-aura {
+      position: absolute; width: 310px; height: 210px; border-radius: 9999px;
+      background: radial-gradient(circle, rgba(242, 184, 87, .25) 0%, rgba(125, 191, 138, .15) 48%, transparent 74%);
+      filter: blur(22px); pointer-events: none; z-index: 0;
+      animation: mkAuraBreath 5s ease-in-out infinite alternate;
+    }
+    @keyframes mkAuraBreath { from { opacity: .72; transform: scale(.96); } to { opacity: 1; transform: scale(1.06); } }
+
+    /* Staff Avatar Frame */
+    .staff-avatar {
+      display: grid;
+      width: 96px;
+      height: 96px;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .35);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 8px 18px -8px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .mk-glass-hover:hover .staff-avatar {
+      transform: scale(1.04);
+      border-color: rgba(242, 184, 87, .7);
+    }
+    .staff-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+    .staff-avatar-placeholder {
+      color: #f2b857;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-garland,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb,
+    .calm .mk-roster-aura { animation: none !important; }
+
+    #staff-search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .mk-staff *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-staff [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-staff .nav-link { color: #4a3525; }
+    [data-theme="light"] .mk-staff .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-staff .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.95), rgba(246, 237, 224, 0.96));
+      border-color: rgba(166, 114, 28, 0.26);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque,
+    [data-theme="light"] .staff-avatar {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-staff .text-white { color: #23160f !important; }
+    [data-theme="light"] .mk-staff .text-slate-200,
+    [data-theme="light"] .mk-staff .text-slate-300 { color: #4a3525 !important; }
+    [data-theme="light"] .mk-staff .text-slate-400 { color: #6e5440 !important; }
+    [data-theme="light"] .mk-staff .bg-night-950,
+    [data-theme="light"] .mk-staff .bg-night-950\/70,
+    [data-theme="light"] .mk-staff .bg-night-950\/80,
+    [data-theme="light"] .mk-staff .bg-night-950\/85,
+    [data-theme="light"] .mk-staff .bg-night-950\/90,
+    [data-theme="light"] .mk-staff .bg-night-900,
+    [data-theme="light"] .mk-staff .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-staff .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-staff .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-staff .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-staff .text-crimson { color: #a8323e !important; }
+    [data-theme="light"] .mk-staff .text-lavender { color: #6344a6 !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -135,22 +403,374 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Community</div>
-    <h1>Staff Team</h1>
-    <p class="lede">Meet the people who help make Mokoko! a welcoming place to play.</p>
+    <div class="mk-staff font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🌲 Meet the Mokoko! Community staff team: Ryvern (Mokoko!/Admin), FantaSG, Xec, BukanApis (Staff), and bbsk (Discord Moderator).
+        </p>
+      </noscript>
 
-    <section aria-label="Mokoko! staff members">
-      <div class="staff-grid" id="staff-grid"></div>
-      <div class="card staff-empty" id="staff-empty">
-        <h2>Staff profiles coming soon</h2>
-        <p>Our team roster is being prepared. Join the Discord to meet the community in the meantime.</p>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Copied to clipboard!</span>
+        </div>
       </div>
-    </section>
 
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#admin-sec" data-section="admin-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">👑</span> Administration</a>
+          <a href="#staff-sec" data-section="staff-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">🛡️</span> Server Staff</a>
+          <a href="#discord-sec" data-section="discord-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">💬</span> Discord Team</a>
+          <a href="#support-sec" data-section="support-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap"><span aria-hidden="true">🛟</span> Need Help?</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Search Shortcut -->
+          <button
+            id="srch"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            title="Search staff (press /)"
+            aria-label="Search staff"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="kb-hint hidden md:inline px-1.5 py-0.5 text-[10px] font-mono bg-night-950/80 border border-gold/25 rounded text-slate-300">/</kbd>
+          </button>
+
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+
+          <!-- Settings Popover -->
+          <div class="relative">
+            <button
+              id="set-btn"
+              type="button"
+              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-all"
+              title="Settings"
+              aria-label="Settings"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="set-menu"
+            >
+              <span aria-hidden="true">⚙️</span>
+            </button>
+            <div id="set-menu" class="absolute right-0 mt-2.5 w-52 p-2 rounded-2xl mk-glass-card mk-no-stitch border-gold/30 shadow-2xl z-50 space-y-1" hidden>
+              <button id="calm" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-pine/15 hover:text-white transition-colors text-left">
+                <span id="calm-ico" class="w-5 text-center" aria-hidden="true">🍃</span>
+                <span id="calm-lab">Calm Mode: Off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SPLIT EDITORIAL HERO + TEAM DIRECTORY OVERVIEW                      -->
+      <!-- =================================================================== -->
+      <section class="pt-1 pb-4">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5 mb-8">
+          <!-- Left Column -->
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Community · Team Roster</div>
+            <p class="font-display italic text-lg text-gold mb-2">Keeping Mokoko friendly, fair & welcoming</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Staff Team</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+              Meet the people who help make <span class="text-white font-semibold">Mokoko!</span> a welcoming place to play—organised by their roles across the server and Discord.
+            </p>
+
+            <!-- 3 Crisp Spec Callout Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-gold/35 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span id="hero-staff-total" class="font-mono font-bold text-gold">5</span> Team Members
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-pine/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-pine"></span>
+                <span class="font-mono font-bold text-pine">3</span> Team Roles
+              </span>
+              <a
+                href="https://discord.gg/2gbfRfr4DE"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:border-lavender border border-lavender/35 text-xs font-semibold text-slate-200 no-underline transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-lavender"></span>
+                <span class="font-mono font-bold text-lavender">Discord Support ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Categorised Team Breakdown Card -->
+          <div class="mk-roster-stage">
+            <div class="mk-roster-aura" aria-hidden="true"></div>
+            <div class="relative z-1 w-full max-w-[380px] mk-glass-card rounded-2xl p-5">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-gold/15">
+                <span class="font-display font-bold text-white text-base">📋 Team Structure</span>
+                <span class="font-mono text-[11px] font-bold text-gold uppercase">By Category</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <a href="#admin-sec" class="mk-brass-plaque rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 no-underline hover:border-gold transition-colors">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-base" aria-hidden="true">👑</span>
+                    <div>
+                      <div class="font-display font-bold text-sm text-white">Administration</div>
+                      <div class="text-[11px] text-slate-400">Server operations & leadership</div>
+                    </div>
+                  </div>
+                  <span id="overview-admin-count" class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/35 font-mono text-xs font-bold text-gold">1</span>
+                </a>
+
+                <a href="#staff-sec" class="mk-brass-plaque rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 no-underline hover:border-pine transition-colors">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-base" aria-hidden="true">🛡️</span>
+                    <div>
+                      <div class="font-display font-bold text-sm text-white">Server Staff</div>
+                      <div class="text-[11px] text-slate-400">In-game reports & rule enforcement</div>
+                    </div>
+                  </div>
+                  <span id="overview-staff-count" class="px-2.5 py-0.5 rounded-lg bg-pine/15 border border-pine/35 font-mono text-xs font-bold text-pine">3</span>
+                </a>
+
+                <a href="#discord-sec" class="mk-brass-plaque rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 no-underline hover:border-lavender transition-colors">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-base" aria-hidden="true">💬</span>
+                    <div>
+                      <div class="font-display font-bold text-sm text-white">Discord Moderation</div>
+                      <div class="text-[11px] text-slate-400">Discord channels & community care</div>
+                    </div>
+                  </div>
+                  <span id="overview-discord-count" class="px-2.5 py-0.5 rounded-lg bg-lavender/15 border border-lavender/35 font-mono text-xs font-bold text-lavender">1</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3.5 sm:p-4 border-gold/25 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative flex-1">
+              <input
+                id="staff-search"
+                type="search"
+                placeholder="🔍 Filter staff by name, role, or duties (e.g. Ryvern, Staff, Discord)…"
+                aria-label="Filter staff members"
+                class="w-full bg-night-950/90 border border-gold/20 rounded-xl pl-4 pr-12 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold"
+              >
+              <kbd id="staff-kbd" class="kb-hint absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-night-900 border border-gold/20 rounded pointer-events-none">/</kbd>
+              <button
+                type="button"
+                id="staff-clear"
+                aria-label="Clear search"
+                title="Clear search"
+                hidden
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+              >✕</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5" id="staff-cats" role="group" aria-label="Filter staff by category">
+              <button type="button" data-staff-cat="all" aria-pressed="true" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold"><span aria-hidden="true">✨</span> <span data-cat-label="all">All (5)</span></button>
+              <button type="button" data-staff-cat="admin" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-gold/50 hover:text-white"><span aria-hidden="true">👑</span> <span data-cat-label="admin">Administration (1)</span></button>
+              <button type="button" data-staff-cat="staff" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-pine/50 hover:text-white"><span aria-hidden="true">🛡️</span> <span data-cat-label="staff">Server Staff (3)</span></button>
+              <button type="button" data-staff-cat="discord" aria-pressed="false" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-lavender/50 hover:text-white"><span aria-hidden="true">💬</span> <span data-cat-label="discord">Discord (1)</span></button>
+            </div>
+          </div>
+        </div>
+        <p id="staff-status" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Empty / No Search Results State -->
+      <div id="staff-empty" class="mk-glass-card rounded-3xl p-8 text-center my-8" hidden>
+        <div class="text-3xl mb-2" aria-hidden="true">🔍</div>
+        <h2 id="staff-empty-title" class="font-display text-2xl font-bold text-gold mb-2">No matching staff found</h2>
+        <p id="staff-empty-desc" class="text-sm text-slate-300 mb-4">Try clearing your search or switching back to all categories.</p>
+        <button type="button" id="staff-reset-btn" class="px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors">Show all staff</button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CATEGORY 1: ADMINISTRATION                                          -->
+      <!-- =================================================================== -->
+      <div id="wrap-admin">
+        <div class="mk-frost-divider" aria-hidden="true">
+          <div class="mk-frost-divider-line"></div>
+          <span class="text-gold/80 text-xs">✦</span>
+          <div class="mk-frost-divider-line"></div>
+        </div>
+
+        <section id="admin-sec" class="scroll-mt-28" aria-label="Administration team">
+          <div class="text-center max-w-2xl mx-auto mb-9">
+            <span class="font-display italic text-lg text-gold">Leadership & Operations</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0"><span aria-hidden="true">👑</span> Administration</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Oversees server operations, updates, administrative decisions, and staff coordination.</p>
+          </div>
+
+          <div id="grid-admin" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-center"></div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CATEGORY 2: SERVER STAFF                                            -->
+      <!-- =================================================================== -->
+      <div id="wrap-staff">
+        <div class="mk-frost-divider" aria-hidden="true">
+          <div class="mk-frost-divider-line"></div>
+          <span class="text-ice/70 text-xs">❄</span>
+          <div class="mk-frost-divider-line"></div>
+        </div>
+
+        <section id="staff-sec" class="scroll-mt-28" aria-label="In-game server staff">
+          <div class="text-center max-w-2xl mx-auto mb-9">
+            <span class="font-display italic text-lg text-pine">In-Game Moderation</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0"><span aria-hidden="true">🛡️</span> Server Staff</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Handles player reports, enforces server rules, and keeps the survival world welcoming.</p>
+          </div>
+
+          <div id="grid-staff" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CATEGORY 3: DISCORD MODERATION                                      -->
+      <!-- =================================================================== -->
+      <div id="wrap-discord">
+        <div class="mk-frost-divider" aria-hidden="true">
+          <div class="mk-frost-divider-line"></div>
+          <span class="text-gold/80 text-xs">✦</span>
+          <div class="mk-frost-divider-line"></div>
+        </div>
+
+        <section id="discord-sec" class="scroll-mt-28" aria-label="Discord moderation team">
+          <div class="text-center max-w-2xl mx-auto mb-9">
+            <span class="font-display italic text-lg text-lavender">Community & Channels</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0"><span aria-hidden="true">💬</span> Discord Moderation</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Keeps Discord channels organised, welcoming, and helpful for new and returning players.</p>
+          </div>
+
+          <div id="grid-discord" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-center"></div>
+        </section>
+      </div>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: HOW TO REACH THE TEAM                                    -->
+      <!-- =================================================================== -->
+      <section id="support-sec" class="scroll-mt-28 mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-ice">Community Support</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0"><span aria-hidden="true">🛟</span> Need a Hand?</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">Here is the quickest way to reach the right team member when you need help.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-pine/15 border border-pine/35 text-pine font-mono font-bold flex items-center justify-center">01</span>
+              <span class="text-xs font-mono text-pine bg-pine/10 px-2.5 py-1 rounded-lg">In-Game</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Ask in Chat</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              If a <strong class="text-pine">Staff</strong> member is online, feel free to ask quick questions about claims, commands, or server rules directly in chat.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-lavender/15 border border-lavender/35 text-lavender font-mono font-bold flex items-center justify-center">02</span>
+              <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener" class="text-xs font-mono text-lavender bg-lavender/15 hover:bg-lavender/25 px-2.5 py-1 rounded-lg no-underline transition-colors">Discord ↗</a>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Report or Open a Ticket</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Need to report griefing, appeal a decision, or contact <strong class="text-gold">Admin</strong>? Hop into our Discord server so the team can assist properly.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/35 text-gold font-mono font-bold flex items-center justify-center">03</span>
+              <a href="../getting-started/rules" class="text-xs font-mono text-gold bg-gold/10 hover:bg-gold/20 px-2.5 py-1 rounded-lg no-underline transition-colors">Read Rules →</a>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-2">Know the Guidelines</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Check the <a href="../getting-started/rules" class="text-gold underline hover:text-white">Server Rules</a> and <a href="../community/ranks" class="text-gold underline hover:text-white">Ranks & Perks</a> pages to see how the community runs.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
     <div class="pagenav">
       <a class="pagenav-card prev" href="../community/ranks">
         <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
-        <span class="title">Ranks &amp; Perks</span>
+        <span class="title">Ranks & Perks</span>
       </a>
       <a class="pagenav-card next" href="../community/events">
         <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
@@ -159,100 +779,597 @@
     </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
 <script>
-// Add one object per staff member; each entry automatically becomes a profile card.
-const STAFF_MEMBERS = [
-  { name: "Ryvern", minecraftUsername: "Ryvern", role: "Mokoko!/Admin", duties: "Oversees server operations, handles administrative decisions, and manages staff" },
-  { name: "FantaSG", minecraftUsername: "FantaSG", role: "Staff", duties: "Handles player reports, enforces rules, and helps maintain a healthy community" },
-  { name: "Xec", minecraftUsername: "Xec", role: "Staff", duties: "Handles player reports, enforces rules, and helps maintain a healthy community" },
-  { name: "BukanApis", minecraftUsername: "BukanApis", role: "Staff", duties: "Handles player reports, enforces rules, and helps maintain a healthy community" },
-  { name: "bbsk", minecraftUsername: "bbsk", role: "Discord Moderator", duties: "Manages the Discord community, handles moderation, and keeps channels organized" },
-];
+(() => {
+  const $ = id => document.getElementById(id);
 
-const staffGrid = document.getElementById("staff-grid");
-const staffEmpty = document.getElementById("staff-empty");
+  // =========================================================================
+  // 1. STAFF MEMBERS DATA (Categorised: "admin" | "staff" | "discord")
+  // Add one object per staff member; each entry automatically becomes a profile card.
+  // =========================================================================
+  const STAFF_MEMBERS = [
+    {
+      name: "Ryvern",
+      minecraftUsername: "Ryvern",
+      category: "admin",
+      role: "Mokoko!/Admin",
+      duties: "Oversees server operations, handles administrative decisions, and manages staff"
+    },
+    {
+      name: "FantaSG",
+      minecraftUsername: "FantaSG",
+      category: "staff",
+      role: "Staff",
+      duties: "Handles player reports, enforces rules, and helps maintain a healthy community"
+    },
+    {
+      name: "Xec",
+      minecraftUsername: "Xec",
+      category: "staff",
+      role: "Staff",
+      duties: "Handles player reports, enforces rules, and helps maintain a healthy community"
+    },
+    {
+      name: "BukanApis",
+      minecraftUsername: "BukanApis",
+      category: "staff",
+      role: "Staff",
+      duties: "Handles player reports, enforces rules, and helps maintain a healthy community"
+    },
+    {
+      name: "bbsk",
+      minecraftUsername: "bbsk",
+      category: "discord",
+      role: "Discord Moderator",
+      duties: "Manages the Discord community, handles moderation, and keeps channels organized"
+    }
+  ];
 
-function getInitials(name) {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
-}
+  const CATEGORY_META = {
+    admin: {
+      wrapId: "wrap-admin",
+      gridId: "grid-admin",
+      badgeClass: "bg-gold/15 text-gold border-gold/35",
+      cardBorder: "border-gold/30",
+      icon: "👑"
+    },
+    staff: {
+      wrapId: "wrap-staff",
+      gridId: "grid-staff",
+      badgeClass: "bg-pine/15 text-pine border-pine/35",
+      cardBorder: "border-pine/30",
+      icon: "🛡️"
+    },
+    discord: {
+      wrapId: "wrap-discord",
+      gridId: "grid-discord",
+      badgeClass: "bg-lavender/15 text-lavender border-lavender/35",
+      cardBorder: "border-lavender/35",
+      icon: "💬"
+    }
+  };
 
-function createStaffCard(staff) {
-  if (!staff || !staff.name || !staff.role || !staff.duties) {
-    console.error("Staff entries need a name, role, and duties.");
-    return null;
+  let curCat = "all";
+
+  // =========================================================================
+  // 2. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
   }
 
-  const name = String(staff.name).trim();
-  const role = String(staff.role).trim();
-  const duties = String(staff.duties).trim();
-  if (!name || !role || !duties) {
-    console.error("Staff entries need a non-empty name, role, and duties.");
-    return null;
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  document.addEventListener("mousemove", e => {
+    if (document.documentElement.classList.contains("calm")) return;
+    const card = e.target.closest(".mk-sheen-card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  // =========================================================================
+  // 3. CATEGORISED STAFF RENDERING & FILTERING
+  // =========================================================================
+  function getInitials(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase();
   }
 
-  const card = document.createElement("article");
-  card.className = "card staff-card fade-on-scroll";
+  function inferCategory(staff) {
+    if (staff.category && CATEGORY_META[staff.category]) return staff.category;
+    const r = String(staff.role || "").toLowerCase();
+    if (r.includes("admin") || r.includes("owner") || r.includes("mokoko")) return "admin";
+    if (r.includes("discord")) return "discord";
+    return "staff";
+  }
 
-  const avatar = document.createElement("div");
-  avatar.className = "staff-avatar";
-  const username = typeof staff.minecraftUsername === "string" ? staff.minecraftUsername.trim() : "";
-  if (username) {
-    const encodedUsername = encodeURIComponent(username);
-    const image = document.createElement("img");
-    image.src = `https://mc-heads.net/avatar/${encodedUsername}/128`;
-    image.alt = `${name}'s Minecraft head`;
-    image.loading = "lazy";
-    image.decoding = "async";
-    image.onerror = () => {
-      if (image.dataset.fallbackUsed !== "true") {
-        image.dataset.fallbackUsed = "true";
-        image.src = `https://minotar.net/avatar/${encodedUsername}/128`;
-        return;
-      }
+  function createStaffCard(staff) {
+    if (!staff || !staff.name || !staff.role || !staff.duties) {
+      console.error("Staff entries need a name, role, and duties.");
+      return null;
+    }
+
+    const name = String(staff.name).trim();
+    const role = String(staff.role).trim();
+    const duties = String(staff.duties).trim();
+    if (!name || !role || !duties) return null;
+
+    const cat = inferCategory(staff);
+    const meta = CATEGORY_META[cat];
+
+    const card = document.createElement("article");
+    card.className = `mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 flex flex-col items-center text-center justify-between ${meta.cardBorder}`;
+
+    const topWrap = document.createElement("div");
+    topWrap.className = "flex flex-col items-center w-full";
+
+    // Avatar
+    const avatar = document.createElement("div");
+    avatar.className = "staff-avatar mb-4";
+    const username = typeof staff.minecraftUsername === "string" ? staff.minecraftUsername.trim() : "";
+    if (username) {
+      const encodedUsername = encodeURIComponent(username);
+      const image = document.createElement("img");
+      image.src = `https://mc-heads.net/avatar/${encodedUsername}/128`;
+      image.alt = `${name}'s Minecraft head`;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.onerror = () => {
+        if (image.dataset.fallbackUsed !== "true") {
+          image.dataset.fallbackUsed = "true";
+          image.src = `https://minotar.net/avatar/${encodedUsername}/128`;
+          return;
+        }
+        const placeholder = document.createElement("span");
+        placeholder.className = "staff-avatar-placeholder";
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.textContent = getInitials(name);
+        image.replaceWith(placeholder);
+      };
+      avatar.appendChild(image);
+    } else {
       const placeholder = document.createElement("span");
       placeholder.className = "staff-avatar-placeholder";
       placeholder.setAttribute("aria-hidden", "true");
       placeholder.textContent = getInitials(name);
-      image.replaceWith(placeholder);
+      avatar.appendChild(placeholder);
+    }
+
+    // Role Badge
+    const roleLabel = document.createElement("span");
+    roleLabel.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono text-[11px] font-bold uppercase tracking-wider mb-2.5 ${meta.badgeClass}`;
+    roleLabel.textContent = `${meta.icon} ${role}`;
+
+    // Name
+    const nameHeading = document.createElement("h3");
+    nameHeading.className = "font-display text-2xl font-extrabold text-white mb-2";
+    nameHeading.textContent = name;
+
+    // Duties
+    const dutiesText = document.createElement("p");
+    dutiesText.className = "text-sm text-slate-300 leading-relaxed mb-4";
+    dutiesText.textContent = duties;
+
+    topWrap.append(avatar, roleLabel, nameHeading, dutiesText);
+    card.appendChild(topWrap);
+
+    // Copyable IGN Plaque
+    if (username) {
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "w-full mt-auto pt-2.5 border-t border-gold/10 flex items-center justify-between gap-2 text-xs font-mono text-slate-400 hover:text-gold transition-colors";
+      copyBtn.setAttribute("aria-label", `Copy Minecraft username ${username}`);
+      copyBtn.innerHTML = `<span>IGN: <strong class="text-slate-200">${username.replace(/</g, "<")}</strong></span><span class="px-2 py-0.5 rounded-lg bg-night-950/80 border border-gold/20 text-gold text-[11px]">📋 Copy</span>`;
+      copyBtn.addEventListener("click", () => copyText(username, `📋 Copied IGN: ${username}`));
+      card.appendChild(copyBtn);
+    }
+
+    return card;
+  }
+
+  function updateCounts() {
+    const valid = STAFF_MEMBERS.filter(s => s && s.name && s.role && s.duties);
+    const counts = { all: valid.length, admin: 0, staff: 0, discord: 0 };
+    valid.forEach(s => { counts[inferCategory(s)] += 1; });
+
+    const set = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+    set("#hero-staff-total", String(counts.all));
+    set("#overview-admin-count", String(counts.admin));
+    set("#overview-staff-count", String(counts.staff));
+    set("#overview-discord-count", String(counts.discord));
+    set('[data-cat-label="all"]', `All (${counts.all})`);
+    set('[data-cat-label="admin"]', `Administration (${counts.admin})`);
+    set('[data-cat-label="staff"]', `Server Staff (${counts.staff})`);
+    set('[data-cat-label="discord"]', `Discord (${counts.discord})`);
+  }
+
+  function renderStaff() {
+    const rawQ = $("staff-search").value;
+    const q = rawQ.toLowerCase().trim();
+    $("staff-clear").hidden = rawQ.length === 0;
+    $("staff-kbd").hidden = rawQ.length > 0;
+
+    Object.values(CATEGORY_META).forEach(m => {
+      const g = $(m.gridId);
+      if (g) g.innerHTML = "";
+    });
+
+    const catCounts = { admin: 0, staff: 0, discord: 0 };
+    let totalRendered = 0;
+
+    for (const member of STAFF_MEMBERS) {
+      if (!member || !member.name || !member.role || !member.duties) continue;
+      const cat = inferCategory(member);
+      if (curCat !== "all" && cat !== curCat) continue;
+
+      if (q) {
+        const hay = `${member.name} ${member.minecraftUsername || ""} ${member.role} ${member.duties} ${cat}`.toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+
+      const card = createStaffCard(member);
+      if (card) {
+        $(CATEGORY_META[cat].gridId).appendChild(card);
+        catCounts[cat] += 1;
+        totalRendered += 1;
+      }
+    }
+
+    // Show/hide each categorised section based on active filter & search matches
+    Object.entries(CATEGORY_META).forEach(([cat, meta]) => {
+      const wrap = $(meta.wrapId);
+      if (wrap) wrap.hidden = catCounts[cat] === 0;
+    });
+
+    const empty = $("staff-empty");
+    if (totalRendered === 0) {
+      empty.hidden = false;
+      if (STAFF_MEMBERS.length === 0) {
+        $("staff-empty-title").textContent = "Staff profiles coming soon";
+        $("staff-empty-desc").textContent = "Our team roster is being prepared. Join the Discord to meet the community in the meantime.";
+        $("staff-reset-btn").hidden = true;
+      } else {
+        $("staff-empty-title").textContent = `No staff members match "${rawQ}"`;
+        $("staff-empty-desc").textContent = "Try clearing your search or switching back to all categories.";
+        $("staff-reset-btn").hidden = false;
+      }
+    } else {
+      empty.hidden = true;
+    }
+
+    $("staff-status").textContent = totalRendered
+      ? `${totalRendered} ${totalRendered === 1 ? "staff member" : "staff members"} shown`
+      : "No staff members match your filter";
+  }
+
+  $("staff-cats").addEventListener("click", e => {
+    const btn = e.target.closest("[data-staff-cat]");
+    if (!btn) return;
+    curCat = btn.dataset.staffCat;
+    document.querySelectorAll("#staff-cats button").forEach(b => {
+      const active = b.dataset.staffCat === curCat;
+      b.setAttribute("aria-pressed", String(active));
+      b.className = active
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-gold/50 hover:text-white";
+    });
+    renderStaff();
+  });
+
+  $("staff-search").addEventListener("input", renderStaff);
+  $("staff-clear").addEventListener("click", () => {
+    $("staff-search").value = "";
+    $("staff-search").focus();
+    renderStaff();
+  });
+  $("staff-reset-btn").addEventListener("click", () => {
+    $("staff-search").value = "";
+    curCat = "all";
+    document.querySelectorAll("#staff-cats button").forEach(b => {
+      const active = b.dataset.staffCat === "all";
+      b.setAttribute("aria-pressed", String(active));
+      b.className = active
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-gold/20 border-gold text-gold"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all bg-night-950/70 border-gold/15 text-slate-300 hover:border-gold/50 hover:text-white";
+    });
+    renderStaff();
+  });
+
+  // =========================================================================
+  // 4. SNOWFALL, CALM MODE, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
+  // =========================================================================
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function updateSnowUI() {
+    const visible = snowEnabled && !document.documentElement.classList.contains("calm");
+    $("snow-toggle").setAttribute("aria-pressed", String(visible));
+    $("snow-toggle-label").textContent = visible ? "Snow: On" : "Snow: Off";
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    updateSnowUI();
+    if (on && !document.documentElement.classList.contains("calm")) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => {
+    const root = document.documentElement;
+    if (root.classList.contains("calm")) {
+      root.classList.remove("calm");
+      try { localStorage.setItem("mk-calm", "0"); } catch (e) {}
+      updateCalmUI();
+      setSnow(true);
+    } else {
+      setSnow(!snowEnabled);
+    }
+  };
+  window.addEventListener("resize", resizeSnow);
+
+  // Calm Mode
+  const calmBtn = $("calm");
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains("calm");
+    calmBtn.setAttribute("aria-pressed", String(on));
+    $("calm-ico").textContent = on ? "🌿" : "🍃";
+    $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+    } else if (snowEnabled) {
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      animateSnow();
+    }
+    updateSnowUI();
+  }
+  try {
+    const c = localStorage.getItem("mk-calm");
+    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+      document.documentElement.classList.add("calm");
+    }
+  } catch (e) {}
+  calmBtn.onclick = () => {
+    document.documentElement.classList.toggle("calm");
+    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
+    updateCalmUI();
+  };
+
+  // Settings Popover
+  const setBtn = $("set-btn"), setMenu = $("set-menu");
+  function closeSettingsMenu() {
+    if (!setMenu.hidden) {
+      setMenu.hidden = true;
+      setBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+  setBtn.onclick = e => {
+    e.stopPropagation();
+    const open = setMenu.hidden;
+    setMenu.hidden = !open;
+    setBtn.setAttribute("aria-expanded", String(open));
+  };
+  document.addEventListener("click", e => {
+    if (!setMenu.hidden && !setMenu.contains(e.target) && e.target !== setBtn) closeSettingsMenu();
+  });
+
+  // Search Shortcut & Keyboard Shortcuts
+  $("srch").onclick = () => {
+    $("staff-search").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("staff-search").focus({ preventScroll: true }), 260);
+  };
+
+  document.addEventListener("keydown", e => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      e.preventDefault();
+      $("staff-search").scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => $("staff-search").focus({ preventScroll: true }), 220);
+    }
+    if (e.key === "Escape") {
+      closeSettingsMenu();
+      if (document.activeElement === $("staff-search")) {
+        $("staff-search").value = "";
+        $("staff-search").blur();
+        renderStaff();
+      }
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    let spyLocked = false;
+    let minLockTimer = null;
+    let settleTimer = null;
+    let spyRaf = 0;
+
+    const setActiveHref = href => {
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
     };
-    avatar.appendChild(image);
+
+    const updateScrollSpy = () => {
+      if (spyLocked) return;
+      const visibleSections = sections.filter(sec => !sec.closest("[hidden]"));
+      if (!visibleSections.length) {
+        setActiveHref(null);
+        return;
+      }
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveHref("#" + visibleSections[visibleSections.length - 1].id);
+        return;
+      }
+      let currentId = null;
+      for (const sec of visibleSections) {
+        if (sec.getBoundingClientRect().top <= 175) {
+          currentId = sec.id;
+        }
+      }
+      setActiveHref(currentId ? "#" + currentId : null);
+    };
+
+    const scheduleUnlock = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        spyLocked = false;
+        updateScrollSpy();
+      }, 250);
+    };
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        // Ensure category is visible if user clicked a section jump link while filtered
+        const secId = link.dataset.section;
+        if (secId === "admin-sec" || secId === "staff-sec" || secId === "discord-sec") {
+          if (curCat !== "all") {
+            $("staff-reset-btn").click();
+          }
+        }
+        setActiveHref(link.getAttribute("href"));
+        spyLocked = true;
+        clearTimeout(minLockTimer);
+        clearTimeout(settleTimer);
+        minLockTimer = setTimeout(scheduleUnlock, 700);
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (spyLocked) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          spyLocked = false;
+          updateScrollSpy();
+        }, 250);
+        return;
+      }
+      if (spyRaf) return;
+      spyRaf = requestAnimationFrame(() => {
+        spyRaf = 0;
+        updateScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", updateScrollSpy);
+    updateScrollSpy();
+  }
+
+  // Boot
+  function initStaffPage() {
+    updateCounts();
+    renderStaff();
+    initScrollSpy();
+    resizeSnow();
+    updateCalmUI();
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSnow(false);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    initStaffPage();
   } else {
-    const placeholder = document.createElement("span");
-    placeholder.className = "staff-avatar-placeholder";
-    placeholder.setAttribute("aria-hidden", "true");
-    placeholder.textContent = getInitials(name);
-    avatar.appendChild(placeholder);
+    window.addEventListener("load", initStaffPage);
   }
-
-  const roleLabel = document.createElement("p");
-  roleLabel.className = "staff-role";
-  roleLabel.textContent = role;
-
-  const nameHeading = document.createElement("h2");
-  nameHeading.className = "staff-name";
-  nameHeading.textContent = name;
-
-  const dutiesText = document.createElement("p");
-  dutiesText.className = "staff-duties";
-  dutiesText.textContent = duties;
-
-  card.append(avatar, roleLabel, nameHeading, dutiesText);
-  return card;
-}
-
-let renderedStaffCount = 0;
-for (const staff of STAFF_MEMBERS) {
-  const card = createStaffCard(staff);
-  if (card) {
-    staffGrid.appendChild(card);
-    renderedStaffCount += 1;
-  }
-}
-
-staffEmpty.hidden = renderedStaffCount > 0;
+})();
 </script>
-
 </body>
 </html>
