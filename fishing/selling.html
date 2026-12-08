@@ -34,32 +34,6 @@
   <script src="../assets/shell.js" defer></script>
   <script src="../assets/app.js" defer></script>
 
-  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
-            gold: '#f2b857',
-            crimson: '#e0636b',
-            pine: '#7dbf8a',
-            ice: '#a5c9d9',
-            white: '#fff4e2',
-            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
     /* =========================================================
        MOKOKO HOW TO SELL FISH — FISHMONGER'S COUNTER & SCALE UI
@@ -70,22 +44,30 @@
       scroll-padding-top: 136px;
     }
 
-    body {
-      background-image:
+    /* Perf: fixed gradient layer instead of background-attachment: fixed
+       (which repaints the gradients on every scroll frame on mobile) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
         radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
         radial-gradient(ellipse 52% 40% at 10% 95%, rgba(165, 201, 217, .12), transparent 60%),
         radial-gradient(ellipse 52% 40% at 92% 95%, rgba(224, 99, 107, .12), transparent 60%);
-      background-attachment: fixed;
+      transform: translateZ(0);
     }
-    [data-theme="light"] body {
-      background-image: none;
+    [data-theme="light"] body::before {
+      display: none;
     }
 
     #snow-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      /* intrinsic size (set from JS) so the bitmap is never stretched */
+      max-width: 100vw;
       pointer-events: none;
       z-index: 1;
     }
@@ -339,12 +321,58 @@
       .mk-jumpbar { top: 58px; }
     }
 
+    /* Perf: cheaper versions of the same look on phones / touch devices */
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(29, 19, 16, 0.97);
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+      }
+      [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
+      /* title glow: static (no glow filter, no infinite filter animation) */
+      .mk-title-glow { filter: none; animation: none; }
+      .mk-glass-card, .mk-market-hero {
+        box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      /* keep the gold top accent on hover-cards */
+      .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 18px -10px rgba(0, 0, 0, .6);
+      }
+      .mk-glass-hover:hover { transform: none; }
+      .mk-sheen-card::before { display: none; }
+      .mk-selling .nav-link.active { box-shadow: none !important; }
+    }
+
+    /* Mobile polish: no tap flash/delay, comfortable touch targets */
+    .mk-selling a, .mk-selling button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar .nav-link,
+      .mk-jumpbar button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #scale-tier-btns button { min-height: 44px; }
+      #press-anvil-btn, #tip-scale-btn { min-height: 44px; }
+    }
+
+    /* Data saver: drop decorative snow entirely */
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .mk-sheen-card::before { display: none !important; }
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
+  <!-- Tailwind utilities, pre-compiled (replaces the runtime cdn.tailwindcss.com script). Preflight was disabled in the original config. -->
+  <style id="tw-static">*,::before,::after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x:;--tw-pan-y:;--tw-pinch-zoom:;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position:;--tw-gradient-via-position:;--tw-gradient-to-position:;--tw-ordinal:;--tw-slashed-zero:;--tw-numeric-figure:;--tw-numeric-spacing:;--tw-numeric-fraction:;--tw-ring-inset:;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / 0.5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur:;--tw-brightness:;--tw-contrast:;--tw-grayscale:;--tw-hue-rotate:;--tw-invert:;--tw-saturate:;--tw-sepia:;--tw-drop-shadow:;--tw-backdrop-blur:;--tw-backdrop-brightness:;--tw-backdrop-contrast:;--tw-backdrop-grayscale:;--tw-backdrop-hue-rotate:;--tw-backdrop-invert:;--tw-backdrop-opacity:;--tw-backdrop-saturate:;--tw-backdrop-sepia:;--tw-contain-size:;--tw-contain-layout:;--tw-contain-paint:;--tw-contain-style:}.pointer-events-none{pointer-events: none}.fixed{position: fixed}.bottom-6{bottom: 1.5rem}.left-1\/2{left: 50%}.right-6{right: 1.5rem}.z-40{z-index: 40}.z-50{z-index: 50}.mx-auto{margin-left: auto;margin-right: auto}.mb-0{margin-bottom: 0px}.mb-1\.5{margin-bottom: 0.375rem}.mb-10{margin-bottom: 2.5rem}.mb-4{margin-bottom: 1rem}.mb-5{margin-bottom: 1.25rem}.mb-6{margin-bottom: 1.5rem}.mt-1{margin-top: 0.25rem}.mt-2{margin-top: 0.5rem}.mt-5{margin-top: 1.25rem}.flex{display: flex}.inline-flex{display: inline-flex}.grid{display: grid}.hidden{display: none}.h-11{height: 2.75rem}.h-36{height: 9rem}.h-4{height: 1rem}.h-5{height: 1.25rem}.h-7{height: 1.75rem}.h-9{height: 2.25rem}.w-11{width: 2.75rem}.w-4{width: 1rem}.w-5{width: 1.25rem}.w-7{width: 1.75rem}.w-9{width: 2.25rem}.w-full{width: 100%}.max-w-\[300px\]{max-width: 300px}.max-w-xl{max-width: 36rem}.shrink-0{flex-shrink: 0}.border-collapse{border-collapse: collapse}.-translate-x-1\/2{--tw-translate-x: -50%;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y: 5rem;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y: 1.5rem;transform: translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scroll-mt-28{scroll-margin-top: 7rem}.list-none{list-style-type: none}.grid-cols-1{grid-template-columns: repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.flex-col{flex-direction: column}.flex-wrap{flex-wrap: wrap}.items-start{align-items: flex-start}.items-center{align-items: center}.justify-center{justify-content: center}.justify-between{justify-content: space-between}.gap-1{gap: 0.25rem}.gap-1\.5{gap: 0.375rem}.gap-2{gap: 0.5rem}.gap-2\.5{gap: 0.625rem}.gap-3{gap: 0.75rem}.gap-3\.5{gap: 0.875rem}.gap-4{gap: 1rem}.gap-6{gap: 1.5rem}.gap-7{gap: 1.75rem}.gap-8{gap: 2rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse: 0;margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom: calc(1rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse: 0;border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width: calc(1px * var(--tw-divide-y-reverse))}.divide-gold\/10 > :not([hidden]) ~ :not([hidden]){border-color: rgb(242 184 87 / 0.1)}.overflow-hidden{overflow: hidden}.overflow-x-auto{overflow-x: auto}.scroll-smooth{scroll-behavior: smooth}.whitespace-nowrap{white-space: nowrap}.rounded{border-radius: 0.25rem}.rounded-2xl{border-radius: 1rem}.rounded-3xl{border-radius: 1.5rem}.rounded-full{border-radius: 9999px}.rounded-lg{border-radius: 0.5rem}.rounded-xl{border-radius: 0.75rem}.border{border-width: 1px}.border-b{border-bottom-width: 1px}.border-t{border-top-width: 1px}.border-crimson\/25{border-color: rgb(224 99 107 / 0.25)}.border-crimson\/35{border-color: rgb(224 99 107 / 0.35)}.border-gold{--tw-border-opacity: 1;border-color: rgb(242 184 87 / var(--tw-border-opacity,1))}.border-gold\/10{border-color: rgb(242 184 87 / 0.1)}.border-gold\/15{border-color: rgb(242 184 87 / 0.15)}.border-gold\/20{border-color: rgb(242 184 87 / 0.2)}.border-gold\/25{border-color: rgb(242 184 87 / 0.25)}.border-gold\/30{border-color: rgb(242 184 87 / 0.3)}.border-gold\/40{border-color: rgb(242 184 87 / 0.4)}.border-gold\/45{border-color: rgb(242 184 87 / 0.45)}.border-ice{--tw-border-opacity: 1;border-color: rgb(165 201 217 / var(--tw-border-opacity,1))}.border-ice\/25{border-color: rgb(165 201 217 / 0.25)}.border-ice\/30{border-color: rgb(165 201 217 / 0.3)}.border-ice\/35{border-color: rgb(165 201 217 / 0.35)}.border-ice\/40{border-color: rgb(165 201 217 / 0.4)}.border-pine{--tw-border-opacity: 1;border-color: rgb(125 191 138 / var(--tw-border-opacity,1))}.border-pine\/20{border-color: rgb(125 191 138 / 0.2)}.border-pine\/30{border-color: rgb(125 191 138 / 0.3)}.border-pine\/35{border-color: rgb(125 191 138 / 0.35)}.border-pine\/40{border-color: rgb(125 191 138 / 0.4)}.bg-crimson\/10{background-color: rgb(224 99 107 / 0.1)}.bg-crimson\/15{background-color: rgb(224 99 107 / 0.15)}.bg-gold\/10{background-color: rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color: rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color: rgb(242 184 87 / 0.2)}.bg-ice\/10{background-color: rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color: rgb(165 201 217 / 0.15)}.bg-ice\/20{background-color: rgb(165 201 217 / 0.2)}.bg-night-900{--tw-bg-opacity: 1;background-color: rgb(29 19 16 / var(--tw-bg-opacity,1))}.bg-night-950\/65{background-color: rgb(20 13 10 / 0.65)}.bg-night-950\/75{background-color: rgb(20 13 10 / 0.75)}.bg-night-950\/85{background-color: rgb(20 13 10 / 0.85)}.bg-pine\/10{background-color: rgb(125 191 138 / 0.1)}.bg-pine\/15{background-color: rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color: rgb(125 191 138 / 0.2)}.p-3\.5{padding: 0.875rem}.p-4{padding: 1rem}.p-5{padding: 1.25rem}.p-6{padding: 1.5rem}.px-1\.5{padding-left: 0.375rem;padding-right: 0.375rem}.px-2{padding-left: 0.5rem;padding-right: 0.5rem}.px-2\.5{padding-left: 0.625rem;padding-right: 0.625rem}.px-3{padding-left: 0.75rem;padding-right: 0.75rem}.px-3\.5{padding-left: 0.875rem;padding-right: 0.875rem}.px-4{padding-left: 1rem;padding-right: 1rem}.px-5{padding-left: 1.25rem;padding-right: 1.25rem}.py-0\.5{padding-top: 0.125rem;padding-bottom: 0.125rem}.py-1{padding-top: 0.25rem;padding-bottom: 0.25rem}.py-1\.5{padding-top: 0.375rem;padding-bottom: 0.375rem}.py-2{padding-top: 0.5rem;padding-bottom: 0.5rem}.py-2\.5{padding-top: 0.625rem;padding-bottom: 0.625rem}.py-3{padding-top: 0.75rem;padding-bottom: 0.75rem}.py-3\.5{padding-top: 0.875rem;padding-bottom: 0.875rem}.pb-2{padding-bottom: 0.5rem}.pl-0{padding-left: 0px}.pt-1{padding-top: 0.25rem}.pt-4{padding-top: 1rem}.text-left{text-align: left}.text-center{text-align: center}.font-display{font-family: "Fraunces",Georgia,serif}.font-mono{font-family: "JetBrains Mono",monospace}.font-sans{font-family: "Nunito",system-ui,sans-serif}.text-2xl{font-size: 1.5rem;line-height: 2rem}.text-4xl{font-size: 2.25rem;line-height: 2.5rem}.text-\[10px\]{font-size: 10px}.text-\[11px\]{font-size: 11px}.text-base{font-size: 1rem;line-height: 1.5rem}.text-lg{font-size: 1.125rem;line-height: 1.75rem}.text-sm{font-size: 0.875rem;line-height: 1.25rem}.text-xl{font-size: 1.25rem;line-height: 1.75rem}.text-xs{font-size: 0.75rem;line-height: 1rem}.font-bold{font-weight: 700}.font-extrabold{font-weight: 800}.font-medium{font-weight: 500}.font-semibold{font-weight: 600}.uppercase{text-transform: uppercase}.italic{font-style: italic}.tabular-nums{--tw-numeric-spacing: tabular-nums;font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.06\]{line-height: 1.06}.leading-relaxed{line-height: 1.625}.tracking-wider{letter-spacing: 0.05em}.text-crimson{--tw-text-opacity: 1;color: rgb(224 99 107 / var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity: 1;color: rgb(242 184 87 / var(--tw-text-opacity,1))}.text-ice{--tw-text-opacity: 1;color: rgb(165 201 217 / var(--tw-text-opacity,1))}.text-pine{--tw-text-opacity: 1;color: rgb(125 191 138 / var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity: 1;color: rgb(240 227 208 / var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity: 1;color: rgb(226 210 187 / var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity: 1;color: rgb(191 174 151 / var(--tw-text-opacity,1))}.text-white{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.underline{-webkit-text-decoration-line: underline;text-decoration-line: underline}.antialiased{-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale}.opacity-0{opacity: 0}.shadow-2xl{--tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.transition-all{transition-property: all;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.transition-colors{transition-property: color,background-color,border-color,fill,stroke,-webkit-text-decoration-color;transition-property: color,background-color,border-color,text-decoration-color,fill,stroke;transition-property: color,background-color,border-color,text-decoration-color,fill,stroke,-webkit-text-decoration-color;transition-timing-function: cubic-bezier(0.4,0,0.2,1);transition-duration: 150ms}.duration-300{transition-duration: 300ms}.selection\:bg-gold\/30 *::selection{background-color: rgb(242 184 87 / 0.3)}.selection\:text-white *::selection{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.selection\:bg-gold\/30::selection{background-color: rgb(242 184 87 / 0.3)}.selection\:text-white::selection{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}.hover\:border-gold\/50:hover{border-color: rgb(242 184 87 / 0.5)}.hover\:border-gold\/60:hover{border-color: rgb(242 184 87 / 0.6)}.hover\:bg-gold\/20:hover{background-color: rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color: rgb(242 184 87 / 0.25)}.hover\:bg-gold\/30:hover{background-color: rgb(242 184 87 / 0.3)}.hover\:bg-ice\/20:hover{background-color: rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color: rgb(165 201 217 / 0.25)}.hover\:bg-ice\/30:hover{background-color: rgb(165 201 217 / 0.3)}.hover\:bg-pine\/20:hover{background-color: rgb(125 191 138 / 0.2)}.hover\:bg-pine\/25:hover{background-color: rgb(125 191 138 / 0.25)}.hover\:bg-pine\/30:hover{background-color: rgb(125 191 138 / 0.3)}.hover\:bg-gold\/5:hover{background-color: rgb(242 184 87 / 0.05)}.hover\:text-white:hover{--tw-text-opacity: 1;color: rgb(255 244 226 / var(--tw-text-opacity,1))}@media (min-width: 640px){.sm\:inline{display: inline}.sm\:p-7{padding: 1.75rem}.sm\:p-8{padding: 2rem}.sm\:p-9{padding: 2.25rem}.sm\:px-3{padding-left: 0.75rem;padding-right: 0.75rem}.sm\:px-4{padding-left: 1rem;padding-right: 1rem}.sm\:text-3xl{font-size: 1.875rem;line-height: 2.25rem}.sm\:text-5xl{font-size: 3rem;line-height: 1}.sm\:text-base{font-size: 1rem;line-height: 1.5rem}.sm\:text-lg{font-size: 1.125rem;line-height: 1.75rem}.sm\:text-sm{font-size: 0.875rem;line-height: 1.25rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column: span 5 / span 5}.lg\:col-span-7{grid-column: span 7 / span 7}.lg\:mx-0{margin-left: 0px;margin-right: 0px}.lg\:grid-cols-12{grid-template-columns: repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns: repeat(2,minmax(0,1fr))}.lg\:justify-start{justify-content: flex-start}.lg\:text-left{text-align: left}.lg\:text-6xl{font-size: 3.75rem;line-height: 1}}</style>
 </head>
 <body>
 
@@ -365,7 +393,7 @@
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
-      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
         <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
           <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -378,7 +406,7 @@
       <button
         id="btt"
         type="button"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
         aria-label="Back to top"
         title="Back to top"
       >
@@ -401,7 +429,7 @@
           <button
             id="snow-toggle"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
             title="Toggle Snowfall"
             aria-pressed="true"
           >
@@ -430,7 +458,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish shop', 'Copied /fish shop')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 text-xs font-semibold text-pine transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 text-xs font-semibold text-pine transition-colors"
                 >
                   <span>🪙</span>
                   <span class="font-mono font-bold">/fish shop</span>
@@ -438,7 +466,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish scales', 'Copied /fish scales')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-colors"
                 >
                   <span>⚖️</span>
                   <span class="font-mono font-bold">/fish scales</span>
@@ -446,7 +474,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish gut', 'Copied /fish gut')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-colors"
                 >
                   <span>✨</span>
                   <span class="font-mono font-bold">/fish gut</span>
@@ -485,7 +513,7 @@
                 <button
                   type="button"
                   id="tip-scale-btn"
-                  class="mt-2 w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-all"
+                  class="mt-2 w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors"
                 >
                   ⚖️ Tip Scale: <span id="tip-scale-label">Coins (/fish shop)</span>
                 </button>
@@ -536,7 +564,7 @@
               <button
                 type="button"
                 onclick="copyText('/fish shop', 'Copied /fish shop')"
-                class="px-4 py-2 rounded-xl bg-pine/20 hover:bg-pine/30 border border-pine font-mono text-xs font-bold text-pine transition-all"
+                class="px-4 py-2 rounded-xl bg-pine/20 hover:bg-pine/30 border border-pine font-mono text-xs font-bold text-pine transition-colors"
               >
                 📋 Copy /fish shop
               </button>
@@ -571,7 +599,7 @@
               <button
                 type="button"
                 onclick="copyText('/fish gut', 'Copied /fish gut')"
-                class="px-4 py-2 rounded-xl bg-ice/20 hover:bg-ice/30 border border-ice font-mono text-xs font-bold text-ice transition-all"
+                class="px-4 py-2 rounded-xl bg-ice/20 hover:bg-ice/30 border border-ice font-mono text-xs font-bold text-ice transition-colors"
               >
                 📋 Copy /fish gut
               </button>
@@ -620,10 +648,10 @@
 
                 <!-- 4 Scale Tiers -->
                 <div class="grid grid-cols-2 gap-2" id="scale-tier-btns">
-                  <button type="button" data-stier="Low" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-pine/20 border-pine text-pine">Low Risk</button>
-                  <button type="button" data-stier="Medium" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Medium Risk</button>
-                  <button type="button" data-stier="High" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">High Risk</button>
-                  <button type="button" data-stier="Extreme" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Extreme Risk</button>
+                  <button type="button" data-stier="Low" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-pine/20 border-pine text-pine">Low Risk</button>
+                  <button type="button" data-stier="Medium" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Medium Risk</button>
+                  <button type="button" data-stier="High" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">High Risk</button>
+                  <button type="button" data-stier="Extreme" class="px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white">Extreme Risk</button>
                 </div>
 
                 <!-- Result Readout -->
@@ -635,7 +663,7 @@
                 <button
                   type="button"
                   id="press-anvil-btn"
-                  class="w-full py-2.5 px-4 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-all"
+                  class="w-full py-2.5 px-4 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors"
                 >
                   🔨 Press Anvil (Weigh Fish)
                 </button>
@@ -790,8 +818,8 @@
     document.querySelectorAll("#scale-tier-btns button[data-stier]").forEach(btn => {
       const active = btn.dataset.stier === curScaleTier;
       btn.className = active
-        ? "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-gold/20 border-gold text-gold"
-        : "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-all bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white";
+        ? "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-gold/20 border-gold text-gold"
+        : "px-3 py-2 rounded-xl text-xs font-mono font-bold border transition-colors bg-night-900 border-gold/20 text-slate-300 hover:border-gold/50 hover:text-white";
     });
   }
 
@@ -846,10 +874,23 @@
   let snowAnimId = null;
   let snowEnabled = true;
 
+  const isTouch = matchMedia("(hover: none)").matches;
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4;
+  let lastSnowW = 0;
+
   function resizeSnow() {
+    // Ignore height-only resizes (mobile address bar hide/show) so flakes
+    // aren't regenerated mid-scroll
+    if (flakes.length && window.innerWidth === lastSnowW) {
+      if (window.innerHeight > snowCanvas.height) snowCanvas.height = window.innerHeight; // only ever grow
+      return;
+    }
+    lastSnowW = window.innerWidth;
     snowCanvas.width = window.innerWidth;
     snowCanvas.height = window.innerHeight;
-    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    const count = isTouch
+      ? Math.min(20, Math.floor(window.innerWidth / 20))
+      : Math.min(48, Math.floor(window.innerWidth / 28));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * snowCanvas.width,
       y: Math.random() * snowCanvas.height,
@@ -893,12 +934,26 @@
     }
   }
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
-  window.addEventListener("resize", resizeSnow);
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeSnow, 150);
+  }, { passive: true });
+
+  // Pause the animation entirely when the tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(snowAnimId);
+    else if (snowEnabled) { cancelAnimationFrame(snowAnimId); animateSnow(); }
+  });
 
   // Back to Top
   const btt = $("btt");
+  let bttShown = false;
   window.addEventListener("scroll", () => {
     const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
     btt.classList.toggle("opacity-0", !show);
     btt.classList.toggle("translate-y-6", !show);
     btt.classList.toggle("pointer-events-none", !show);
@@ -914,11 +969,12 @@
     if (!sections.length) return;
 
     let spyLocked = false;
-    let minLockTimer = null;
-    let settleTimer = null;
-    let spyRaf = 0;
+    let lockTimer = null;
+    let activeHref = undefined;
 
     const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
       desktopLinks.forEach(link => {
         const isMatch = link.getAttribute("href") === href;
         link.classList.toggle("active", isMatch);
@@ -934,58 +990,69 @@
       });
     };
 
-    const updateScrollSpy = () => {
+    // IntersectionObserver instead of a scroll listener + getBoundingClientRect loop:
+    // the callback only fires when a section crosses the detection line.
+    const heroEl = document.querySelector(".mk-market-hero");
+    const endEl = document.querySelector(".pagenav");
+    const visible = new Set();
+    let heroVisible = false;
+    let atEnd = false;
+
+    const recompute = () => {
       if (spyLocked) return;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        setActiveHref("#" + sections[sections.length - 1].id);
-        return;
-      }
-      let currentId = null;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 175) {
-          currentId = sec.id;
-        }
-      }
-      setActiveHref(currentId ? "#" + currentId : null);
+      if (atEnd) { setActiveHref("#" + sections[sections.length - 1].id); return; }
+      let current = null;
+      for (const sec of sections) if (visible.has(sec.id)) current = sec.id;
+      if (current) setActiveHref("#" + current);
+      else if (heroVisible) setActiveHref(null);
     };
 
-    const scheduleUnlock = () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        spyLocked = false;
-        updateScrollSpy();
-      }, 250);
+    // Detection "line" 175px from the top of the viewport (same threshold the
+    // old scroll handler used): a 1px-tall observer band, rebuilt on width change.
+    let io = null;
+    const buildSpy = () => {
+      if (io) io.disconnect();
+      visible.clear();
+      const bottomInset = Math.max(0, window.innerHeight - 176);
+      io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.target === heroEl) heroVisible = en.isIntersecting;
+          else if (en.isIntersecting) visible.add(en.target.id);
+          else visible.delete(en.target.id);
+        });
+        recompute();
+      }, { rootMargin: "-175px 0px -" + bottomInset + "px 0px" });
+      sections.forEach(sec => io.observe(sec));
+      if (heroEl) io.observe(heroEl);
     };
+    buildSpy();
+    let spyW = window.innerWidth, spyTimer = null;
+    window.addEventListener("resize", () => {
+      // ignore height-only changes (mobile address bar)
+      if (window.innerWidth === spyW) return;
+      spyW = window.innerWidth;
+      clearTimeout(spyTimer);
+      spyTimer = setTimeout(buildSpy, 200);
+    }, { passive: true });
 
+    // Separate observer for "scrolled to the very bottom"
+    if (endEl) {
+      new IntersectionObserver(entries => {
+        atEnd = entries[0].isIntersecting;
+        recompute();
+      }, { threshold: 0, rootMargin: "0px 0px -20px 0px" }).observe(endEl);
+    }
+
+    // Clicking a pill: highlight it immediately and ignore the observer
+    // until the smooth scroll has finished
     desktopLinks.forEach(link => {
       link.addEventListener("click", () => {
         setActiveHref(link.getAttribute("href"));
         spyLocked = true;
-        clearTimeout(minLockTimer);
-        clearTimeout(settleTimer);
-        minLockTimer = setTimeout(scheduleUnlock, 700);
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { spyLocked = false; recompute(); }, 900);
       });
     });
-
-    window.addEventListener("scroll", () => {
-      if (spyLocked) {
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-          spyLocked = false;
-          updateScrollSpy();
-        }, 250);
-        return;
-      }
-      if (spyRaf) return;
-      spyRaf = requestAnimationFrame(() => {
-        spyRaf = 0;
-        updateScrollSpy();
-      });
-    }, { passive: true });
-
-    window.addEventListener("resize", updateScrollSpy);
-    updateScrollSpy();
   }
 
   // Boot
@@ -994,7 +1061,11 @@
     initScrollSpy();
     resizeSnow();
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Snow defaults to Off for reduced-motion / data-saver users and low-end phones
+    // (the toggle still lets anyone turn it on)
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        matchMedia("(prefers-reduced-data: reduce)").matches ||
+        (isTouch && lowEnd)) {
       setSnow(false);
     } else {
       animateSnow();
