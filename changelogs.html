@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>html{background:#140d0a}</style>
   <title>Changelogs · Mokoko! Community Wiki</title>
-  <meta name="description" content="Announcements from the Mokoko! Community Discord.">
+  <meta name="description" content="Announcements from the Mokoko! Community Discord, with the author's profile, name, and exact message.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mokoko! Community Wiki">
   <meta property="og:title" content="Changelogs · Mokoko! Community Wiki">
@@ -75,6 +75,7 @@
       </svg>
       <p class="cl-kicker">Discord</p>
       <h1 class="cl-title">Changelogs</h1>
+      <p class="cl-lede">Updates from the community, shown with a name, avatar, and the exact message.</p>
       <div class="cl-toolbar">
         <button class="cl-refresh" id="clRefresh" type="button">Refresh</button>
         <span class="cl-status" id="clStatus" role="status">Looking for announcements…</span>
@@ -127,7 +128,7 @@
     if(!messages.length){
       var empty = document.createElement("div");
       empty.className = "cl-empty";
-      empty.textContent = "No announcements yet. Add one to changelogs.txt.";
+      empty.textContent = "No announcements yet.";
       list.appendChild(empty);
       return;
     }
@@ -197,17 +198,17 @@
     }).filter(function(message){ return message && message.content; });
   }
 
-  function fail(message){
-    setStatus(message);
+  function fail(){
+    setStatus("Couldn't load announcements");
     var box = document.createElement("div");
     box.className = "cl-empty";
-    box.textContent = "Could not read changelogs.txt. Put that file next to this page, then press Refresh.";
+    box.textContent = "Could not load announcements. Press Refresh to try again.";
     list.replaceChildren(box);
     refreshBtn.disabled = false;
   }
 
   function load(){
-    setStatus("Reading changelogs.txt…");
+    setStatus("Loading…");
     refreshBtn.disabled = true;
     fetch(TEXT_URL, { cache: "no-store" })
       .then(function(res){
@@ -218,10 +219,10 @@
         var messages = parseTxt(text).reverse();
         render(messages);
         var stamp = new Date().toLocaleTimeString(undefined, { timeStyle: "short" });
-        setStatus(messages.length ? (messages.length + " from changelogs.txt · " + stamp) : ("changelogs.txt is empty · " + stamp));
+        setStatus(messages.length ? (messages.length + " announcements · " + stamp) : ("No announcements · " + stamp));
         refreshBtn.disabled = false;
       })
-      .catch(function(){ fail("Add changelogs.txt"); });
+      .catch(function(){ fail(); });
   }
 
   refreshBtn.addEventListener("click", load);
