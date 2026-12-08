@@ -937,7 +937,8 @@ nav.sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-r
 
 .brand.has-custom-logo .logo-mark,
 .sidebar-brand.has-custom-logo .sidebar-brand-mark,
-.sidebar-brand.has-custom-logo .sidebar-brand-text{
+.sidebar-brand.has-custom-logo .brand-custom-logo,
+.sidebar-brand.has-custom-logo .sidebar-brand-sub{
   display: none;
 }
 
