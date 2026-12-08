@@ -864,43 +864,6 @@ nav.sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-r
 
 .sidebar-foot a:hover{ color: var(--accent); }
 
-.theme-options{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px;
-  padding: 0 8px;
-}
-
-.theme-choice{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
-  padding: 7px 5px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: .73rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: color .18s ease, background .18s ease, border-color .18s ease;
-}
-
-.theme-choice:hover{
-  color: var(--text);
-  background: rgba(255,255,255,.035);
-}
-
-.theme-choice[aria-pressed="true"]{
-  border-color: var(--accent-soft-2);
-  background: var(--accent-soft);
-  color: var(--accent-2);
-}
-
 .theme-swatch{
   width: 10px;
   height: 10px;
@@ -917,42 +880,11 @@ nav.sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-r
   background: linear-gradient(135deg, #e4f8ff 50%, #4ba9ce 50%);
 }
 
-/* Compact two-swatch theme picker that lives in the top bar. */
-.theme-switch{
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  flex: none;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: rgba(255,255,255,.02);
-}
-
-.theme-pick{
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background .18s ease, border-color .18s ease;
-}
-
-.theme-pick:hover{ background: rgba(255,255,255,.06); }
-
-.theme-pick[aria-pressed="true"]{
-  border-color: var(--accent-soft-2);
-  background: var(--accent-soft);
-}
-
-.theme-pick .theme-swatch{
-  width: 12px;
-  height: 12px;
+/* Single toggle button in the top bar that flips warm/frost. */
+.theme-toggle .theme-swatch{
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255,255,255,.35);
 }
 
 .brand-custom-logo{

@@ -75,10 +75,9 @@
     + '  </div>'
     + '  <div class="topbar-right">'
     + '    <a class="icon-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
-    + '    <div class="theme-switch" role="group" aria-label="Color theme">'
-    + '      <button class="theme-pick" type="button" data-theme-choice="warm" aria-pressed="' + (currentTheme === 'warm' ? 'true' : 'false') + '" aria-label="Warm theme" title="Warm theme"><span class="theme-swatch theme-swatch-warm" aria-hidden="true"></span></button>'
-    + '      <button class="theme-pick" type="button" data-theme-choice="frost" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Frost theme" title="Frost theme"><span class="theme-swatch theme-swatch-frost" aria-hidden="true"></span></button>'
-    + '    </div>'
+    + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
+    + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
+    + '    </button>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
     + '        ' + icon('<path d="M6 9l6 6 6-6"/>')
@@ -159,16 +158,14 @@
     img.src = logoPaths[logoIndex];
   });
 
-  var themeGroup = document.querySelector('.theme-switch, .theme-options');
-  if(themeGroup){
-    themeGroup.addEventListener('click', function(event){
-      var choice = event.target.closest('[data-theme-choice]');
-      if(!choice) return;
-      currentTheme = choice.dataset.themeChoice === 'frost' ? 'frost' : 'warm';
+  var themeToggle = document.getElementById('themeToggle');
+  if(themeToggle){
+    themeToggle.addEventListener('click', function(){
+      currentTheme = currentTheme === 'frost' ? 'warm' : 'frost';
       document.documentElement.dataset.theme = currentTheme;
-      themeGroup.querySelectorAll('[data-theme-choice]').forEach(function(button){
-        button.setAttribute('aria-pressed', button === choice ? 'true' : 'false');
-      });
+      themeToggle.setAttribute('aria-pressed', currentTheme === 'frost' ? 'true' : 'false');
+      var swatch = themeToggle.querySelector('.theme-swatch');
+      if(swatch) swatch.className = 'theme-swatch theme-swatch-' + currentTheme;
       var themeColor = document.getElementById('themeColorMeta');
       if(themeColor) themeColor.content = currentTheme === 'frost' ? '#08131d' : '#140d0a';
       try{
