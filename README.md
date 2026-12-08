@@ -63,6 +63,5 @@ the same section fades in again on the next pass. Everything respects
 hidden. `MOKOKO_WIKI.revealAll()` reveals any content still waiting below the
 fold.
 
-The topbar and sidebar labels live in `assets/shell.js`. Events and FAQ are
-currently marked **Soon** in the sidebar and link to dedicated coming-soon
-pages.
+The topbar and sidebar labels live in `assets/shell.js`. Events is currently
+marked **Soon** in the sidebar and links to its coming-soon page.
