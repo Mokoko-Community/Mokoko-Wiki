@@ -34,32 +34,6 @@
   <script src="../assets/shell.js" defer></script>
   <script src="../assets/app.js" defer></script>
 
-  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
-            gold: '#f2b857',
-            crimson: '#e0636b',
-            pine: '#7dbf8a',
-            ice: '#a5c9d9',
-            white: '#fff4e2',
-            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
     /* =========================================================
        MOKOKO FISHING — HARBOR DOCK & ANGLER'S LOGBOOK EDITION
@@ -70,22 +44,27 @@
       scroll-padding-top: 136px;
     }
 
-    body {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
       background-image:
         radial-gradient(ellipse 75% 42% at 50% -6%, rgba(165, 201, 217, .15), transparent 64%),
         radial-gradient(ellipse 55% 40% at 12% 95%, rgba(242, 184, 87, .13), transparent 60%),
         radial-gradient(ellipse 55% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
-      background-attachment: fixed;
     }
-    [data-theme="light"] body {
-      background-image: none;
+    [data-theme="light"] body::before {
+      display: none;
     }
 
     #snow-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
       pointer-events: none;
       z-index: 1;
     }
@@ -113,6 +92,13 @@
 
     .mk-fishing button {
       cursor: pointer;
+    }
+
+    .mk-fishing a,
+    .mk-fishing button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .mk-fishing h1,
@@ -383,13 +369,87 @@
       .mk-garland { opacity: .65; }
     }
 
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+        animation: none;
+      }
+      .mk-harbor-hero {
+        box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10);
+      }
+      .mk-fishing .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-fishing .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-fishing .mk-glass-hover:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-harbor-hero,
+      [data-theme="light"] .mk-fishing .mk-glass-card,
+      [data-theme="light"] .mk-fishing .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-bulb,
+      .mk-water-shimmer,
+      .mk-bobber-float,
+      .mk-ripple {
+        animation: none;
+      }
+      .mk-fishing .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-fishing .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-fishing .nav-link,
+      #srch,
+      #snow-toggle,
+      #pier-cast-btn,
+      #cmd-cats button,
+      #cmd-grid [data-copy-cmd] {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
     @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-bulb,
+      .mk-title-glow,
+      .mk-water-shimmer,
+      .mk-bobber-float,
+      .mk-ripple {
+        animation: none !important;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .mk-sheen-card::before { display: none !important; }
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-9{padding:2.25rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-l-\[3px\]{border-left-width:3px}.border-l-crimson{border-left-color:rgb(224 99 107 / 1)}.border-l-gold{border-left-color:rgb(242 184 87 / 1)}.border-l-ice{border-left-color:rgb(165 201 217 / 1)}.border-l-pine{border-left-color:rgb(125 191 138 / 1)}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:0.5rem}.pl-4{padding-left:1rem}.pr-12{padding-right:3rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.absolute{position:absolute}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-\[\#69c8cf\]\/15{background-color:rgb(105 200 207 / 0.15)}.bg-\[\#7dbf8a\]\/15{background-color:rgb(125 191 138 / 0.15)}.bg-\[\#c8d6e5\]\/15{background-color:rgb(200 214 229 / 0.15)}.bg-\[\#d49a6a\]\/15{background-color:rgb(212 154 106 / 0.15)}.bg-\[\#e0636b\]\/15{background-color:rgb(224 99 107 / 0.15)}.bg-\[\#f2b857\]\/15{background-color:rgb(242 184 87 / 0.15)}.bg-crimson\/15{background-color:rgb(224 99 107 / 0.15)}.bg-crimson\/25{background-color:rgb(224 99 107 / 0.25)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.bg-night-950\/80{background-color:rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color:rgb(20 13 10 / 0.9)}.bg-pine\/15{background-color:rgb(125 191 138 / 0.15)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.border-\[\#69c8cf\]\/35{border-color:rgb(105 200 207 / 0.35)}.border-\[\#7dbf8a\]\/35{border-color:rgb(125 191 138 / 0.35)}.border-\[\#c8d6e5\]\/35{border-color:rgb(200 214 229 / 0.35)}.border-\[\#d49a6a\]\/35{border-color:rgb(212 154 106 / 0.35)}.border-\[\#e0636b\]\/35{border-color:rgb(224 99 107 / 0.35)}.border-\[\#f2b857\]\/35{border-color:rgb(242 184 87 / 0.35)}.border-crimson{border-color:rgb(224 99 107 / 1)}.border-crimson\/35{border-color:rgb(224 99 107 / 0.35)}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/10{border-color:rgb(242 184 87 / 0.1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice\/20{border-color:rgb(165 201 217 / 0.2)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-ice\/35{border-color:rgb(165 201 217 / 0.35)}.border-pine\/30{border-color:rgb(125 191 138 / 0.3)}.border-pine\/35{border-color:rgb(125 191 138 / 0.35)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.border-t{border-top-width:1px}.bottom-6{bottom:1.5rem}.col-span-full{grid-column:1 / -1}.fixed{position:fixed}.flex{display:flex}.flex-1{flex:1 1 0%}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-5{gap:1.25rem}.gap-7{gap:1.75rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.hidden{display:none}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.left-1\/2{left:50%}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.min-w-0{min-width:0px}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.opacity-0{opacity:0}.order-1{order:1}.order-2{order:2}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.placeholder-slate-400::placeholder{color:rgb(191 174 151 / 1)}.pointer-events-none{pointer-events:none}.relative{position:relative}.right-2\.5{right:0.625rem}.right-3\.5{right:0.875rem}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[\#69c8cf\]{color:rgb(105 200 207 / 1)}.text-\[\#7dbf8a\]{color:rgb(125 191 138 / 1)}.text-\[\#c8d6e5\]{color:rgb(200 214 229 / 1)}.text-\[\#d49a6a\]{color:rgb(212 154 106 / 1)}.text-\[\#e0636b\]{color:rgb(224 99 107 / 1)}.text-\[\#f2b857\]{color:rgb(242 184 87 / 1)}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.top-1\/2{top:50%}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.underline{text-decoration-line:underline}.uppercase{text-transform:uppercase}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-40{z-index:40}.z-50{z-index:50}.focus\:border-gold:focus{border-color:rgb(242 184 87 / 1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.hover\:bg-gold:hover{background-color:rgb(242 184 87 / 1)}.hover\:bg-gold\/20:hover{background-color:rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / 0.3)}.hover\:bg-ice\/15:hover{background-color:rgb(165 201 217 / 0.15)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-ice\/25:hover{background-color:rgb(165 201 217 / 0.25)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / 0.15)}.hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}.hover\:text-gold:hover{color:rgb(242 184 87 / 1)}.hover\:text-night-950:hover{color:rgb(20 13 10 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.hover\:underline:hover{text-decoration-line:underline}.selection\:bg-ice\/30 *::selection,.selection\:bg-ice\/30::selection{background-color:rgb(165 201 217 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:flex-row{flex-direction:row}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:inline{display:inline}.sm\:items-center{align-items:center}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:inline{display:inline}}@media (min-width:1024px){.lg\:p-9{padding:2.25rem}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:order-1{order:1}.lg\:order-2{order:2}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}}</style>
 </head>
 <body>
 
@@ -410,7 +470,7 @@
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
-      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
         <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
           <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -423,7 +483,7 @@
       <button
         id="btt"
         type="button"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
         aria-label="Back to top"
         title="Back to top"
       >
@@ -446,7 +506,7 @@
           <button
             id="srch"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
             title="Search commands (press /)"
             aria-label="Search commands"
           >
@@ -459,7 +519,7 @@
           <button
             id="snow-toggle"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
             title="Toggle Snowfall"
             aria-pressed="true"
           >
@@ -554,7 +614,7 @@
                   <button
                     type="button"
                     id="pier-cast-btn"
-                    class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold font-mono text-xs font-bold transition-all shrink-0"
+                    class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold font-mono text-xs font-bold transition-colors shrink-0"
                   >
                     🎣 Cast Line
                   </button>
@@ -577,7 +637,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish menu', 'Copied /fish menu')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-colors"
                 >
                   <span>📋</span>
                   <span class="font-mono font-bold">/fish menu</span>
@@ -585,7 +645,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish codex', 'Copied /fish codex')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-ice/15 border border-ice/35 text-xs font-semibold text-ice transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-ice/15 border border-ice/35 text-xs font-semibold text-ice transition-colors"
                 >
                   <span>📖</span>
                   <span class="font-mono font-bold">/fish codex</span>
@@ -593,7 +653,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish stats', 'Copied /fish stats')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/35 text-xs font-semibold text-pine transition-colors"
                 >
                   <span>📊</span>
                   <span class="font-mono font-bold">/fish stats</span>
@@ -710,7 +770,7 @@
                 aria-label="Clear search"
                 title="Clear search"
                 hidden
-                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
               >✕</button>
             </div>
             <div id="cmd-count" class="text-xs font-mono text-slate-400 shrink-0" aria-live="polite"></div>
@@ -834,13 +894,15 @@
   }
   window.copyText = copyText;
 
-  document.addEventListener("mousemove", e => {
-    const card = e.target.closest(".mk-sheen-card");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    card.style.setProperty("--my", (e.clientY - r.top) + "px");
-  }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
 
   // =========================================================================
   // 3. INTERACTIVE HARBOR PIER CASTING SIMULATOR
@@ -926,7 +988,7 @@
   function renderCommandCategories() {
     $("cmd-cats").innerHTML = CMD_CATEGORIES.map(c => {
       const active = c.k === curCmdCat;
-      return `<button type="button" data-cmd-cat="${c.k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${c.label}</button>`;
+      return `<button type="button" data-cmd-cat="${c.k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${c.label}</button>`;
     }).join("");
   }
 
@@ -952,7 +1014,7 @@
           <div class="text-3xl mb-2">🎣</div>
           <h3 class="font-display font-bold text-white text-lg mb-1">No fishing commands match "${esc(rawQ)}"</h3>
           <p class="text-sm text-slate-400 mb-4">Try searching for another keyword or reset the category filter.</p>
-          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all">🔄 Show All 16 Commands</button>
+          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Show All 16 Commands</button>
         </div>
       `;
       const rb = $("cmd-reset-all");
@@ -979,7 +1041,7 @@
           <button
             type="button"
             data-copy-cmd="${esc(item.copy)}"
-            class="px-3 py-2 rounded-xl bg-night-950/90 hover:bg-gold/20 border border-gold/25 hover:border-gold font-mono text-xs font-bold text-slate-200 hover:text-gold transition-all shrink-0"
+            class="px-3 py-2 rounded-xl bg-night-950/90 hover:bg-gold/20 border border-gold/25 hover:border-gold font-mono text-xs font-bold text-slate-200 hover:text-gold transition-colors shrink-0"
             title="Copy ${esc(item.cmd)}"
           >
             📋 Copy
@@ -1014,16 +1076,28 @@
   // =========================================================================
   // 6. SNOWFALL, KEYBOARD SHORTCUTS & SCROLL-SPY
   // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
   const snowCanvas = $("snow-canvas");
   const snowCtx = snowCanvas.getContext("2d");
   let flakes = [];
   let snowAnimId = null;
   let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
 
-  function resizeSnow() {
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
-    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * snowCanvas.width,
       y: Math.random() * snowCanvas.height,
@@ -1035,7 +1109,10 @@
   }
 
   function animateSnow() {
-    if (!snowEnabled) return;
+    if (!snowEnabled || document.hidden) {
+      snowAnimId = null;
+      return;
+    }
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
@@ -1057,17 +1134,32 @@
     $("snow-toggle").setAttribute("aria-pressed", String(on));
     $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
     if (on) {
+      if (!flakes.length) resizeSnow(true);
       snowCanvas.style.display = "block";
       cancelAnimationFrame(snowAnimId);
-      animateSnow();
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
     } else {
       cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       snowCanvas.style.display = "none";
     }
   }
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
-  window.addEventListener("resize", resizeSnow);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
 
   // Search Shortcut & Keyboard Shortcuts
   $("srch").onclick = () => {
@@ -1089,17 +1181,20 @@
     }
   });
 
-  // Back to Top
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
   const btt = $("btt");
+  let bttShown = false;
   window.addEventListener("scroll", () => {
     const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
     btt.classList.toggle("opacity-0", !show);
     btt.classList.toggle("translate-y-6", !show);
     btt.classList.toggle("pointer-events-none", !show);
   }, { passive: true });
   btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  // Jump Bar Scroll-Spy
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
   function initScrollSpy() {
     const navContainer = $("desktop-nav");
     const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
@@ -1107,12 +1202,19 @@
     const sections = sectionIds.map(id => $(id)).filter(Boolean);
     if (!sections.length) return;
 
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
     let spyLocked = false;
-    let minLockTimer = null;
-    let settleTimer = null;
-    let spyRaf = 0;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
 
     const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
       desktopLinks.forEach(link => {
         const isMatch = link.getAttribute("href") === href;
         link.classList.toggle("active", isMatch);
@@ -1128,58 +1230,63 @@
       });
     };
 
-    const updateScrollSpy = () => {
+    const syncActive = () => {
       if (spyLocked) return;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        setActiveHref("#" + sections[sections.length - 1].id);
-        return;
-      }
-      let currentId = null;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 175) {
-          currentId = sec.id;
-        }
-      }
-      setActiveHref(currentId ? "#" + currentId : null);
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
     };
 
-    const scheduleUnlock = () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        spyLocked = false;
-        updateScrollSpy();
-      }, 250);
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
     };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
 
     desktopLinks.forEach(link => {
       link.addEventListener("click", () => {
-        setActiveHref(link.getAttribute("href"));
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
         spyLocked = true;
-        clearTimeout(minLockTimer);
-        clearTimeout(settleTimer);
-        minLockTimer = setTimeout(scheduleUnlock, 700);
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
       });
     });
 
-    window.addEventListener("scroll", () => {
-      if (spyLocked) {
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-          spyLocked = false;
-          updateScrollSpy();
-        }, 250);
-        return;
-      }
-      if (spyRaf) return;
-      spyRaf = requestAnimationFrame(() => {
-        spyRaf = 0;
-        updateScrollSpy();
-      });
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
     }, { passive: true });
 
-    window.addEventListener("resize", updateScrollSpy);
-    updateScrollSpy();
+    buildSectionObserver();
+    setActiveHref(null);
   }
 
   // Boot
@@ -1187,9 +1294,13 @@
     renderCommandCategories();
     renderCommandDeck();
     initScrollSpy();
-    resizeSnow();
+    resizeSnow(true);
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
       setSnow(false);
     } else {
       animateSnow();
