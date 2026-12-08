@@ -6,11 +6,11 @@
   <style>html{background:#140d0a}</style>
   <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
   <title>Mokoko! Community Wiki</title>
-  <meta name="description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta name="description" content="Welcome to Mokoko Community — chill survival, built at your own pace. Find guides, meet the community and join at play.mokoko.org.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mokoko! Community Wiki">
   <meta property="og:title" content="Mokoko! Community Wiki">
-  <meta property="og:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta property="og:description" content="Welcome to Mokoko Community — chill survival, built at your own pace. Find guides, meet the community and join at play.mokoko.org.">
   <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
   <meta property="og:image:type" content="image/gif">
   <meta property="og:image:width" content="960">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mokoko! Community Wiki">
-  <meta name="twitter:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta name="twitter:description" content="Welcome to Mokoko Community — chill survival, built at your own pace. Find guides, meet the community and join at play.mokoko.org.">
   <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
   <meta property="og:url" content="https://mokoko-community.github.io/Mokoko-Wiki/">
   <link rel="canonical" href="https://playmokoko.pages.dev/">
@@ -254,21 +254,23 @@
       filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
     }
 
-    /* Right-Column Showcase Aura */
-    .mk-showcase-stage {
+    /* =========================================================
+       CHRISTMAS PENGUIN EASTER EGG STAGE
+       ========================================================= */
+    .mk-penguin-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .mk-showcase-aura {
+    .mk-penguin-aura {
       position: absolute;
-      width: 320px;
-      height: 220px;
+      width: 290px;
+      height: 210px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(242, 184, 87, .24) 0%, rgba(224, 99, 107, .14) 48%, transparent 74%);
-      filter: blur(24px);
+      background: radial-gradient(circle, rgba(242, 184, 87, .25) 0%, rgba(165, 201, 217, .16) 48%, transparent 74%);
+      filter: blur(22px);
       pointer-events: none;
       z-index: 0;
       animation: mkAuraBreath 5s ease-in-out infinite alternate;
@@ -276,6 +278,102 @@
     @keyframes mkAuraBreath {
       from { opacity: .72; transform: scale(.96); }
       to { opacity: 1; transform: scale(1.06); }
+    }
+
+    .mk-penguin-btn {
+      position: relative;
+      z-index: 1;
+      width: min(320px, 100%);
+      padding: 1rem 1rem .75rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(ellipse 80% 65% at 50% 42%, rgba(44, 30, 24, .72), rgba(20, 13, 10, .82));
+      border: 1px solid rgba(242, 184, 87, .24);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 236, 200, .07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-penguin-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .52);
+      box-shadow: 0 22px 44px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .15);
+    }
+    .mk-penguin-btn:active {
+      transform: translateY(0) scale(.985);
+    }
+
+    .mk-penguin-svg {
+      width: 210px;
+      height: 210px;
+      display: block;
+      overflow: visible;
+    }
+    .mk-penguin-body {
+      transform-origin: 110px 175px;
+      animation: mkPenguinIdle 3.8s ease-in-out infinite;
+    }
+    @keyframes mkPenguinIdle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-2.2deg) translateY(-1.5px); }
+      75% { transform: rotate(2.2deg) translateY(-1.5px); }
+    }
+    .mk-penguin-btn.is-cheering .mk-penguin-body {
+      animation: mkPenguinHop .55s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    @keyframes mkPenguinHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(4px) scale(1.06, .93); }
+      62% { transform: translateY(-16px) rotate(-4deg) scale(.96, 1.05); }
+      82% { transform: translateY(-4px) rotate(3deg); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .mk-penguin-wing-l {
+      transform-origin: 68px 118px;
+      transition: transform .25s ease;
+    }
+    .mk-penguin-wing-r {
+      transform-origin: 152px 118px;
+      transition: transform .25s ease;
+    }
+    .mk-penguin-btn:hover .mk-penguin-wing-l,
+    .mk-penguin-btn.is-cheering .mk-penguin-wing-l {
+      transform: rotate(22deg);
+    }
+    .mk-penguin-btn:hover .mk-penguin-wing-r,
+    .mk-penguin-btn.is-cheering .mk-penguin-wing-r {
+      transform: rotate(-22deg);
+    }
+
+    .mk-penguin-star {
+      animation: mkStarTwinkle 3.2s ease-in-out infinite;
+    }
+    .mk-penguin-star:nth-child(2n) { animation-delay: -1.4s; }
+    @keyframes mkStarTwinkle {
+      0%, 100% { opacity: .85; }
+      50% { opacity: .25; }
+    }
+
+    .mk-penguin-burst {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      font-size: 16px;
+      pointer-events: none;
+      animation: mkBurstFloat .95s ease-out forwards;
+    }
+    @keyframes mkBurstFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(.7); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -65px))) scale(1.15); }
+    }
+
+    [data-theme="light"] .mk-penguin-btn {
+      background: radial-gradient(ellipse 80% 65% at 50% 42%, rgba(255, 250, 242, .96), rgba(244, 233, 217, .97));
+      border-color: rgba(166, 114, 28, .32);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, .18);
     }
 
     /* Live Server Status Styling (synced with assets/app.js data-state) */
@@ -289,7 +387,9 @@
     .calm .mk-sheen-card::before { display: none !important; }
     .calm .mk-title-glow,
     .calm .mk-bulb,
-    .calm .mk-showcase-aura { animation: none !important; }
+    .calm .mk-penguin-aura,
+    .calm .mk-penguin-body,
+    .calm .mk-penguin-star { animation: none !important; }
 
     .mk-home *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
     .mk-home [hidden] { display: none !important; }
@@ -378,21 +478,6 @@
       #popular, #community, #rankup, #vote { content-visibility: auto; contain-intrinsic-size: auto 560px; }
     }
 
-    /* Welcome highlights card */
-    .mk-join-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:12px;background:rgba(20,13,10,.7);border:1px solid rgba(242,184,87,.22);margin-bottom:12px}
-    .mk-join-tabs button{padding:7px 2px;border-radius:9px;border:1px solid transparent;background:transparent;color:#e2d2bb;font:700 11px/1 "JetBrains Mono",monospace;transition:background .15s,color .15s,border-color .15s}
-    .mk-join-tabs button[aria-selected="true"]{background:rgba(242,184,87,.2);border-color:rgba(242,184,87,.55);color:#f2b857}
-    .mk-join-tabs button:focus-visible{outline:2px solid #f2b857;outline-offset:2px}
-    .mk-hl{margin:0 0 12px;min-height:84px}
-    .mk-hl[hidden]{display:none}
-    .mk-hl-title{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:17px;color:#fff4e2;margin-bottom:4px}
-    .mk-hl p{margin:0;font-size:13px;line-height:1.5;color:#e2d2bb}
-    [data-theme="light"] .mk-join-tabs{background:#f5ead8;border-color:rgba(166,114,28,.3)}
-    [data-theme="light"] .mk-join-tabs button{color:#4a3525}
-    [data-theme="light"] .mk-join-tabs button[aria-selected="true"]{background:rgba(212,148,36,.22);border-color:rgba(180,120,20,.6);color:#8a5406}
-    [data-theme="light"] .mk-hl-title{color:#23160f}
-    [data-theme="light"] .mk-hl p{color:#4a3525}
-
     @media (prefers-reduced-data: reduce) {
       #snow-canvas { display: none; }
       .mk-home .animate-pulse { animation: none !important; }
@@ -423,7 +508,7 @@
     .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mb-10{margin-bottom:2.5rem}
     .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
     .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:.625rem}
-    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-\[350px\]{max-width:350px}
+    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}
     .rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
     .font-display{font-family:"Fraunces",Georgia,serif}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-mono{font-family:"JetBrains Mono",monospace}
     .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.uppercase{text-transform:uppercase}.no-underline{text-decoration-line:none}.tracking-wider{letter-spacing:.05em}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -485,7 +570,7 @@
     <div class="mk-home font-sans antialiased selection:bg-gold/30 selection:text-white home-inner">
       <noscript>
         <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
-          🌲 Welcome to Mokoko Community — a quieter kind of Minecraft.
+          🌲 Welcome to Mokoko Community — chill survival, built at your own pace.
         </p>
       </noscript>
 
@@ -544,7 +629,7 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- SPLIT EDITORIAL HERO (matches time_tv_weather layout, cardless)     -->
+      <!-- SPLIT EDITORIAL HERO + CHRISTMAS PENGUIN EASTER EGG               -->
       <!-- =================================================================== -->
       <section id="welcome" class="scroll-mt-28 pt-6 sm:pt-8 pb-4" aria-label="Welcome to the Mokoko Community">
         <!-- Curved SVG Holiday String-Lights Garland -->
@@ -580,10 +665,10 @@
           <!-- Left Column -->
           <div class="text-center lg:text-left">
             <div class="eyebrow mb-1">Home · Community Wiki</div>
-            <p class="font-display italic text-lg text-gold mb-2">Welcome home — a quieter kind of Minecraft</p>
+            <p class="font-display italic text-lg text-gold mb-2">Chill survival, built at your own pace</p>
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Mokoko! Community</h1>
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
-              Find your own corner of the world, build at your pace and share the little moments with good people at <span class="font-mono text-gold">play.mokoko.org</span>.
+              Claim your land, build with friends and enjoy a laid-back survival world at <span class="font-mono text-gold">play.mokoko.org</span>.
             </p>
 
             <!-- Live Server Status & Quick Specs Pills -->
@@ -629,52 +714,95 @@
             <div class="sr-only" data-copy-feedback aria-live="polite"></div>
           </div>
 
-          <!-- Right Column: Interactive Highlights & Server Snapshot -->
-          <div class="mk-showcase-stage">
-            <div class="mk-showcase-aura" aria-hidden="true"></div>
-            <div class="relative z-1 w-full max-w-[350px] mk-glass-card rounded-2xl p-5 text-center">
-              <div class="mk-join mb-3 text-left" id="join-steps">
-                <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko">
-                  <button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="gameplay/survival" data-cta="Survival basics →">Build</button>
-                  <button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="fishing/" data-cta="Go fishing →" tabindex="-1">Fish</button>
-                  <button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="tycoon/restaurant-tycoon" data-cta="Open shop →" tabindex="-1">Cook</button>
-                  <button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="rankup/" data-cta="See the ranks →" tabindex="-1">Climb</button>
-                </div>
-                <div class="mk-hl" id="jp-build" role="tabpanel" aria-labelledby="jt-build">
-                  <div class="mk-hl-title">🏡 Claim your corner</div>
-                  <p>Claim land, build at your own pace and make a home that is truly yours.</p>
-                </div>
-                <div class="mk-hl" id="jp-fish" role="tabpanel" aria-labelledby="jt-fish" hidden>
-                  <div class="mk-hl-title">🎣 Cast a line</div>
-                  <p>Sell your catch, collect augments and hunt for the perfect bait.</p>
-                </div>
-                <div class="mk-hl" id="jp-cook" role="tabpanel" aria-labelledby="jt-cook" hidden>
-                  <div class="mk-hl-title">🍣 Run a shop</div>
-                  <p>Open a café, sushi bar or fast-food spot with friends.</p>
-                </div>
-                <div class="mk-hl" id="jp-climb" role="tabpanel" aria-labelledby="jt-climb" hidden>
-                  <div class="mk-hl-title">🏆 Climb the ranks</div>
-                  <p>Fifteen ranks of rewards, from crate keys to an Elytra.</p>
-                </div>
-              </div>
+          <!-- Right Column: Interactive Christmas Penguin Easter Egg -->
+          <div class="mk-penguin-stage">
+            <div class="mk-penguin-aura" aria-hidden="true"></div>
+            <button
+              id="penguin-egg"
+              type="button"
+              class="mk-penguin-btn"
+              aria-label="Christmas Penguin Easter Egg — tap for a festive surprise"
+              title="Tap me!"
+            >
+              <svg class="mk-penguin-svg" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Twinkling Winter Stars -->
+                <circle class="mk-penguin-star" cx="34" cy="36" r="2.2" fill="#f2b857"/>
+                <circle class="mk-penguin-star" cx="186" cy="30" r="2.4" fill="#a5c9d9"/>
+                <circle class="mk-penguin-star" cx="26" cy="96" r="1.8" fill="#fff4e2"/>
+                <circle class="mk-penguin-star" cx="192" cy="88" r="2" fill="#f2b857"/>
+                <path class="mk-penguin-star" d="M166 50l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff4e2" opacity=".85"/>
 
-              <div class="grid grid-cols-3 gap-2 mb-3" aria-label="Server at a glance">
-                <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                  <div class="font-mono text-sm font-extrabold text-gold">8 Aug</div>
-                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400" title="Founded 8 August 2026">Founded</div>
-                </div>
-                <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                  <div class="font-mono text-sm font-extrabold text-pine">26.3</div>
-                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Minecraft</div>
-                </div>
-                <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                  <div class="font-mono text-sm font-extrabold text-ice">Java+</div>
-                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Bedrock</div>
-                </div>
-              </div>
+                <!-- Snowy Ice Mound -->
+                <ellipse cx="110" cy="184" rx="84" ry="16" fill="#233240" opacity=".6"/>
+                <path d="M32 182c12-14 40-20 78-20s66 6 78 20c-16 10-44 14-78 14s-62-4-78-14z" fill="#dcebf2"/>
+                <path d="M44 179c16-9 38-13 66-13s50 4 66 13c-18 5-42 7-66 7s-48-2-66-7z" fill="#fff8ee"/>
 
-              <a id="hl-link" href="gameplay/survival" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
-            </div>
+                <!-- Little Wrapped Christmas Gift beside Penguin -->
+                <g transform="translate(154, 148)">
+                  <rect x="0" y="6" width="24" height="20" rx="3" fill="#e0636b"/>
+                  <rect x="-2" y="3" width="28" height="5" rx="2" fill="#ea7880"/>
+                  <rect x="10" y="3" width="4" height="23" fill="#f2b857"/>
+                  <rect x="0" y="14" width="24" height="3.5" fill="#f2b857"/>
+                  <path d="M12 3c-4-5-9-3-7 0h7zm0 0c4-5 9-3 7 0h-7z" fill="#f2b857"/>
+                </g>
+
+                <!-- Penguin Character -->
+                <g class="mk-penguin-body">
+                  <!-- Flippers / Wings -->
+                  <ellipse class="mk-penguin-wing-l" cx="63" cy="126" rx="12" ry="28" transform="rotate(14 63 126)" fill="#1d2430"/>
+                  <ellipse class="mk-penguin-wing-r" cx="157" cy="126" rx="12" ry="28" transform="rotate(-14 157 126)" fill="#1d2430"/>
+
+                  <!-- Feet -->
+                  <ellipse cx="92" cy="175" rx="14" ry="6.5" fill="#f29f3d"/>
+                  <ellipse cx="128" cy="175" rx="14" ry="6.5" fill="#f29f3d"/>
+
+                  <!-- Plump Body -->
+                  <ellipse cx="110" cy="122" rx="46" ry="54" fill="#232b38"/>
+                  <!-- Cream Belly -->
+                  <ellipse cx="110" cy="129" rx="33" ry="42" fill="#fff6e6"/>
+
+                  <!-- Head -->
+                  <circle cx="110" cy="76" r="34" fill="#232b38"/>
+                  <!-- Cute Cream Face Patches -->
+                  <ellipse cx="99" cy="78" rx="13" ry="15" fill="#fff6e6"/>
+                  <ellipse cx="121" cy="78" rx="13" ry="15" fill="#fff6e6"/>
+
+                  <!-- Eyes -->
+                  <circle cx="98" cy="75" r="4.2" fill="#140d0a"/>
+                  <circle cx="122" cy="75" r="4.2" fill="#140d0a"/>
+                  <circle cx="96.6" cy="73.5" r="1.5" fill="#ffffff"/>
+                  <circle cx="120.6" cy="73.5" r="1.5" fill="#ffffff"/>
+
+                  <!-- Rosy Cheeks -->
+                  <ellipse cx="88" cy="83" rx="5" ry="3" fill="#e0636b" opacity=".55"/>
+                  <ellipse cx="132" cy="83" rx="5" ry="3" fill="#e0636b" opacity=".55"/>
+
+                  <!-- Beak -->
+                  <path d="M103 82c0-2.5 14-2.5 14 0 0 4.5-4.5 8-7 8s-7-3.5-7-8z" fill="#f2b857"/>
+                  <path d="M105 82.5c3 1.5 7 1.5 10 0" stroke="#c98622" stroke-width="1.3" stroke-linecap="round"/>
+
+                  <!-- Cozy Holiday Scarf -->
+                  <path d="M77 99c10 7 56 7 66 0l3 10c-12 8-60 8-72 0l3-10z" fill="#e0636b"/>
+                  <path d="M84 103c18 5 34 5 52 0" stroke="#f2b857" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+                  <!-- Scarf Tail -->
+                  <path d="M124 106l12 22-11 4-8-22z" fill="#c94b54"/>
+                  <line x1="127" y1="131" x2="125" y2="136" stroke="#f2b857" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="131" y1="130" x2="130" y2="135" stroke="#f2b857" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="135" y1="128" x2="135" y2="133" stroke="#f2b857" stroke-width="2" stroke-linecap="round"/>
+
+                  <!-- Santa Hat -->
+                  <path d="M82 52c6-22 30-32 54-22 10 4 16 14 18 24-9-4-17-3-23 1-14-6-32-6-49-3z" fill="#e0636b"/>
+                  <!-- Hat White Trim -->
+                  <rect x="78" y="47" width="64" height="11" rx="5.5" fill="#fff8ee"/>
+                  <!-- Hat Pom-Pom -->
+                  <circle cx="155" cy="54" r="7.5" fill="#fff8ee"/>
+                </g>
+              </svg>
+
+              <span id="penguin-caption" class="mt-1 font-mono text-xs text-slate-300">
+                <span class="text-gold font-bold">🐧 Pingu</span> · <span id="penguin-note">Tap for holiday cheer</span>
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -708,7 +836,7 @@
                 <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[11px] font-bold text-gold uppercase">Start</span>
               </div>
               <h3 class="font-display text-xl font-bold text-white mb-2">Getting Started</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4">Join the server, read the rules and take your first quiet steps.</p>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Join the server, read the rules and take your first steps.</p>
             </div>
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">
               Start here <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1348,6 +1476,45 @@
     sync();
   }
 
+  // Christmas Penguin Easter Egg
+  (function initPenguinEasterEgg() {
+    const btn = $("penguin-egg");
+    const note = $("penguin-note");
+    if (!btn || !note) return;
+
+    const LINES = [
+      "Merry Christmas from Mokoko! 🎄",
+      "Noot noot! Stay warm out there ❄️",
+      "Found a secret holiday gift! 🎁",
+      "Hot cocoa & cozy builds ahead ☕"
+    ];
+    const EMOJIS = ["❄️", "🎄", "🎁", "⭐", "🧣"];
+    let idx = 0;
+
+    btn.addEventListener("click", () => {
+      idx = (idx + 1) % LINES.length;
+      note.textContent = LINES[idx];
+
+      if (!document.documentElement.classList.contains("calm") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        btn.classList.remove("is-cheering");
+        void btn.offsetWidth;
+        btn.classList.add("is-cheering");
+
+        for (let i = 0; i < 4; i++) {
+          const span = document.createElement("span");
+          span.className = "mk-penguin-burst";
+          span.textContent = EMOJIS[(idx + i) % EMOJIS.length];
+          const angle = (-135 + i * 30) * (Math.PI / 180);
+          const dist = 56 + i * 10;
+          span.style.setProperty("--bx", Math.round(Math.cos(angle) * dist) + "px");
+          span.style.setProperty("--by", Math.round(Math.sin(angle) * dist) + "px");
+          btn.appendChild(span);
+          setTimeout(() => span.remove(), 980);
+        }
+      }
+    });
+  })();
+
   function initHomePage() {
     initScrollSpy();
     resizeSnow(true);
@@ -1366,31 +1533,7 @@
     initPlayerDot();
   }
 
-  // Highlights tabs in the hero card
-  (function initJoinTabs() {
-    const tabs = Array.from(document.querySelectorAll("#join-steps [role='tab']"));
-    if (!tabs.length) return;
-    const link = $("hl-link");
-    const show = t => {
-      tabs.forEach(x => {
-        const on = x === t;
-        x.setAttribute("aria-selected", String(on));
-        x.tabIndex = on ? 0 : -1;
-        $(x.getAttribute("aria-controls")).hidden = !on;
-      });
-      if (link) { link.href = t.dataset.href; link.textContent = t.dataset.cta; }
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => show(t));
-      t.addEventListener("keydown", e => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-        n.focus(); show(n);
-      });
-    });
-  })();
-
-  // Reserve space under the floating topbar (home layout starts content at the very top)
+  // Reserve space under the floating topbar
   (function initTopbarFit() {
     const slot = $("topbarSlot"), home = document.querySelector(".mk-home"), jump = document.querySelector(".mk-jumpbar");
     if (!slot || !home || !jump) return;
