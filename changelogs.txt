@@ -1,0 +1,12 @@
+---
+name: Mokoko
+user: mokoko
+avatar: https://cdn.discordapp.com/embed/avatars/0.png
+time: 2026-12-08 21:00
+Welcome to the changelog. Edit this file to post an update. Each post starts with --- on its own line.
+---
+name: Staff
+user: staff
+time: 2026-12-08 21:30
+Newest posts go at the bottom.
+This line stays in the same message.
