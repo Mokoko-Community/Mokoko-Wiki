@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{background:#140d0a}</style>
+<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+<title>Staff Team · Mokoko! Community Wiki</title>
+<meta name="description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mokoko! Community Wiki">
+<meta property="og:title" content="Staff Team · Mokoko! Community Wiki">
+<meta property="og:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+<meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-logo.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mokoko! Community Wiki logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Staff Team · Mokoko! Community Wiki">
+<meta name="twitter:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+<meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-logo.png?v=2">
+<link rel="icon" href="../logo.gif" type="image/gif">
+<link rel="manifest" href="../assets/manifest.json">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" id="themeColorMeta" content="#140d0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="../assets/shell.js" as="script">
+<link rel="preload" href="../assets/app.js" as="script">
+<script src="../assets/shell.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<style>
+.staff-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+  gap:16px;
+  margin:24px 0 40px;
+}
+.staff-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 20px;
+  text-align:center;
+  transition:transform 180ms ease,border-color 180ms ease;
+}
+.staff-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+.staff-avatar{
+  display:grid;
+  width:104px;
+  height:104px;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:22px;
+  background:var(--surface-2);
+}
+.staff-avatar img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  image-rendering:pixelated;
+}
+.staff-avatar-placeholder{
+  color:var(--accent-2);
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:1.5rem;
+  font-weight:700;
+}
+.staff-role{
+  margin:16px 0 8px;
+  padding:5px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-2);
+  font-family:"JetBrains Mono",ui-monospace,monospace;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.staff-name{
+  margin:0 0 8px;
+  color:var(--text);
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.3rem;
+  font-weight:700;
+}
+.staff-duties{
+  margin:0;
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.55;
+}
+.staff-empty{
+  margin:24px 0 40px;
+  padding:24px;
+  text-align:center;
+}
+.staff-empty h2{
+  margin:0 0 8px;
+  color:var(--accent-2);
+  font-family:"Fraunces",Georgia,serif;
+}
+.staff-empty p{
+  margin:0;
+  color:var(--muted);
+}
+@media(prefers-reduced-motion:reduce){
+  .staff-card{transition:none}
+  .staff-card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="eyebrow">Community</div>
+    <h1>Staff Team</h1>
+    <p class="lede">Meet the people who help make Mokoko! a welcoming place to play.</p>
+
+    <section aria-label="Mokoko! staff members">
+      <div class="staff-grid" id="staff-grid"></div>
+      <div class="card staff-empty" id="staff-empty">
+        <h2>Staff profiles coming soon</h2>
+        <p>Our team roster is being prepared. Join the Discord to meet the community in the meantime.</p>
+      </div>
+    </section>
+
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../community/ranks">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Ranks &amp; Perks</span>
+      </a>
+      <a class="pagenav-card next" href="../community/events">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Events</span>
+      </a>
+    </div>
+  </main>
+</div>
+<div id="backdropSlot"></div>
+
+<script>
+// Add one object per staff member; each entry automatically becomes a profile card.
+const STAFF_MEMBERS = [
+  // { name: "Display name", minecraftUsername: "Minecraft username", role: "Role", duties: "What they do" }
+];
+
+const staffGrid = document.getElementById("staff-grid");
+const staffEmpty = document.getElementById("staff-empty");
+
+function getInitials(name) {
+  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
+}
+
+function createStaffCard(staff) {
+  if (!staff || !staff.name || !staff.role || !staff.duties) {
+    console.error("Staff entries need a name, role, and duties.");
+    return null;
+  }
+
+  const name = String(staff.name).trim();
+  const role = String(staff.role).trim();
+  const duties = String(staff.duties).trim();
+  if (!name || !role || !duties) {
+    console.error("Staff entries need a non-empty name, role, and duties.");
+    return null;
+  }
+
+  const card = document.createElement("article");
+  card.className = "card staff-card fade-on-scroll";
+
+  const avatar = document.createElement("div");
+  avatar.className = "staff-avatar";
+  const username = typeof staff.minecraftUsername === "string" ? staff.minecraftUsername.trim() : "";
+  if (username) {
+    const encodedUsername = encodeURIComponent(username);
+    const image = document.createElement("img");
+    image.src = `https://mc-heads.net/avatar/${encodedUsername}/128`;
+    image.alt = `${name}'s Minecraft head`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.onerror = () => {
+      if (image.dataset.fallbackUsed !== "true") {
+        image.dataset.fallbackUsed = "true";
+        image.src = `https://minotar.net/avatar/${encodedUsername}/128`;
+        return;
+      }
+      const placeholder = document.createElement("span");
+      placeholder.className = "staff-avatar-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.textContent = getInitials(name);
+      image.replaceWith(placeholder);
+    };
+    avatar.appendChild(image);
+  } else {
+    const placeholder = document.createElement("span");
+    placeholder.className = "staff-avatar-placeholder";
+    placeholder.setAttribute("aria-hidden", "true");
+    placeholder.textContent = getInitials(name);
+    avatar.appendChild(placeholder);
+  }
+
+  const roleLabel = document.createElement("p");
+  roleLabel.className = "staff-role";
+  roleLabel.textContent = role;
+
+  const nameHeading = document.createElement("h2");
+  nameHeading.className = "staff-name";
+  nameHeading.textContent = name;
+
+  const dutiesText = document.createElement("p");
+  dutiesText.className = "staff-duties";
+  dutiesText.textContent = duties;
+
+  card.append(avatar, roleLabel, nameHeading, dutiesText);
+  return card;
+}
+
+let renderedStaffCount = 0;
+for (const staff of STAFF_MEMBERS) {
+  const card = createStaffCard(staff);
+  if (card) {
+    staffGrid.appendChild(card);
+    renderedStaffCount += 1;
+  }
+}
+
+staffEmpty.hidden = renderedStaffCount > 0;
+</script>
+
+</body>
+</html>
