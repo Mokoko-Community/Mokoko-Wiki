@@ -34,11 +34,10 @@ The sidebar theme selector offers the original warm holiday-night palette and a
 frosty blue-and-ice palette. The selection is saved in the browser and shared
 across pages. Both themes keep the frosted-glass panels. The
 shared snowflake mark lives in
-`assets/brand-mark.svg` and is used by the navigation, homepage,
-and installable app icons.
+`assets/brand-mark.svg` and is used by the installable app icon.
 
 The animated `logo.gif` in the repository root is used only as the browser-tab
-favicon. The navigation and sidebar keep the built-in Mokoko branding.
+favicon. The navigation and sidebar use text branding without a logo image.
 
 Falling snow has been removed. The homepage pairs a floating glass navigation
 bar and full-width glowing string lights, ending at their raised points, with

@@ -406,23 +406,6 @@ body.home.scrolled .topbar{
   text-decoration: none;
 }
 
-.logo-mark{
-  width: 32px;
-  height: 32px;
-  flex: none;
-  overflow: hidden;
-  border-radius: 9px;
-  box-shadow: 0 0 0 1px var(--border), 0 10px 24px -16px var(--accent);
-}
-
-.logo-mark img{
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: var(--logo-filter);
-}
-
 .brand-text{
   display: flex;
   flex-direction: column;
@@ -2300,8 +2283,6 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
 
 /* Small interactive flourishes */
 @media (hover: hover) and (pointer: fine){
-  .logo-mark img{ transition: transform .35s cubic-bezier(.22,1,.36,1); }
-  .brand:hover .logo-mark img{ transform: scale(1.07) rotate(-2deg); }
 
   .navlink svg{ transition: transform .2s ease, color .2s ease, opacity .2s ease; }
   .navlink:hover svg{ transform: translateX(2px); color: var(--accent-2); opacity: 1; }
@@ -2749,15 +2730,6 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
     text-decoration: none;
   }
 
-  .sidebar-brand-mark{
-    width: 33px;
-    height: 33px;
-    flex: none;
-    border-radius: 9px;
-    object-fit: cover;
-    filter: var(--logo-filter);
-  }
-
   .sidebar-brand-text{
     display: flex;
     flex-direction: column;
@@ -2910,7 +2882,6 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .logo-mark{ width: 30px; height: 30px; border-radius: 8px; }
   .icon-btn{ width: 33px; height: 33px; }
   .topbar-right{ gap: 2px; }
 
@@ -3029,7 +3000,6 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
   .pagenav-card,
   .icon-btn,
   .navlink,
-  .logo-mark,
   nav.sidebar,
   .sidebar-backdrop,
   .sidebar-close,
@@ -3542,7 +3512,6 @@ body.home .home-section{ padding-top: 68px; }
 @media (max-width: 360px){
   .topbar{ gap: 4px; }
   .brand{ flex: 1 1 auto; gap: 6px; }
-  .brand .logo-mark{ display: none; }
   .brand-name{ font-size: .9rem; letter-spacing: .01em; }
   .topbar-right{ gap: 0; }
   .topbar-right .icon-btn{ width: 30px; }
@@ -3856,10 +3825,6 @@ body.home .section-nav-slot{
   body.has-section-nav .topbar .brand{ flex: none; gap: 0; }
   body.has-section-nav .topbar .brand-name{ display: none; }
   .topbar .mk-jumpbar .nav-link{ padding: 5px 6px; font-size: .64rem; }
-}
-
-body:not(.home) .topbar .brand .logo-mark{
-  display: none !important;
 }
 
 .topbar .mk-jumpbar #snow-toggle{
