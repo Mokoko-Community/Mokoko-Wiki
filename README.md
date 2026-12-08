@@ -5,7 +5,7 @@ A small static documentation site for the **Mokoko! Community** Minecraft server
 ## Structure
 
 ```
-assets/        shared CSS, JS, logo, icons
+assets/        shared CSS, JS, icons, and animated embed banner
 logo.gif       animated browser-tab favicon
 getting-started/
 gameplay/
@@ -36,8 +36,10 @@ across pages. Both themes keep the frosted-glass panels. The
 shared snowflake mark lives in
 `assets/brand-mark.svg` and is used by the installable app icon.
 
-The animated `logo.gif` in the repository root is used only as the browser-tab
-favicon. The navigation and sidebar use text branding without a logo image.
+The animated `assets/embed-banner.gif` is used for Open Graph and Twitter link
+previews. The animated `logo.gif` in the repository root is used only as the
+browser-tab favicon. The navigation and sidebar use text branding without a
+logo image.
 
 Falling snow has been removed. The homepage pairs a floating glass navigation
 bar and full-width glowing string lights, ending at their raised points, with
