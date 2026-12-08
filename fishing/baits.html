@@ -70,22 +70,36 @@
       scroll-padding-top: 136px;
     }
 
-    body {
-      background-image:
+    /* Perf: fixed gradient layer instead of background-attachment: fixed
+       (which repaints the gradients on every scroll frame on mobile) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
         radial-gradient(ellipse 75% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
         radial-gradient(ellipse 52% 40% at 10% 95%, rgba(125, 191, 138, .13), transparent 60%),
         radial-gradient(ellipse 52% 40% at 92% 95%, rgba(165, 201, 217, .12), transparent 60%);
-      background-attachment: fixed;
+      transform: translateZ(0);
     }
-    [data-theme="light"] body {
-      background-image: none;
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    /* Perf: skip rendering work for offscreen sections */
+    #what-bait-does, #rod-attacher, #getting-bait {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 500px;
     }
 
     #snow-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      /* intrinsic size (set from JS) so the bitmap is never stretched */
+      max-width: 100vw;
       pointer-events: none;
       z-index: 1;
     }
@@ -356,6 +370,25 @@
       .mk-jumpbar { top: 58px; }
     }
 
+    /* Perf: cheaper versions of the same look on phones / touch devices */
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(29, 19, 16, 0.97);
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6);
+      }
+      [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
+      .mk-title-glow { filter: none; }
+      .mk-glass-card, .mk-glass-hover, .mk-tackle-hero {
+        box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-glass-hover:hover { transform: none; }
+      .mk-sheen-card::before { display: none; }
+      .mk-key-float { animation: none; }
+      .mk-baits .nav-link.active { box-shadow: none !important; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .mk-sheen-card::before { display: none !important; }
@@ -382,7 +415,7 @@
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
-      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
         <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
           <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -395,7 +428,7 @@
       <button
         id="btt"
         type="button"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
         aria-label="Back to top"
         title="Back to top"
       >
@@ -418,7 +451,7 @@
           <button
             type="button"
             onclick="copyText('/fish bait', 'Copied /fish bait')"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-mono font-bold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-mono font-bold transition-colors"
             title="Copy /fish bait"
           >
             <span>📋</span>
@@ -429,7 +462,7 @@
           <button
             id="snow-toggle"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
             title="Toggle Snowfall"
             aria-pressed="true"
           >
@@ -458,7 +491,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish bait', 'Copied /fish bait')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-xs font-semibold text-gold transition-colors"
                 >
                   <span>🏪</span>
                   <span class="font-mono font-bold">/fish bait</span>
@@ -466,7 +499,7 @@
                 <button
                   type="button"
                   onclick="copyText('/fish codex', 'Copied /fish codex')"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ice/15 hover:bg-ice/25 border border-ice/40 text-xs font-semibold text-ice transition-colors"
                 >
                   <span>📖</span>
                   <span class="font-mono font-bold">/fish codex</span>
@@ -582,7 +615,7 @@
                   type="button"
                   draggable="true"
                   data-bait-id="worm"
-                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-gold/15 border border-gold/25 hover:border-gold text-left transition-all"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-gold/15 border border-gold/25 hover:border-gold text-left transition-colors"
                 >
                   <div class="text-xl mb-1">🪱</div>
                   <div class="font-display font-bold text-sm text-white">Bait Key A</div>
@@ -593,7 +626,7 @@
                   type="button"
                   draggable="true"
                   data-bait-id="shrimp"
-                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-ice/15 border border-ice/25 hover:border-ice text-left transition-all"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-ice/15 border border-ice/25 hover:border-ice text-left transition-colors"
                 >
                   <div class="text-xl mb-1">🦐</div>
                   <div class="font-display font-bold text-sm text-white">Bait Key B</div>
@@ -604,7 +637,7 @@
                   type="button"
                   draggable="true"
                   data-bait-id="glow"
-                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-pine/15 border border-pine/25 hover:border-pine text-left transition-all"
+                  class="p-3 rounded-2xl bg-night-950/85 hover:bg-pine/15 border border-pine/25 hover:border-pine text-left transition-colors"
                 >
                   <div class="text-xl mb-1">✨</div>
                   <div class="font-display font-bold text-sm text-white">Bait Key C</div>
@@ -690,7 +723,7 @@
           <button
             type="button"
             onclick="copyText('/fish codex', 'Copied /fish codex')"
-            class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-all shrink-0 self-start sm:self-auto"
+            class="px-3.5 py-1.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors shrink-0 self-start sm:self-auto"
           >
             📋 Copy /fish codex
           </button>
@@ -826,10 +859,23 @@
   let snowAnimId = null;
   let snowEnabled = true;
 
+  const isTouch = matchMedia("(hover: none)").matches;
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4;
+  let lastSnowW = 0;
+
   function resizeSnow() {
+    // Ignore height-only resizes (mobile address bar hide/show) so flakes
+    // aren't regenerated mid-scroll
+    if (flakes.length && window.innerWidth === lastSnowW) {
+      if (window.innerHeight > snowCanvas.height) snowCanvas.height = window.innerHeight; // only ever grow
+      return;
+    }
+    lastSnowW = window.innerWidth;
     snowCanvas.width = window.innerWidth;
     snowCanvas.height = window.innerHeight;
-    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+    const count = isTouch
+      ? Math.min(20, Math.floor(window.innerWidth / 20))
+      : Math.min(48, Math.floor(window.innerWidth / 28));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * snowCanvas.width,
       y: Math.random() * snowCanvas.height,
@@ -873,12 +919,26 @@
     }
   }
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
-  window.addEventListener("resize", resizeSnow);
 
-  // Back to Top
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeSnow, 150);
+  }, { passive: true });
+
+  // Pause the animation entirely when the tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(snowAnimId);
+    else if (snowEnabled) { cancelAnimationFrame(snowAnimId); animateSnow(); }
+  });
+
+  // Back to Top (only touches the DOM when visibility actually changes)
   const btt = $("btt");
+  let bttShown = false;
   window.addEventListener("scroll", () => {
     const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
     btt.classList.toggle("opacity-0", !show);
     btt.classList.toggle("translate-y-6", !show);
     btt.classList.toggle("pointer-events-none", !show);
@@ -894,11 +954,12 @@
     if (!sections.length) return;
 
     let spyLocked = false;
-    let minLockTimer = null;
-    let settleTimer = null;
-    let spyRaf = 0;
+    let lockTimer = null;
+    let activeHref = undefined;
 
     const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
       desktopLinks.forEach(link => {
         const isMatch = link.getAttribute("href") === href;
         link.classList.toggle("active", isMatch);
@@ -914,58 +975,53 @@
       });
     };
 
-    const updateScrollSpy = () => {
+    // IntersectionObserver instead of a scroll listener + getBoundingClientRect loop:
+    // the callback only fires when a section crosses the detection band.
+    const heroEl = document.querySelector(".mk-tackle-hero");
+    const endEl = document.querySelector(".pagenav");
+    const visible = new Set();
+    let heroVisible = false;
+    let atEnd = false;
+
+    const recompute = () => {
       if (spyLocked) return;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        setActiveHref("#" + sections[sections.length - 1].id);
-        return;
-      }
-      let currentId = null;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 175) {
-          currentId = sec.id;
-        }
-      }
-      setActiveHref(currentId ? "#" + currentId : null);
+      if (atEnd) { setActiveHref("#" + sections[sections.length - 1].id); return; }
+      let current = null;
+      for (const sec of sections) if (visible.has(sec.id)) current = sec.id;
+      if (current) setActiveHref("#" + current);
+      else if (heroVisible) setActiveHref(null);
     };
 
-    const scheduleUnlock = () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        spyLocked = false;
-        updateScrollSpy();
-      }, 250);
-    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.target === heroEl) heroVisible = en.isIntersecting;
+        else if (en.target === endEl) atEnd = en.isIntersecting;
+        else if (en.isIntersecting) visible.add(en.target.id);
+        else visible.delete(en.target.id);
+      });
+      recompute();
+    }, { rootMargin: "-175px 0px -55% 0px" });
 
+    sections.forEach(sec => io.observe(sec));
+    if (heroEl) io.observe(heroEl);
+    // Separate observer for "scrolled to the very bottom"
+    if (endEl) {
+      new IntersectionObserver(entries => {
+        atEnd = entries[0].isIntersecting;
+        recompute();
+      }, { threshold: 0, rootMargin: "0px 0px -20px 0px" }).observe(endEl);
+    }
+
+    // Clicking a pill: highlight it immediately and ignore the observer
+    // until the smooth scroll has finished
     desktopLinks.forEach(link => {
       link.addEventListener("click", () => {
         setActiveHref(link.getAttribute("href"));
         spyLocked = true;
-        clearTimeout(minLockTimer);
-        clearTimeout(settleTimer);
-        minLockTimer = setTimeout(scheduleUnlock, 700);
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => { spyLocked = false; recompute(); }, 900);
       });
     });
-
-    window.addEventListener("scroll", () => {
-      if (spyLocked) {
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-          spyLocked = false;
-          updateScrollSpy();
-        }, 250);
-        return;
-      }
-      if (spyRaf) return;
-      spyRaf = requestAnimationFrame(() => {
-        spyRaf = 0;
-        updateScrollSpy();
-      });
-    }, { passive: true });
-
-    window.addEventListener("resize", updateScrollSpy);
-    updateScrollSpy();
   }
 
   // Boot
@@ -973,7 +1029,9 @@
     initScrollSpy();
     resizeSnow();
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Snow defaults to Off for reduced-motion users and low-end phones
+    // (the toggle still lets anyone turn it on)
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (isTouch && lowEnd)) {
       setSnow(false);
     } else {
       animateSnow();
