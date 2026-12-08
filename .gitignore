@@ -7,3 +7,6 @@ Thumbs.db
 
 # Local previews
 _preview.html
+
+# Agent notes — keep local only, never publish
+agent.md

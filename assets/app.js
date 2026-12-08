@@ -325,15 +325,7 @@
     };
   }
 
-  // ---- On-page outline + shared document footer -----------------------------
-  function slugify(text){
-    return String(text || '')
-      .toLowerCase()
-      .replace(/&/g, ' and ')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'section';
-  }
-
+  // ---- Page hero + shared document footer -----------------------------------
   function setupPageHero(){
     if(document.body.classList.contains('home')) return;
     var pageMain = document.getElementById('mainContent');
@@ -455,102 +447,6 @@
     });
   }
 
-  function buildOutline(){
-    if(document.body.classList.contains('home')) return;
-    var pageMain = document.querySelector('main');
-    if(!pageMain) return;
-
-    var headings = Array.prototype.slice.call(pageMain.querySelectorAll('h2, h3')).filter(function(h){
-      return !h.closest('.card, .callout, .home-card, .pagenav, .doc-footer');
-    });
-    if(headings.length < 2) return;
-
-    var tocWrap = document.getElementById('tocWrap');
-    var tocButton = document.getElementById('tocBtn');
-    var tocDropdown = document.getElementById('tocDropdown');
-    if(!tocWrap || !tocButton || !tocDropdown) return;
-
-    var used = {};
-    headings.forEach(function(h){
-      var text = h.textContent.replace(/\s+/g, ' ').trim();
-      if(!text) return;
-      var base = slugify(text);
-      var id = base;
-      var n = 2;
-      while(used[id] || (document.getElementById(id) && document.getElementById(id) !== h)){
-        id = base + '-' + n++;
-      }
-      used[id] = true;
-      h.id = id;
-    });
-
-    tocDropdown.innerHTML = '<ul class="toc-list"></ul>';
-    tocWrap.hidden = false;
-    var list = tocDropdown.querySelector('.toc-list');
-    var links = [];
-
-    headings.forEach(function(h){
-      if(!h.id) return;
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.href = '#' + h.id;
-      a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
-      if(h.tagName === 'H3') a.className = 'sub';
-      li.appendChild(a);
-      list.appendChild(li);
-      links.push({ link: a, heading: h });
-    });
-
-    if(!links.length) return;
-
-    function setTocOpen(open){
-      tocDropdown.classList.toggle('open', open);
-      tocButton.classList.toggle('active', open);
-      tocButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    tocButton.addEventListener('click', function(e){
-      e.stopPropagation();
-      setTocOpen(!tocDropdown.classList.contains('open'));
-    });
-    tocDropdown.addEventListener('click', function(e){
-      if(e.target.closest('a')) setTocOpen(false);
-    });
-    document.addEventListener('click', function(e){
-      if(!tocWrap.contains(e.target)) setTocOpen(false);
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape') setTocOpen(false);
-    });
-
-    var ticking = false;
-    function updateOutline(){
-      ticking = false;
-      var marker = window.scrollY + 120;
-      var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
-      var active = atBottom ? links[links.length - 1] : links[0];
-      if(!atBottom){
-        links.forEach(function(item){
-          if(item.heading.getBoundingClientRect().top + window.scrollY <= marker) active = item;
-        });
-      }
-      links.forEach(function(item){
-        var on = item === active;
-        item.link.classList.toggle('active', on);
-        if(on) item.link.setAttribute('aria-current', 'location');
-        else item.link.removeAttribute('aria-current');
-      });
-    }
-
-    window.addEventListener('scroll', function(){
-      if(ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateOutline);
-    }, { passive: true });
-
-    updateOutline();
-  }
-
   function addDocFooter(){
     if(document.body.classList.contains('home')) return;
     var pageMain = document.querySelector('main');
@@ -587,7 +483,6 @@
   setupPageHero();
   setupServerStatus();
   setupCopyButtons();
-  buildOutline();
   addDocFooter();
   syncScrollableTables();
   revealAll = setupReveals();
