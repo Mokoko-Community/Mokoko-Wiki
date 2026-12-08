@@ -65,15 +65,20 @@
       --mk-muted: #bfae97;
     }
 
-    body {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
       background-image:
         radial-gradient(ellipse 65% 35% at 18% 0%, rgba(242, 184, 87, .13), transparent 60%),
         radial-gradient(ellipse 55% 38% at 88% 12%, rgba(125, 191, 138, .09), transparent 58%),
         radial-gradient(ellipse 60% 40% at 50% 100%, rgba(179, 158, 235, .09), transparent 62%);
-      background-attachment: fixed;
     }
-    [data-theme="light"] body {
-      background-image: none;
+    [data-theme="light"] body::before {
+      display: none;
     }
 
     .mk-roster,
@@ -87,6 +92,13 @@
       font-family: "Nunito", system-ui, sans-serif;
       color: var(--mk-cream);
       -webkit-font-smoothing: antialiased;
+    }
+
+    .mk-roster a,
+    .mk-roster button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .mk-roster [hidden] {
@@ -571,6 +583,7 @@
       font-weight: 700;
       text-decoration: underline;
       text-underline-offset: 3px;
+      transition: color .15s ease;
     }
     .mk-guide-item a:hover {
       color: var(--mk-cream);
@@ -637,7 +650,46 @@
     [data-theme="light"] .mk-role-pill--lavender,
     [data-theme="light"] .mk-discord-link { color: #6344a6; }
     [data-theme="light"] .mk-guide-item a { color: #8a5406; }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-div-accent--gold,
+      .mk-div-accent--pine,
+      .mk-div-accent--lavender {
+        box-shadow: none;
+      }
+      .mk-admin-card,
+      .mk-medallion {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 236, 200, .09);
+      }
+      .mk-staff-card,
+      .mk-discord-card,
+      .mk-guide-section {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 236, 200, .06);
+      }
+      [data-theme="light"] .mk-admin-card,
+      [data-theme="light"] .mk-staff-card,
+      [data-theme="light"] .mk-discord-card,
+      [data-theme="light"] .mk-guide-section,
+      [data-theme="light"] .mk-empty-card {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, .14);
+      }
+      .mk-discord-link:hover {
+        transform: none;
+      }
+      .mk-discord-link {
+        min-height: 40px;
+      }
+    }
+
+    @media (prefers-reduced-data: reduce) {
+      body::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
   </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-shadow:0 0 #0000}.scroll-smooth{scroll-behavior:smooth}</style>
 </head>
 <body>
 
