@@ -656,16 +656,20 @@
         }
       });
     }
+    var searchToggle = document.getElementById('searchToggle');
+    var searchPanel = document.getElementById('searchPanel');
     document.addEventListener('keydown', function(e){
       var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
       if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
         e.preventDefault();
+        if(searchToggle && searchPanel && searchPanel.hidden) searchToggle.click();
         searchInput.focus();
         searchInput.select();
         return;
       }
       if(e.key === '/' && !typing){
         e.preventDefault();
+        if(searchToggle && searchPanel && searchPanel.hidden) searchToggle.click();
         searchInput.focus();
       }
     });

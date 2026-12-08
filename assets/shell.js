@@ -59,6 +59,7 @@
     + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ham-line l1" x1="3" y1="6" x2="21" y2="6"/><line class="ham-line l2" x1="3" y1="12" x2="21" y2="12"/><line class="ham-line l3" x1="3" y1="18" x2="21" y2="18"/></svg>'
     + '  </button>'
     + '  <a class="brand" href="' + ROOT + '">'
+    + '    <span class="logo-mark"><img src="' + ROOT + 'assets/brand-mark.svg" alt=""></span>'
     + '    <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '  </a>'
     + '  <nav class="home-nav" aria-label="Main sections">'
@@ -68,12 +69,11 @@
     + '    <a href="' + ROOT + 'fishing">Fishing</a>'
     + '    <a href="' + ROOT + 'community/ranks">Ranks</a>'
     + '  </nav>'
-    + '  <div class="searchwrap">'
-    + '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
-    + '    <input id="searchInput" type="search" placeholder="Search this page\u2026" autocomplete="off" aria-label="Search this page">'
-    + '    <kbd>/</kbd>'
-    + '  </div>'
+    + '  <div class="section-nav-slot" id="sectionNavSlot"></div>'
     + '  <div class="topbar-right">'
+    + '    <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="Search this page" aria-controls="searchPanel" aria-expanded="false" title="Search this page">'
+    + '      ' + icon('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>')
+    + '    </button>'
     + '    <a class="icon-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
     + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
     + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
@@ -87,6 +87,13 @@
                  return '<a href="'+l.href+'" target="_blank" rel="noopener">'+l.label+'</a>';
                }).join('')
     + '      </div>'
+    + '    </div>'
+    + '  </div>'
+    + '  <div class="search-panel" id="searchPanel" hidden>'
+    + '    <div class="searchwrap">'
+    + '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+    + '      <input id="searchInput" type="search" placeholder="Search this page\u2026" autocomplete="off" aria-label="Search this page">'
+    + '      <kbd>/</kbd>'
     + '    </div>'
     + '  </div>'
     + '</header>';
@@ -134,10 +141,55 @@
   if(sidebarSlot) sidebarSlot.outerHTML = SIDEBAR_HTML;
   if(backdropSlot) backdropSlot.remove();
 
+  var topbar = document.querySelector('.topbar');
+  var sectionNavSlot = document.getElementById('sectionNavSlot');
+  var jumpbar = document.querySelector('main .mk-jumpbar');
+  if(topbar && sectionNavSlot && jumpbar){
+    var scope = jumpbar.parentElement;
+    var pageMain = document.querySelector('main');
+    while(scope && scope !== document.body){
+      Array.prototype.forEach.call(scope.classList || [], function(className){
+        if(/^mk-[a-z]+$/.test(className) && className !== 'mk-jumpbar'){
+          jumpbar.classList.add(className);
+        }
+      });
+      if(scope === pageMain) break;
+      scope = scope.parentElement;
+    }
+    sectionNavSlot.appendChild(jumpbar);
+    document.body.classList.add('has-section-nav');
+  }
+
   // The backdrop must live inside .shell's stacking context, otherwise it
   // paints above the mobile drawer and blurs the navigation itself.
   if(shell) shell.insertAdjacentHTML('afterbegin', BACKDROP_HTML);
   else document.body.insertAdjacentHTML('beforeend', BACKDROP_HTML);
+
+  var searchToggle = document.getElementById('searchToggle');
+  var searchPanel = document.getElementById('searchPanel');
+  var searchInput = document.getElementById('searchInput');
+  if(searchToggle && searchPanel){
+    function setSearchOpen(open, focus){
+      searchPanel.hidden = !open;
+      searchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open && focus && searchInput) searchInput.focus();
+    }
+
+    searchToggle.addEventListener('click', function(){
+      setSearchOpen(searchPanel.hidden, searchPanel.hidden);
+    });
+    document.addEventListener('keydown', function(event){
+      if(event.key === 'Escape' && !searchPanel.hidden){
+        setSearchOpen(false, false);
+        searchToggle.focus();
+      }
+    });
+    document.addEventListener('click', function(event){
+      if(!searchPanel.hidden && !searchPanel.contains(event.target) && !searchToggle.contains(event.target)){
+        setSearchOpen(false, false);
+      }
+    });
+  }
 
   document.querySelectorAll('.brand-custom-logo').forEach(function(img){
     img.addEventListener('load', function(){

@@ -3744,12 +3744,15 @@ body::before{
   border-color: var(--accent-soft-2) !important;
 }
 
-:root[data-theme="frost"] .shell main .nav-link{
+:root[data-theme="frost"] .shell main .nav-link,
+:root[data-theme="frost"] .topbar .mk-jumpbar .nav-link{
   color: var(--muted) !important;
 }
 
 :root[data-theme="frost"] .shell main .nav-link:hover,
-:root[data-theme="frost"] .shell main .nav-link.active{
+:root[data-theme="frost"] .shell main .nav-link.active,
+:root[data-theme="frost"] .topbar .mk-jumpbar .nav-link:hover,
+:root[data-theme="frost"] .topbar .mk-jumpbar .nav-link.active{
   background: var(--accent-soft) !important;
   border-color: var(--border-strong) !important;
   color: var(--accent) !important;
@@ -3766,8 +3769,21 @@ body::before{
   color: var(--text) !important;
 }
 
+:root[data-theme="frost"] .topbar .mk-jumpbar :is(
+  button:not(.btn),
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+){
+  background-color: var(--btn-ghost-bg) !important;
+  border-color: var(--btn-ghost-border) !important;
+  color: var(--text) !important;
+}
+
 :root[data-theme="frost"] .shell main button:not(.btn):hover,
-:root[data-theme="frost"] .shell main button:not(.btn)[aria-pressed="true"]{
+:root[data-theme="frost"] .shell main button:not(.btn)[aria-pressed="true"],
+:root[data-theme="frost"] .topbar .mk-jumpbar button:not(.btn):hover,
+:root[data-theme="frost"] .topbar .mk-jumpbar button:not(.btn)[aria-pressed="true"]{
   background-color: var(--btn-ghost-bg-hover) !important;
   border-color: var(--border-strong) !important;
 }
@@ -3811,28 +3827,124 @@ body::before{
 }
 
 :root[data-theme="frost"] .shell main button[class*="bg-gold"],
-:root[data-theme="frost"] .shell main a[class*="bg-gold"]{
+:root[data-theme="frost"] .shell main a[class*="bg-gold"],
+:root[data-theme="frost"] .topbar .mk-jumpbar button[class*="bg-gold"],
+:root[data-theme="frost"] .topbar .mk-jumpbar a[class*="bg-gold"]{
   background-color: var(--accent-soft) !important;
   color: var(--accent-2) !important;
 }
 
 :root[data-theme="frost"] .shell main button[class*="bg-ice"],
-:root[data-theme="frost"] .shell main a[class*="bg-ice"]{
+:root[data-theme="frost"] .shell main a[class*="bg-ice"],
+:root[data-theme="frost"] .topbar .mk-jumpbar button[class*="bg-ice"],
+:root[data-theme="frost"] .topbar .mk-jumpbar a[class*="bg-ice"]{
   background-color: var(--accent-soft) !important;
   color: var(--accent-2) !important;
 }
 
 :root[data-theme="frost"] .shell main button[class~="bg-gold"],
-:root[data-theme="frost"] .shell main a[class~="bg-gold"]{
+:root[data-theme="frost"] .shell main a[class~="bg-gold"],
+:root[data-theme="frost"] .topbar .mk-jumpbar button[class~="bg-gold"],
+:root[data-theme="frost"] .topbar .mk-jumpbar a[class~="bg-gold"]{
   background-color: var(--accent) !important;
   color: var(--accent-contrast) !important;
 }
 
 :root[data-theme="frost"] .shell main button[class*="hover:bg-gold"]:hover,
-:root[data-theme="frost"] .shell main a[class*="hover:bg-gold"]:hover{
+:root[data-theme="frost"] .shell main a[class*="hover:bg-gold"]:hover,
+:root[data-theme="frost"] .topbar .mk-jumpbar button[class*="hover:bg-gold"]:hover,
+:root[data-theme="frost"] .topbar .mk-jumpbar a[class*="hover:bg-gold"]:hover{
   background-color: var(--accent-soft-2) !important;
 }
 
 :root[data-theme="frost"] .shell main [class*="ring-gold"]{
   --tw-ring-color: var(--accent);
+}
+
+/* Keep section links in the shared topbar; search opens as a compact dropdown. */
+.section-nav-slot{
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.section-nav-slot:empty,
+body.home .section-nav-slot{
+  display: none;
+}
+
+.topbar .mk-jumpbar{
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  display: flex !important;
+  flex: 1 1 auto;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.topbar .mk-jumpbar nav{
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.topbar .mk-jumpbar nav::-webkit-scrollbar{ display: none; }
+.topbar .mk-jumpbar > div{ flex: none; }
+.topbar .mk-jumpbar .nav-link{ flex: none; white-space: nowrap; }
+
+.search-panel{
+  position: absolute;
+  top: calc(100% + 9px);
+  right: max(12px, calc((100vw - 1320px) / 2 + 24px));
+  z-index: 110;
+  width: min(440px, calc(100vw - 24px));
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: 0 20px 46px -24px var(--shadow-lg);
+  animation: searchPanelIn .16s ease-out both;
+}
+
+.search-panel[hidden]{ display: none !important; }
+.search-panel .searchwrap{ display: flex; width: 100%; max-width: none; margin: 0; }
+body.home .search-toggle,
+body.home .search-panel{ display: none !important; }
+
+@keyframes searchPanelIn{
+  from{ opacity: 0; transform: translateY(-5px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 960px){
+  .topbar .section-nav-slot{ flex: 1 1 auto; }
+  .topbar .mk-jumpbar{ gap: 4px; }
+  .topbar .mk-jumpbar .nav-link{ padding-right: 7px; padding-left: 7px; font-size: .68rem; }
+}
+
+@media (max-width: 620px){
+  body.has-section-nav .topbar .brand{ flex: none; gap: 0; }
+  body.has-section-nav .topbar .brand-name{ display: none; }
+  body.has-section-nav .topbar .logo-mark{ width: 28px; height: 28px; }
+  .topbar .mk-jumpbar .nav-link{ padding: 5px 6px; font-size: .64rem; }
+  .search-panel{ right: 11px; width: calc(100vw - 22px); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .search-panel{ animation: none; }
 }
