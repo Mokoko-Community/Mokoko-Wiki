@@ -10,3 +10,11 @@ user: staff
 time: 2026-12-08 21:30
 Newest posts go at the bottom.
 This line stays in the same message.
+---
+name: Ryvern
+user: Ryyvern
+time: 2026-12-31 00:00
+This is a tets
+Announcement from Ryvern,
+atleast from the txt
+file jay created.
