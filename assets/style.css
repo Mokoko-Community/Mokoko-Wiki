@@ -3812,15 +3812,6 @@ body.home .section-nav-slot{
   }
 }
 
-.section-actions-slot{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-
 @media (max-width: 620px){
   body.has-section-nav .topbar .brand{ flex: none; gap: 0; }
   body.has-section-nav .topbar .brand-name{ display: none; }

@@ -133,23 +133,17 @@
   var sectionNavSlot = document.getElementById('sectionNavSlot');
   var jumpbar = document.querySelector('main .mk-jumpbar');
   if(topbar && sectionNavSlot && jumpbar){
+    // Keep page-local controls out of the shared section bar; snowfall stays.
     var pageButtons = Array.prototype.slice.call(jumpbar.querySelectorAll('button:not(#snow-toggle)'));
-    if(pageButtons.length){
-      var actionsSlot = document.createElement('div');
-      actionsSlot.className = 'section-actions-slot';
-      pageButtons.forEach(function(button){
-        if(!jumpbar.contains(button)) return;
-        var wrapper = button.closest('.relative');
-        if(wrapper && jumpbar.contains(wrapper) && !wrapper.querySelector('#snow-toggle')){
-          actionsSlot.appendChild(wrapper);
-        }else{
-          actionsSlot.appendChild(button);
-        }
-      });
-      if(actionsSlot.children.length){
-        jumpbar.parentElement.insertBefore(actionsSlot, jumpbar);
+    pageButtons.forEach(function(button){
+      if(!jumpbar.contains(button)) return;
+      var wrapper = button.closest('.relative');
+      if(wrapper && jumpbar.contains(wrapper) && !wrapper.querySelector('#snow-toggle')){
+        wrapper.remove();
+      }else{
+        button.remove();
       }
-    }
+    });
 
     var scope = jumpbar.parentElement;
     var pageMain = document.querySelector('main');
