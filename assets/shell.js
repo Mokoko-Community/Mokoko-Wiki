@@ -72,6 +72,9 @@
     + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
     + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
     + '    </button>'
+    + '    <button class="icon-btn global-snow-toggle" id="globalSnowToggle" type="button" aria-pressed="false" aria-label="Turn snowfall on" title="Snowfall: off" hidden>'
+    + '      ' + icon('<path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/><path d="m8 4 4 2 4-2M8 20l4-2 4 2M4 8l2 4-2 4M20 8l-2 4 2 4"/>')
+    + '    </button>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
     + '        ' + icon('<path d="M6 9l6 6 6-6"/>')
@@ -159,6 +162,10 @@
     }
     sectionNavSlot.appendChild(jumpbar);
     document.body.classList.add('has-section-nav');
+  }
+  var globalSnowToggle = document.getElementById('globalSnowToggle');
+  if(globalSnowToggle){
+    globalSnowToggle.hidden = !!document.getElementById('snow-toggle');
   }
 
   // The backdrop must live inside .shell's stacking context, otherwise it

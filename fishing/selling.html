@@ -372,9 +372,9 @@
       #press-anvil-btn, #tip-scale-btn { min-height: 44px; }
     }
 
-    /* Data saver: drop decorative snow entirely */
+    /* Snow starts off for data-saver users; the button can still enable it. */
     @media (prefers-reduced-data: reduce) {
-      #snow-canvas { display: none !important; }
+      #snow-canvas { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {

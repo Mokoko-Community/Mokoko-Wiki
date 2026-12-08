@@ -24,6 +24,102 @@
     syncVisibility();
   }
 
+  function setupSharedSnow(){
+    var toggle = document.getElementById('globalSnowToggle');
+    if(!toggle || document.getElementById('snow-canvas')) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.className = 'site-snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    var context = canvas.getContext('2d');
+    if(!context){
+      toggle.disabled = true;
+      toggle.title = 'Snowfall is unavailable in this browser';
+      return;
+    }
+    document.body.appendChild(canvas);
+
+    var width = 0;
+    var height = 0;
+    var pixelRatio = 1;
+    var flakes = [];
+    var animationFrame = 0;
+    var snowEnabled = false;
+    var isTouch = false;
+    try{ isTouch = window.matchMedia('(hover: none)').matches; }catch(e){}
+
+    function resize(){
+      width = window.innerWidth;
+      height = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      var count = Math.min(isTouch ? 20 : 48, Math.max(12, Math.floor(width / (isTouch ? 24 : 28))));
+      flakes = Array.from({length: count}, function(){
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.5 + .7,
+          speed: Math.random() * .45 + .2,
+          drift: Math.random() * .3 - .15,
+          opacity: Math.random() * .4 + .25
+        };
+      });
+    }
+
+    function animate(){
+      animationFrame = 0;
+      if(!snowEnabled || document.hidden) return;
+      context.clearRect(0, 0, width, height);
+      flakes.forEach(function(flake){
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fillStyle = 'rgba(255, 244, 226, ' + flake.opacity + ')';
+        context.fill();
+        flake.y += flake.speed;
+        flake.x += flake.drift + Math.sin(flake.y * .01) * .15;
+        if(flake.y > height){ flake.y = -4; flake.x = Math.random() * width; }
+        if(flake.x > width) flake.x = 0;
+        if(flake.x < 0) flake.x = width;
+      });
+      animationFrame = window.requestAnimationFrame(animate);
+    }
+
+    function setSnowEnabled(enabled){
+      snowEnabled = enabled;
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.setAttribute('aria-label', enabled ? 'Turn snowfall off' : 'Turn snowfall on');
+      toggle.title = enabled ? 'Snowfall: on' : 'Snowfall: off';
+      canvas.style.display = enabled ? 'block' : 'none';
+      if(enabled && !document.hidden){
+        if(!animationFrame) animate();
+      }else{
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        context.clearRect(0, 0, width, height);
+      }
+    }
+
+    toggle.addEventListener('click', function(){ setSnowEnabled(!snowEnabled); });
+    window.addEventListener('resize', resize, {passive: true});
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }else if(snowEnabled){
+        animate();
+      }
+    });
+
+    resize();
+    var reducedData = false;
+    try{ reducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches; }catch(e){}
+    var lowEnd = isTouch && (navigator.hardwareConcurrency || 8) <= 4;
+    setSnowEnabled(!(prefersReducedMotion() || reducedData || lowEnd));
+  }
+
   function setupWinterEasterEgg(){
     if(!document.body.classList.contains('home')) return;
     var typed = '';
@@ -88,6 +184,7 @@
   }
 
   setupVisibilityPause();
+  setupSharedSnow();
   setupWinterEasterEgg();
 
   // Solidify the topbar once the page moves so the home hero stays cinematic.

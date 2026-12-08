@@ -389,9 +389,9 @@
       #fish-lvl-reset { padding: 6px 10px; }
     }
 
-    /* Data saver: drop decorative snow entirely */
+    /* Snow starts off for data-saver users; the button can still enable it. */
     @media (prefers-reduced-data: reduce) {
-      #snow-canvas { display: none !important; }
+      #snow-canvas { display: none; }
     }
 
     @media (pointer: coarse) { .kb-hint { display: none !important; } }
