@@ -38,10 +38,11 @@ shared snowflake mark lives in
 browser tabs and installable app icons.
 
 To use a custom site logo, put an animated GIF named `logo.gif` in the
-repository root. A transparent PNG named `logo.png` is also supported as a
-fallback. A 512 × 128 px landscape image is recommended (it is displayed at up
-to 180 × 44 px); the built-in Mokoko branding is used automatically when both
-files are absent.
+repository root. It appears in the homepage and sidebar branding, including
+the mobile navigation drawer. A transparent PNG named `logo.png` is also
+supported as a fallback. A 512 × 128 px landscape image is recommended (it is
+displayed at up to 180 × 48 px); the built-in Mokoko branding is used
+automatically when both files are absent.
 
 Falling snow has been removed. The homepage pairs a floating glass navigation
 bar and full-width glowing string lights, ending at their raised points, with

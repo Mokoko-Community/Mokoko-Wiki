@@ -585,100 +585,11 @@
     };
   }
 
-  // ---- In-page search: filter/highlight this page's content only ------------
-  var searchInput = document.getElementById('searchInput');
+  // ---- In-page table search ------------------------------------------------
   var tableFilter = setupTableFilter();
-  var allMarks = [];
-
-  function clearMarks(){
-    allMarks.forEach(function(m){
-      var parent = m.parentNode;
-      if(!parent) return;
-      parent.replaceChild(document.createTextNode(m.textContent), m);
-      parent.normalize();
-    });
-    allMarks = [];
-  }
-
-  function doSearch(q){
-    clearMarks();
-    if(!q || q.length < 2) return;
-    var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
-    var walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT, null);
-    var textNodes = [];
-    var node;
-    while(node = walker.nextNode()){
-      if(node.parentNode.closest('script,style')) continue;
-      if(re.test(node.nodeValue)) textNodes.push(node);
-      re.lastIndex = 0;
-    }
-    var first = null;
-    textNodes.forEach(function(tn){
-      var frag = document.createDocumentFragment();
-      var parts = tn.nodeValue.split(re);
-      parts.forEach(function(part){
-        if(re.test(part)){
-          var mark = document.createElement('mark');
-          mark.textContent = part;
-          frag.appendChild(mark);
-          allMarks.push(mark);
-          if(!first) first = mark;
-        } else if(part){
-          frag.appendChild(document.createTextNode(part));
-        }
-        re.lastIndex = 0;
-      });
-      tn.parentNode.replaceChild(frag, tn);
-    });
-    if(revealAll) revealAll();
-    if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-
-  var debounceT;
-  if(searchInput && !document.body.classList.contains('home')){
-    searchInput.addEventListener('input', function(){
-      clearTimeout(debounceT);
-      var v = searchInput.value;
-      if(tableFilter){
-        if(enchantSearch) enchantSearch.value = v;
-        tableFilter(v);
-        return;
-      }
-      debounceT = setTimeout(function(){ doSearch(v); }, 250);
-    });
-    if(tableFilter){
-      searchInput.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' && searchInput.value){
-          searchInput.value = '';
-          if(enchantSearch) enchantSearch.value = '';
-          tableFilter('');
-          searchInput.blur();
-        }
-      });
-    }
-    var searchToggle = document.getElementById('searchToggle');
-    var searchPanel = document.getElementById('searchPanel');
-    document.addEventListener('keydown', function(e){
-      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-      if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
-        e.preventDefault();
-        if(searchToggle && searchPanel && searchPanel.hidden) searchToggle.click();
-        searchInput.focus();
-        searchInput.select();
-        return;
-      }
-      if(e.key === '/' && !typing){
-        e.preventDefault();
-        if(searchToggle && searchPanel && searchPanel.hidden) searchToggle.click();
-        searchInput.focus();
-      }
-    });
-  }
-
   var enchantSearch = document.querySelector('[data-enchant-search]');
   if(enchantSearch && tableFilter){
     enchantSearch.addEventListener('input', function(){
-      if(searchInput) searchInput.value = enchantSearch.value;
       tableFilter(enchantSearch.value);
     });
     enchantSearch.addEventListener('keydown', function(e){
