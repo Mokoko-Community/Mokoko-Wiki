@@ -51,11 +51,11 @@
   <style>
     /* =========================================================
        MOKOKO HOME — COCOA & CANDLELIGHT THEME
-       Matches the Joining the Server glass, brass plaque,
-       snowfall, and sticky jump-bar architecture under .mk-home.
+       Matches the time_tv_weather editorial layout, glass cards,
+       string lights, frost dividers, and sticky jump-bar.
        ========================================================= */
     html {
-      scroll-padding-top: calc(var(--mk-jump-top, 66px) + 70px);
+      scroll-padding-top: 136px;
     }
 
     body::before {
@@ -66,16 +66,14 @@
       pointer-events: none;
       transform: translateZ(0);
       background-image:
-        radial-gradient(ellipse 72% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
-        radial-gradient(ellipse 52% 40% at 8% 95%, rgba(179, 158, 235, .13), transparent 60%),
-        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
     }
     [data-theme="light"] body::before {
       display: none;
     }
-
-    #topbarSlot { position: relative; z-index: 200; }
-    #mk-top-mask { position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: 150; pointer-events: none; }
 
     #snow-canvas {
       position: fixed;
@@ -136,7 +134,7 @@
     /* Sticky Section Jump Pill Bar */
     .mk-jumpbar {
       position: sticky;
-      top: var(--mk-jump-top, 66px);
+      top: 66px;
       z-index: 25;
       background: rgba(29, 19, 16, 0.88);
       backdrop-filter: blur(14px);
@@ -188,12 +186,12 @@
     .mk-glass-hover {
       background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
       box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
-      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
     .mk-glass-hover:hover {
       transform: translateY(-2px);
       border-color: rgba(242, 184, 87, .48);
-      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
     }
 
     /* Candlelight Cursor Hover Sheen */
@@ -222,121 +220,76 @@
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
     }
 
-    /* Hero Gatehouse Surface */
-    .mk-gate-hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 55% 60% at 82% 50%, rgba(179, 158, 235, .16), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .15), transparent 65%),
-        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
-      border: 1px solid rgba(242, 184, 87, .28);
-      outline: 1px dashed rgba(242, 184, 87, .18);
-      outline-offset: -8px;
-      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    /* Minimalist Frost Divider (matches time_tv_weather) */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3.75rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 4.75rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
     }
 
-    .mk-garland {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 54px;
-      pointer-events: none;
-      opacity: .9;
-    }
-    .mk-garland .bulb {
-      filter: drop-shadow(0 0 5px currentColor);
-    }
+    /* String Lights Garland (matches time_tv_weather) */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
+    /* Hero Title Glow — Warm Cocoa, Candlelight Gold, Ember & Sage Pine */
     .mk-title-glow {
-      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 25%, #b39eeb 50%, #7dbf8a 75%, #fff4e2 100%);
-      background-size: 200% 100%;
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
-      filter: drop-shadow(0 0 12px rgba(242, 184, 87, .5)) drop-shadow(0 0 32px rgba(179, 158, 235, .32));
-      animation: mkTitlePulse 6s ease-in-out infinite, mkTitleShimmer 10s linear infinite;
-    }
-    @keyframes mkTitlePulse {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .38)) drop-shadow(0 0 26px rgba(179, 158, 235, .2)); }
-      50% { filter: drop-shadow(0 0 20px rgba(242, 184, 87, .7)) drop-shadow(0 0 44px rgba(179, 158, 235, .42)); }
-    }
-    @keyframes mkTitleShimmer {
-      from { background-position: 0% 50%; }
-      to { background-position: 200% 50%; }
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
     }
 
-    /* Pixel Christmas Tree Showcase */
-    .mk-tree-stage {
+    /* Right-Column Showcase Aura */
+    .mk-showcase-stage {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 184px;
     }
-    .mk-tree-img {
-      width: 152px;
-      height: auto;
-      position: relative;
-      z-index: 1;
-      image-rendering: pixelated;
-      transition: transform .35s ease;
-    }
-    .mk-tree-stage:hover .mk-tree-img {
-      transform: scale(1.04);
-    }
-    .mk-tree-glow {
+    .mk-showcase-aura {
       position: absolute;
-      width: 160px;
-      height: auto;
-      opacity: .42;
-      filter: blur(18px) saturate(1.4);
-      pointer-events: none;
-    }
-
-    /* Perforated Ticket Stub Divider */
-    .mk-ticket-divider {
-      position: relative;
-      border-top: 1.5px dashed rgba(242, 184, 87, .26);
-    }
-    .mk-ticket-divider::before,
-    .mk-ticket-divider::after {
-      content: "";
-      position: absolute;
-      top: -9px;
-      width: 16px;
-      height: 16px;
+      width: 320px;
+      height: 220px;
       border-radius: 9999px;
-      background: #140d0a;
-      border: 1px solid rgba(242, 184, 87, .22);
+      background: radial-gradient(circle, rgba(242, 184, 87, .24) 0%, rgba(224, 99, 107, .14) 48%, transparent 74%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+      animation: mkAuraBreath 5s ease-in-out infinite alternate;
     }
-    .mk-ticket-divider::before { left: -29px; }
-    .mk-ticket-divider::after { right: -29px; }
+    @keyframes mkAuraBreath {
+      from { opacity: .72; transform: scale(.96); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
 
     /* Live Server Status Styling (synced with assets/app.js data-state) */
     [data-server-status][data-state="online"] { color: #7dbf8a; }
     [data-server-status][data-state="offline"] { color: #e0636b; }
     [data-server-status][data-state="loading"] { color: #f2b857; }
 
-    /* Section Header Rule */
-    .mk-sec-rule {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      margin: 3.25rem 0 1.35rem;
-    }
-    .mk-sec-rule-line {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
-    }
-
     /* Calm Mode */
     .calm #snow-canvas,
+    .calm .mk-garland,
     .calm .mk-sheen-card::before { display: none !important; }
-    .calm .mk-title-glow { animation: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb,
+    .calm .mk-showcase-aura { animation: none !important; }
 
     .mk-home *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
     .mk-home [hidden] { display: none !important; }
@@ -356,7 +309,6 @@
       border-color: rgba(180, 120, 20, 0.65) !important;
       color: #8a5406 !important;
     }
-    [data-theme="light"] .mk-gate-hero,
     [data-theme="light"] .mk-glass-card,
     [data-theme="light"] .mk-glass-hover {
       background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97)) !important;
@@ -370,30 +322,33 @@
       border-color: rgba(166, 114, 28, 0.42);
       box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
     }
-    [data-theme="light"] .mk-ticket-divider::before,
-    [data-theme="light"] .mk-ticket-divider::after {
-      background: #fbf5eb;
-    }
     [data-theme="light"] .mk-home .text-white { color: #23160f !important; }
     [data-theme="light"] .mk-home .text-slate-200,
     [data-theme="light"] .mk-home .text-slate-300 { color: #4a3525 !important; }
     [data-theme="light"] .mk-home .text-slate-400 { color: #6e5440 !important; }
     [data-theme="light"] .mk-home .bg-night-950\/70,
     [data-theme="light"] .mk-home .bg-night-950\/85,
-    [data-theme="light"] .mk-home .bg-night-900 {
+    [data-theme="light"] .mk-home .bg-night-900,
+    [data-theme="light"] .mk-home .bg-night-900\/90 {
       background-color: #f7efe2 !important;
       border-color: rgba(166, 114, 28, 0.28) !important;
       color: #23160f !important;
     }
     [data-theme="light"] .mk-title-glow {
-      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #6344a6 72%, #266b43 100%);
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
       -webkit-background-clip: text;
       background-clip: text;
       filter: none;
     }
+    [data-theme="light"] .mk-home .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-home .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-home .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-home .text-crimson { color: #a8323e !important; }
+    [data-theme="light"] .mk-home .text-lavender { color: #6344a6 !important; }
 
     @media (max-width: 760px) {
-      .mk-jumpbar { top: var(--mk-jump-top, 58px); }
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
     }
 
     @media (hover: none), (max-width: 760px) {
@@ -404,8 +359,7 @@
         box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
       }
       [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
-      .mk-title-glow { filter: none; animation: none; background-image: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #b39eeb 68%, #7dbf8a 100%); background-size: 100% 100%; }
-      .mk-gate-hero { box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10); }
+      .mk-title-glow { filter: none; }
       .mk-home .mk-glass-card { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07); }
       .mk-home .mk-glass-hover:hover { transform: none; }
       .mk-brass-plaque { box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55); }
@@ -419,6 +373,9 @@
         display: inline-flex;
         align-items: center;
       }
+      .mk-bulb { animation: none !important; }
+      .mk-glass-hover { transition: none; }
+      #popular, #community, #rankup, #vote { content-visibility: auto; contain-intrinsic-size: auto 560px; }
     }
 
     /* Welcome highlights card */
@@ -430,17 +387,14 @@
     .mk-hl[hidden]{display:none}
     .mk-hl-title{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:17px;color:#fff4e2;margin-bottom:4px}
     .mk-hl p{margin:0;font-size:13px;line-height:1.5;color:#e2d2bb}
-
-    /* Phone smoothness (desktop unchanged) */
-    @media (hover: none), (max-width: 760px) {
-      .mk-garland .bulb { animation: none !important; }
-      .mk-glass-hover { transition: none; }
-      #popular, #community, #rankup, #vote { content-visibility: auto; contain-intrinsic-size: auto 560px; }
-    }
+    [data-theme="light"] .mk-join-tabs{background:#f5ead8;border-color:rgba(166,114,28,.3)}
+    [data-theme="light"] .mk-join-tabs button{color:#4a3525}
+    [data-theme="light"] .mk-join-tabs button[aria-selected="true"]{background:rgba(212,148,36,.22);border-color:rgba(180,120,20,.6);color:#8a5406}
+    [data-theme="light"] .mk-hl-title{color:#23160f}
+    [data-theme="light"] .mk-hl p{color:#4a3525}
 
     @media (prefers-reduced-data: reduce) {
       #snow-canvas { display: none; }
-      .mk-title-glow,
       .mk-home .animate-pulse { animation: none !important; }
     }
 
@@ -451,7 +405,7 @@
     }
   </style>
 
-  <!-- Self-contained Static Utility Styles (matches Joining the Server) -->
+  <!-- Self-contained Static Utility Styles -->
   <style id="tw-static">
     *,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-shadow:0 0 #0000}
     @keyframes pulse{50%{opacity:.5}}
@@ -465,16 +419,16 @@
     .p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
     .px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
     .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
-    .pb-3{padding-bottom:.75rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}
-    .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-10{margin-bottom:2.5rem}
-    .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
+    .pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}
+    .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mb-10{margin-bottom:2.5rem}
+    .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
     .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:.625rem}
-    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-\[320px\]{max-width:320px}
+    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-\[350px\]{max-width:350px}
     .rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
     .font-display{font-family:"Fraunces",Georgia,serif}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-mono{font-family:"JetBrains Mono",monospace}
-    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.uppercase{text-transform:uppercase}.no-underline{text-decoration-line:none}.tracking-wider{letter-spacing:.05em}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.uppercase{text-transform:uppercase}.no-underline{text-decoration-line:none}.tracking-wider{letter-spacing:.05em}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .text-left{text-align:left}.text-center{text-align:center}
-    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
+    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
     .text-white{color:rgb(255 244 226 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}
     .text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-pine{color:rgb(125 191 138 / 1)}.text-lavender{color:rgb(179 158 235 / 1)}
     .bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / .1)}.bg-gold\/15{background-color:rgb(242 184 87 / .15)}.bg-gold\/20{background-color:rgb(242 184 87 / .2)}
@@ -482,7 +436,7 @@
     .bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / .1)}.bg-pine\/15{background-color:rgb(125 191 138 / .15)}.bg-pine\/20{background-color:rgb(125 191 138 / .2)}
     .bg-crimson{background-color:rgb(224 99 107 / 1)}
     .bg-lavender\/15{background-color:rgb(179 158 235 / .15)}
-    .bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-950\/70{background-color:rgb(20 13 10 / .7)}.bg-night-950\/85{background-color:rgb(20 13 10 / .85)}
+    .bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / .9)}.bg-night-950\/70{background-color:rgb(20 13 10 / .7)}.bg-night-950\/85{background-color:rgb(20 13 10 / .85)}
     .border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/15{border-color:rgb(242 184 87 / .15)}.border-gold\/25{border-color:rgb(242 184 87 / .25)}.border-gold\/30{border-color:rgb(242 184 87 / .3)}.border-gold\/35{border-color:rgb(242 184 87 / .35)}.border-gold\/40{border-color:rgb(242 184 87 / .4)}
     .border-ice\/25{border-color:rgb(165 201 217 / .25)}.border-ice\/30{border-color:rgb(165 201 217 / .3)}.border-ice\/35{border-color:rgb(165 201 217 / .35)}
     .border-pine\/30{border-color:rgb(125 191 138 / .3)}.border-pine\/35{border-color:rgb(125 191 138 / .35)}.border-pine\/40{border-color:rgb(125 191 138 / .4)}
@@ -496,24 +450,25 @@
     .translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
     .transition-colors{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
     .transition-\[transform\,opacity\]{transition:transform .3s ease,opacity .3s ease}.duration-300{transition-duration:.3s}
-    .hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / .25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / .3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / .2)}.hover\:bg-pine\/25:hover{background-color:rgb(125 191 138 / .25)}
+    .hover\:bg-gold\/15:hover{background-color:rgb(242 184 87 / .15)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / .25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / .3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / .2)}.hover\:bg-pine\/25:hover{background-color:rgb(125 191 138 / .25)}
     .hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / .6)}.hover\:border-ice:hover{border-color:rgb(165 201 217 / 1)}.hover\:border-pine:hover{border-color:rgb(125 191 138 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}
     .group:hover .group-hover\:opacity-100{opacity:1}.group:hover .group-hover\:translate-x-1{transform:translateX(.25rem)}.transition-transform{transition:transform .2s ease}
     .selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / .3)}
     .selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}
     @media (min-width:640px){
-      .sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}
+      .sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}
       .sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}
+      .sm\:pt-8{padding-top:2rem}
       .sm\:col-span-1{grid-column:span 1 / span 1}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
       .sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}
-      .sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}
+      .sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}
     }
     @media (min-width:768px){
       .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
       .md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}
     }
     @media (min-width:1024px){
-      .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+      .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-\[1\.25fr_1fr\]{grid-template-columns:1.25fr 1fr}
       .lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}
       .lg\:mx-0{margin-left:0;margin-right:0}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}
     }
@@ -562,7 +517,7 @@
       </button>
 
       <!-- Sticky Section Jump Pill Bar -->
-      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
         <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
           <a href="#welcome" data-section="welcome" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🌲 Welcome</a>
           <a href="#explore" data-section="explore" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🧭 Explore</a>
@@ -589,118 +544,162 @@
       </div>
 
       <!-- =================================================================== -->
-      <!-- HERO: MOKOKO GATEHOUSE + LIVE SERVER CONNECTION                     -->
+      <!-- SPLIT EDITORIAL HERO (matches time_tv_weather layout, cardless)     -->
       <!-- =================================================================== -->
-      <section id="welcome" class="scroll-mt-28" aria-label="Welcome to the Mokoko Community">
-        <div class="mk-gate-hero rounded-3xl p-6 sm:p-9 pt-8">
-          <!-- Festive Garland -->
-          <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-            <path fill="none" stroke="#5a4636" stroke-width="2" d="M0 5 Q75 65 150 5 T300 5 T450 5 T600 5 T750 5 T900 5 T1050 5 T1200 5"/>
-            <g>
-              <circle class="bulb" cx="30" cy="27" r="4.5" fill="#e0636b"/><circle class="bulb" cx="75" cy="46" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="120" cy="48" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="180" cy="27" r="4.5" fill="#a5c9d9"/>
-              <circle class="bulb" cx="225" cy="46" r="4.5" fill="#e0636b"/><circle class="bulb" cx="270" cy="48" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="330" cy="27" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="375" cy="46" r="4.5" fill="#a5c9d9"/>
-              <circle class="bulb" cx="420" cy="48" r="4.5" fill="#e0636b"/><circle class="bulb" cx="480" cy="27" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="525" cy="46" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="570" cy="48" r="4.5" fill="#a5c9d9"/>
-              <circle class="bulb" cx="630" cy="27" r="4.5" fill="#e0636b"/><circle class="bulb" cx="675" cy="46" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="720" cy="48" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="780" cy="27" r="4.5" fill="#a5c9d9"/>
-              <circle class="bulb" cx="825" cy="46" r="4.5" fill="#e0636b"/><circle class="bulb" cx="870" cy="48" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="930" cy="27" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="975" cy="46" r="4.5" fill="#a5c9d9"/>
-              <circle class="bulb" cx="1020" cy="48" r="4.5" fill="#e0636b"/><circle class="bulb" cx="1080" cy="27" r="4.5" fill="#f2b857"/>
-              <circle class="bulb" cx="1125" cy="46" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="1170" cy="48" r="4.5" fill="#a5c9d9"/>
-            </g>
-          </svg>
+      <section id="welcome" class="scroll-mt-28 pt-6 sm:pt-8 pb-4" aria-label="Welcome to the Mokoko Community">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <!-- Left Column (7 cols) -->
-            <div class="lg:col-span-7 text-center lg:text-left">
-              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Mokoko! Community</h1>
-              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
-                Welcome home. This is a quieter kind of Minecraft: find your own corner of the world, build at your pace and share the little moments with good people.
-              </p>
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-8 mb-8">
+          <!-- Left Column -->
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Home · Community Wiki</div>
+            <p class="font-display italic text-lg text-gold mb-2">Welcome home — a quieter kind of Minecraft</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Mokoko! Community</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+              Find your own corner of the world, build at your pace and share the little moments with good people at <span class="font-mono text-gold">play.mokoko.org</span>.
+            </p>
 
-              <!-- Live Server Connection Panel -->
-              <aside class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 text-left mb-5" aria-label="Live server status">
-                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gold/15">
-                  <span class="font-display font-bold text-white text-sm sm:text-base">📡 Live Server Status</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-pine/15 border border-pine/35 text-pine font-mono text-[11px] font-bold">v26.3 · Java &amp; Bedrock</span>
-                </div>
+            <!-- Live Server Status & Quick Specs Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+              <a
+                href="https://minecraftservers.org/server/692405"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:border-gold border border-pine/35 text-xs font-semibold text-slate-200 no-underline transition-colors"
+                aria-label="Live players online"
+              >
+                <span id="player-dot" class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse" aria-hidden="true"></span>
+                <span class="font-mono font-bold text-white" data-player-count="ratio" aria-live="polite">--/--</span>
+                <span id="player-sub" class="text-slate-400">Checking…</span>
+                <span class="sr-only" data-server-status data-state="loading">Checking</span>
+              </a>
 
-                <div class="grid grid-cols-1 gap-2.5">
-                  <a href="https://minecraftservers.org/server/692405" target="_blank" rel="noopener noreferrer" class="mk-brass-plaque rounded-xl p-3 block no-underline hover:border-gold transition-colors group" aria-label="Live players online">
-                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                      <span>Players</span>
-                      <span class="text-gold opacity-75 group-hover:opacity-100">Stats ↗</span>
-                    </div>
-                    <div class="flex items-center gap-2 mt-0.5">
-                      <span id="player-dot" class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse" aria-hidden="true"></span>
-                      <span class="font-mono text-sm font-extrabold text-white" data-player-count="ratio" aria-live="polite">--/--</span>
-                      <span class="sr-only" data-server-status data-state="loading">Checking</span>
-                    </div>
-                    <div id="player-sub" class="text-[11px] text-slate-400 mt-0.5 truncate">Checking server…</div>
-                  </a>
+              <button
+                type="button"
+                onclick="copyText('play.mokoko.org', 'Copied play.mokoko.org')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-gold/15 border border-gold/35 text-xs font-semibold text-slate-200 transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span class="font-mono font-bold text-gold">play.mokoko.org</span> Tap to copy
+              </button>
 
-                  </div>
-                <div class="sr-only" data-copy-feedback aria-live="polite"></div>
-              </aside>
-
-              <!-- Hero Action Buttons -->
-              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="getting-started/joining.html">
-                  Join the server
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
-                  Join Discord
-                </a>
-              </div>
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-ice/30 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-ice"></span>
+                <span class="font-mono font-bold text-ice">v26.3</span> Java & Bedrock
+              </span>
             </div>
 
-            <!-- Right Column (5 cols): Pixel Tree Showcase & At-a-Glance Stats -->
-            <div class="lg:col-span-5 flex flex-col items-center justify-center">
-              <div class="w-full max-w-[320px] rounded-2xl bg-night-950/85 border border-gold/25 p-5 text-center shadow-2xl">
-                <div class="mk-join mb-3 text-left" id="join-steps">
-                  <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko"><button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="gameplay/survival.html" data-cta="Survival basics →">Build</button><button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="fishing/" data-cta="Go fishing →" tabindex="-1">Fish</button><button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="tycoon/restaurant-tycoon.html" data-cta="Open shop →" tabindex="-1">Cook</button><button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="rankup/" data-cta="See the ranks →" tabindex="-1">Climb</button></div>
-                  <div class="mk-hl" id="jp-build" role="tabpanel" aria-labelledby="jt-build"><div class="mk-hl-title">🏡 Claim your corner</div><p>Claim land, build at your own pace and make a home that is truly yours.</p></div><div class="mk-hl" id="jp-fish" role="tabpanel" aria-labelledby="jt-fish" hidden><div class="mk-hl-title">🎣 Cast a line</div><p>Sell your catch, collect augments and hunt for the perfect bait.</p></div><div class="mk-hl" id="jp-cook" role="tabpanel" aria-labelledby="jt-cook" hidden><div class="mk-hl-title">🍣 Run a shop</div><p>Open a café, sushi bar or fast-food spot with friends.</p></div><div class="mk-hl" id="jp-climb" role="tabpanel" aria-labelledby="jt-climb" hidden><div class="mk-hl-title">🏆 Climb the ranks</div><p>Fifteen ranks of rewards, from crate keys to an Elytra.</p></div>
-                </div>
-<div class="grid grid-cols-3 gap-2 mb-3" aria-label="Server at a glance">
-                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                    <div class="font-mono text-sm font-extrabold text-gold">8 Aug</div>
-                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400" title="Founded 8 August 2026">Founded</div>
-                  </div>
-                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                    <div class="font-mono text-sm font-extrabold text-pine">26.3</div>
-                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Minecraft</div>
-                  </div>
-                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
-                    <div class="font-mono text-sm font-extrabold text-ice">Java+</div>
-                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Bedrock</div>
-                  </div>
-                </div>
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="getting-started/joining">
+                Join the server
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
+                Join Discord
+              </a>
+            </div>
+            <div class="sr-only" data-copy-feedback aria-live="polite"></div>
+          </div>
 
-                <a id="hl-link" href="gameplay/survival.html" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
+          <!-- Right Column: Interactive Highlights & Server Snapshot -->
+          <div class="mk-showcase-stage">
+            <div class="mk-showcase-aura" aria-hidden="true"></div>
+            <div class="relative z-1 w-full max-w-[350px] mk-glass-card rounded-2xl p-5 text-center">
+              <div class="mk-join mb-3 text-left" id="join-steps">
+                <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko">
+                  <button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="gameplay/survival" data-cta="Survival basics →">Build</button>
+                  <button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="fishing/" data-cta="Go fishing →" tabindex="-1">Fish</button>
+                  <button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="tycoon/restaurant-tycoon" data-cta="Open shop →" tabindex="-1">Cook</button>
+                  <button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="rankup/" data-cta="See the ranks →" tabindex="-1">Climb</button>
+                </div>
+                <div class="mk-hl" id="jp-build" role="tabpanel" aria-labelledby="jt-build">
+                  <div class="mk-hl-title">🏡 Claim your corner</div>
+                  <p>Claim land, build at your own pace and make a home that is truly yours.</p>
+                </div>
+                <div class="mk-hl" id="jp-fish" role="tabpanel" aria-labelledby="jt-fish" hidden>
+                  <div class="mk-hl-title">🎣 Cast a line</div>
+                  <p>Sell your catch, collect augments and hunt for the perfect bait.</p>
+                </div>
+                <div class="mk-hl" id="jp-cook" role="tabpanel" aria-labelledby="jt-cook" hidden>
+                  <div class="mk-hl-title">🍣 Run a shop</div>
+                  <p>Open a café, sushi bar or fast-food spot with friends.</p>
+                </div>
+                <div class="mk-hl" id="jp-climb" role="tabpanel" aria-labelledby="jt-climb" hidden>
+                  <div class="mk-hl-title">🏆 Climb the ranks</div>
+                  <p>Fifteen ranks of rewards, from crate keys to an Elytra.</p>
+                </div>
               </div>
+
+              <div class="grid grid-cols-3 gap-2 mb-3" aria-label="Server at a glance">
+                <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                  <div class="font-mono text-sm font-extrabold text-gold">8 Aug</div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400" title="Founded 8 August 2026">Founded</div>
+                </div>
+                <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                  <div class="font-mono text-sm font-extrabold text-pine">26.3</div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Minecraft</div>
+                </div>
+                <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                  <div class="font-mono text-sm font-extrabold text-ice">Java+</div>
+                  <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Bedrock</div>
+                </div>
+              </div>
+
+              <a id="hl-link" href="gameplay/survival" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 1: EXPLORE THE WIKI                                         -->
       <!-- =================================================================== -->
       <section id="explore" class="scroll-mt-28">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Your next adventure</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🧭 Explore the Wiki</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-gold">Your Next Adventure</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🧭 Explore the Wiki</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">
+            Everything you need to settle in, find your next project and make the server feel like home.
+          </p>
         </div>
-        <p class="text-sm sm:text-base text-slate-300 mb-5 max-w-2xl">
-          Everything you need to settle in, find your next project and make the server feel like home.
-        </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/joining.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/joining">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
@@ -716,7 +715,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="gameplay/survival.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="gameplay/survival">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
@@ -748,7 +747,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="tycoon/restaurant-tycoon.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="tycoon/restaurant-tycoon">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
@@ -757,14 +756,14 @@
                 <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[11px] font-bold text-gold uppercase">Tycoon</span>
               </div>
               <h3 class="font-display text-xl font-bold text-white mb-2">Restaurant Tycoon</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-4">Run a caf&eacute;, sushi bar or fast-food spot with friends.</p>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Run a café, sushi bar or fast-food spot with friends.</p>
             </div>
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">
               Open shop <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="community/ranks.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="community/ranks">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-lavender/15 border border-lavender/35 text-lavender flex items-center justify-center">
@@ -772,7 +771,7 @@
                 </span>
                 <span class="px-2.5 py-0.5 rounded-lg bg-lavender/15 border border-lavender/35 font-mono text-[11px] font-bold text-lavender uppercase">Community</span>
               </div>
-              <h3 class="font-display text-xl font-bold text-white mb-2">Ranks &amp; Perks</h3>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Ranks & Perks</h3>
               <p class="text-sm text-slate-300 leading-relaxed mb-4">See what each rank unlocks and how staff spot helpful players.</p>
             </div>
             <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-lavender">
@@ -780,7 +779,7 @@
             </span>
           </a>
 
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/rules.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="getting-started/rules">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4">
                 <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
@@ -798,14 +797,20 @@
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 2: ABOUT MOKOKO & SERVER DETAILS BOARDING PASS              -->
       <!-- =================================================================== -->
       <section id="about" class="scroll-mt-28">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Getting Started</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🔥 Welcome to Mokoko! Community</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-pine">Getting Started</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🔥 Welcome to Mokoko! Community</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -822,7 +827,7 @@
               <span class="font-mono text-xs font-bold" data-server-status data-state="loading">Checking…</span>
             </div>
 
-            <div class="space-y-2.5 text-sm mb-5">
+            <div class="space-y-2.5 text-sm">
               <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
                 <span class="text-slate-400">Players</span>
                 <span class="font-mono font-bold text-white" data-player-count>Checking…</span>
@@ -831,14 +836,13 @@
                 <span class="text-slate-400">Founded</span>
                 <span class="font-mono font-bold text-white">8 August 2026</span>
               </div>
-              
               <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
                 <span class="text-slate-400">Version</span>
                 <span class="font-mono font-bold text-gold">26.3</span>
               </div>
               <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
                 <span class="text-slate-400">Platform</span>
-                <span class="font-semibold text-white">Java &amp; Bedrock</span>
+                <span class="font-semibold text-white">Java & Bedrock</span>
               </div>
               <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
                 <span class="text-slate-400">Location</span>
@@ -849,44 +853,50 @@
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 3: MOST-READ PAGES                                          -->
       <!-- =================================================================== -->
       <section id="popular" class="scroll-mt-28">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Popular</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⭐ Most-Read Pages</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-ice">Popular Guides</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">⭐ Most-Read Pages</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/joining.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/joining">
             <span class="text-2xl" aria-hidden="true">🚪</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Joining the Server</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">Connect on Java or Bedrock in a minute.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/rules.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="getting-started/rules">
             <span class="text-2xl" aria-hidden="true">📜</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Server Rules</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">How we keep Mokoko friendly and fair.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/claims.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/claims">
             <span class="text-2xl" aria-hidden="true">🗺️</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Land Claims</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">Protect your builds and manage your land.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/enchantments.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="gameplay/enchantments">
             <span class="text-2xl" aria-hidden="true">✨</span>
             <h3 class="font-display text-lg font-bold text-white mb-0">Enchantments</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">What is available and how to get it.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="community/ranks.html">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="community/ranks">
             <span class="text-2xl" aria-hidden="true">⭐</span>
-            <h3 class="font-display text-lg font-bold text-white mb-0">Ranks &amp; Perks</h3>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Ranks & Perks</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">See what each rank unlocks.</p>
             <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
@@ -899,14 +909,20 @@
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 4: JOIN THE DISCORD                                         -->
       <!-- =================================================================== -->
       <section id="community" class="scroll-mt-28">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-lavender/15 border border-lavender/35 text-lavender text-xs font-mono font-bold uppercase tracking-wider">Community</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">💬 Join the Discord</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-lavender">Community</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">💬 Join the Discord</h2>
         </div>
 
         <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-lavender/35" style="background: linear-gradient(105deg, rgba(179,158,235,.13), rgba(34,24,19,.92) 55%);">
@@ -934,7 +950,7 @@
                 <p class="text-xs sm:text-sm text-slate-300 mb-0">Meet kind, like-minded players.</p>
               </div>
               <div class="mk-brass-plaque rounded-2xl p-4">
-                <div class="font-display font-bold text-white text-base mb-1">🛟 Help &amp; support</div>
+                <div class="font-display font-bold text-white text-base mb-1">🛟 Help & support</div>
                 <p class="text-xs sm:text-sm text-slate-300 mb-0">Stuck on a claim or a command? Ask away.</p>
               </div>
               <div class="mk-brass-plaque rounded-2xl p-4">
@@ -942,7 +958,7 @@
                 <p class="text-xs sm:text-sm text-slate-300 mb-0">Be first to hear what is changing.</p>
               </div>
               <div class="mk-brass-plaque rounded-2xl p-4">
-                <div class="font-display font-bold text-white text-base mb-1">🎉 Events &amp; giveaways</div>
+                <div class="font-display font-bold text-white text-base mb-1">🎉 Events & giveaways</div>
                 <p class="text-xs sm:text-sm text-slate-300 mb-0">Giveaways and community nights are announced here.</p>
               </div>
             </div>
@@ -950,21 +966,26 @@
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 5: RANKUP LADDER                                            -->
       <!-- =================================================================== -->
       <section id="rankup" class="scroll-mt-28">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Rankup</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏆 Rank Up as You Play</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-gold">Progression</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🏆 Rank Up as You Play</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-2 mb-0">
+            Meet each rank's requirements and move up at your own pace. Along the way you unlock crate keys, Claim Fly, an Elytra and every chat color across 15 ranks.
+          </p>
         </div>
 
         <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7">
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5 max-w-2xl">
-            Meet each rank's requirements and move up at your own pace. Along the way you unlock crate keys, Claim Fly, an Elytra and every chat color across 15 ranks.
-          </p>
-
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
             <div class="mk-brass-plaque rounded-2xl p-4 text-center">
               <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Start</div>
@@ -1002,21 +1023,27 @@
               Open the Rankup Guide
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="community/ranks.html">
-              Ranks &amp; Perks
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="community/ranks">
+              Ranks & Perks
             </a>
           </div>
         </div>
       </section>
 
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
       <!-- =================================================================== -->
       <!-- SECTION 6: VOTE STRIP                                               -->
       <!-- =================================================================== -->
       <section id="vote" class="scroll-mt-28 mb-10">
-        <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Support</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🗳️ Vote for Mokoko</h2>
-          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        <div class="text-center max-w-2xl mx-auto mb-9">
+          <span class="font-display italic text-lg text-pine">Support the Server</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1.5 mb-0">🗳️ Vote for Mokoko</h2>
         </div>
 
         <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-pine/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5" style="background: linear-gradient(95deg, rgba(125,191,138,.12), rgba(34,24,19,.92) 55%);">
@@ -1036,13 +1063,13 @@
     <div class="home-inner home-pagenav">
       <div class="pagenav">
         <span></span>
-        <a class="pagenav-card next" href="getting-started/joining.html">
+        <a class="pagenav-card next" href="getting-started/joining">
           <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
           <span class="title">Joining the Server</span>
         </a>
       </div>
       <div class="doc-footer">
-        <span>Mokoko! Community Wiki &middot; made by the community</span>
+        <span>Mokoko! Community Wiki · made by the community</span>
         <span>Questions? <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Find us on Discord</a>.</span>
       </div>
     </div>
@@ -1309,9 +1336,9 @@
     const sync = () => {
       const state = st.dataset.state;
       const map = {
-        online:  ["bg-pine", "Server online"],
-        offline: ["bg-crimson", "Server offline"],
-        loading: ["bg-gold animate-pulse", "Checking server…"]
+        online:  ["bg-pine", "online"],
+        offline: ["bg-crimson", "offline"],
+        loading: ["bg-gold animate-pulse", "Checking…"]
       };
       const [cls, text] = map[state] || map.loading;
       dot.className = "inline-block w-2 h-2 rounded-full " + cls;
@@ -1363,28 +1390,23 @@
     });
   })();
 
-  // Keep page content from showing above/behind the floating topbar
+  // Reserve space under the floating topbar (home layout starts content at the very top)
   (function initTopbarFit() {
-    const slot = $("topbarSlot");
-    if (!slot) return;
-    const mask = document.createElement("div");
-    mask.id = "mk-top-mask";
-    mask.setAttribute("aria-hidden", "true");
-    document.body.appendChild(mask);
+    const slot = $("topbarSlot"), home = document.querySelector(".mk-home"), jump = document.querySelector(".mk-jumpbar");
+    if (!slot || !home || !jump) return;
     const fit = () => {
+      if (window.scrollY > 4) return;
       const bar = slot.firstElementChild;
-      if (!bar) return;
+      if (!bar || getComputedStyle(bar).position !== "fixed") return;
       const r = bar.getBoundingClientRect();
-      if (!r.height || r.bottom <= 0) return;
-      document.documentElement.style.setProperty("--mk-jump-top", Math.round(r.bottom + 8) + "px");
-      const bg = getComputedStyle(document.documentElement).backgroundColor;
-      mask.style.height = Math.max(0, Math.round(r.top)) + "px";
-      mask.style.background = bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#140d0a";
+      if (!r.height) return;
+      const cur = parseFloat(home.style.paddingTop) || 0;
+      const top = jump.getBoundingClientRect().top + window.scrollY - cur;
+      home.style.paddingTop = Math.max(0, Math.round(r.bottom + 10 - top)) + "px";
     };
-    new MutationObserver(fit).observe(slot, { childList: true });
-    new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    new MutationObserver(fit).observe(slot, { childList: true, subtree: true });
     window.addEventListener("resize", fit, { passive: true });
-    window.addEventListener("load", () => { fit(); setTimeout(fit, 400); });
+    window.addEventListener("load", () => { fit(); setTimeout(fit, 300); });
     fit();
   })();
 
