@@ -2800,6 +2800,8 @@ main h2.reveal-in::before{ transition: transform .5s cubic-bezier(.22,1,.36,1) .
      but that rule outranks the drawer styles above. Restore a solid mobile
      drawer on the home page so the page content does not show through it. */
   body.home nav.sidebar{
+    display: flex;
+    flex-direction: column;
     padding: 0;
     border-right: 1px solid var(--border-strong);
     border-radius: 0;
