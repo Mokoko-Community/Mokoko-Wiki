@@ -218,29 +218,29 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 60% 58% at 84% 50%, rgba(242, 184, 87, .17), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(165, 201, 217, .14), transparent 65%),
-        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
-      border: 1px solid rgba(242, 184, 87, .28);
-      outline: 1px dashed rgba(242, 184, 87, .18);
+        radial-gradient(ellipse 60% 58% at 84% 50%, var(--glow-1), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, var(--glow-3), transparent 65%),
+        linear-gradient(180deg, var(--surface-3), var(--bg-alt));
+      border: 1px solid var(--border-strong);
+      outline: 1px dashed var(--border);
       outline-offset: -8px;
-      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+      box-shadow: 0 24px 50px -20px var(--shadow-lg), inset 0 1px 0 var(--border-strong);
     }
 
     .mk-title-glow {
-      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 38%, #a5c9d9 72%, #7dbf8a 100%);
+      background: linear-gradient(100deg, var(--accent-2) 0%, var(--accent) 38%, var(--ice) 72%, var(--pine) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
       display: inline-block;
       padding-bottom: 0.06em;
-      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .42)) drop-shadow(0 0 28px rgba(165, 201, 217, .24));
+      filter: drop-shadow(0 0 14px var(--glow-1)) drop-shadow(0 0 28px var(--glow-3));
       animation: mkTitlePulse 6s ease-in-out infinite;
     }
     @keyframes mkTitlePulse {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .32)) drop-shadow(0 0 24px rgba(165, 201, 217, .18)); }
-      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .58)) drop-shadow(0 0 36px rgba(165, 201, 217, .34)); }
+      0%, 100% { filter: drop-shadow(0 0 10px var(--glow-1)) drop-shadow(0 0 24px var(--glow-3)); }
+      50% { filter: drop-shadow(0 0 18px var(--glow-1)) drop-shadow(0 0 36px var(--glow-3)); }
     }
 
     /* Animated Brass Balance Scale */
@@ -345,7 +345,7 @@
       /* title glow: static (no glow filter, no infinite filter animation) */
       .mk-title-glow { filter: none; animation: none; }
       .mk-glass-card, .mk-market-hero {
-        box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 236, 200, .07);
+        box-shadow: 0 8px 18px -10px var(--shadow), inset 0 1px 0 var(--border-strong);
       }
       /* keep the gold top accent on hover-cards */
       .mk-glass-hover {
@@ -498,26 +498,26 @@
             <div class="lg:col-span-5 flex flex-col items-center justify-center">
               <div class="w-full max-w-[300px] rounded-2xl bg-night-950/85 border border-gold/25 p-4 text-center shadow-2xl">
                 <svg viewBox="0 0 180 144" class="w-full h-36 mx-auto" aria-hidden="true">
-                  <!-- Wooden Base & Brass Pillar -->
-                  <rect x="52" y="122" width="76" height="10" rx="4" fill="#6b4a32" stroke="#3d2819" stroke-width="1.5"/>
-                  <rect x="87" y="34" width="6" height="88" rx="2" fill="#f2b857"/>
-                  <circle cx="90" cy="30" r="6" fill="#ffe196" stroke="#b8861f" stroke-width="1.5"/>
+                  <!-- Theme-aware base and pillar -->
+                  <rect x="52" y="122" width="76" height="10" rx="4" fill="var(--surface-3)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                  <rect x="87" y="34" width="6" height="88" rx="2" fill="var(--accent)"/>
+                  <circle cx="90" cy="30" r="6" fill="var(--accent-2)" stroke="var(--accent)" stroke-width="1.5"/>
 
                   <!-- Tilting Balance Beam -->
                   <g id="hero-scale-beam" class="mk-scale-beam">
-                    <rect x="30" y="42" width="120" height="4.5" rx="2" fill="#f2b857"/>
-                    <circle cx="90" cy="44" r="4.5" fill="#fff4e2" stroke="#b8861f" stroke-width="1.5"/>
+                    <rect x="30" y="42" width="120" height="4.5" rx="2" fill="var(--accent)"/>
+                    <circle cx="90" cy="44" r="4.5" fill="var(--accent-2)" stroke="var(--accent)" stroke-width="1.5"/>
 
                     <!-- Left Pan (Fish) -->
-                    <line x1="38" y1="46" x2="26" y2="82" stroke="#bfae97" stroke-width="1.2"/>
-                    <line x1="38" y1="46" x2="50" y2="82" stroke="#bfae97" stroke-width="1.2"/>
-                    <path d="M22 82 Q38 92 54 82 Z" fill="#f2b857" stroke="#b8861f" stroke-width="1.2"/>
+                    <line x1="38" y1="46" x2="26" y2="82" stroke="var(--muted)" stroke-width="1.2"/>
+                    <line x1="38" y1="46" x2="50" y2="82" stroke="var(--muted)" stroke-width="1.2"/>
+                    <path d="M22 82 Q38 92 54 82 Z" fill="var(--accent-soft-2)" stroke="var(--accent)" stroke-width="1.2"/>
                     <text x="38" y="79" text-anchor="middle" font-size="14">🐟</text>
 
                     <!-- Right Pan (Coins / Entropy) -->
-                    <line x1="142" y1="46" x2="130" y2="82" stroke="#bfae97" stroke-width="1.2"/>
-                    <line x1="142" y1="46" x2="154" y2="82" stroke="#bfae97" stroke-width="1.2"/>
-                    <path d="M126 82 Q142 92 158 82 Z" fill="#f2b857" stroke="#b8861f" stroke-width="1.2"/>
+                    <line x1="142" y1="46" x2="130" y2="82" stroke="var(--muted)" stroke-width="1.2"/>
+                    <line x1="142" y1="46" x2="154" y2="82" stroke="var(--muted)" stroke-width="1.2"/>
+                    <path d="M126 82 Q142 92 158 82 Z" fill="var(--accent-soft-2)" stroke="var(--accent)" stroke-width="1.2"/>
                     <text id="hero-pan-right" x="142" y="79" text-anchor="middle" font-size="14">🪙</text>
                   </g>
                 </svg>
