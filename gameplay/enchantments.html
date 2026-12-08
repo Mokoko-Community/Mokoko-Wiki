@@ -34,32 +34,6 @@
   <script src="../assets/shell.js" defer></script>
   <script src="../assets/app.js" defer></script>
 
-  <!-- Tailwind CSS (preflight disabled so ../assets/style.css shell/topbar/sidebar remain intact) -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            night: { 950: '#140d0a', 900: '#1d1310', 850: '#261a15', 800: '#33241c' },
-            gold: '#f2b857',
-            crimson: '#e0636b',
-            pine: '#7dbf8a',
-            ice: '#a5c9d9',
-            white: '#fff4e2',
-            slate: { 200: '#f0e3d0', 300: '#e2d2bb', 400: '#bfae97', 500: '#9a8a76' },
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
     /* =========================================================
        MOKOKO ENCHANTMENTS — COCOA & CANDLELIGHT UI
@@ -79,23 +53,28 @@
       scroll-padding-top: 136px;
     }
 
-    body {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
       background-image:
         radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
         radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
         radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
         radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
-      background-attachment: fixed;
     }
-    [data-theme="light"] body {
-      background-image: none;
+    [data-theme="light"] body::before {
+      display: none;
     }
 
     #snow-canvas {
       position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
       pointer-events: none;
       z-index: 1;
     }
@@ -123,6 +102,14 @@
 
     .mk-enchants button {
       cursor: pointer;
+    }
+
+    .mk-enchants a,
+    .mk-enchants button,
+    dialog.mk-dialog button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .mk-enchants h1,
@@ -522,13 +509,101 @@
       .mk-garland { opacity: .65; }
     }
 
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar {
+        background: rgba(251, 245, 235, 0.98);
+      }
+      .mk-title-glow {
+        filter: none;
+        animation: none;
+      }
+      .mk-cat-aura {
+        display: none;
+      }
+      .mk-cat {
+        filter: none;
+        animation: none;
+      }
+      .mk-enchants .mk-glass-card {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07);
+      }
+      .mk-enchants .mk-glass-hover {
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-enchants .mk-glass-hover:hover,
+      .mk-enc-card:hover {
+        transform: none;
+        border-color: rgba(242, 184, 87, .18);
+        box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 8px 16px -12px rgba(0, 0, 0, .6);
+      }
+      .mk-brass-plaque {
+        box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55);
+      }
+      [data-theme="light"] .mk-enchants .mk-glass-card,
+      [data-theme="light"] .mk-enchants .mk-glass-hover {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, 0.14);
+      }
+      .mk-sheen-card::before {
+        display: none !important;
+      }
+      .mk-bulb,
+      .mk-tail,
+      .mk-z,
+      .mk-tome-float {
+        animation: none;
+      }
+      .mk-enchants .nav-link.active {
+        box-shadow: none !important;
+      }
+      .mk-enchants .nav-link.active::after {
+        box-shadow: none;
+      }
+      .mk-enchants .nav-link,
+      #srch,
+      #snow-toggle,
+      #set-btn,
+      #hero-favs-pill,
+      #cst,
+      #chips button,
+      #sub button,
+      #clear-filters,
+      #grid-more-btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #set-btn {
+        min-width: 40px;
+        justify-content: center;
+      }
+    }
+
     @media (pointer: coarse) { .kb-hint { display: none !important; } }
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-bulb,
+      .mk-title-glow,
+      .mk-cat-aura,
+      .mk-cat,
+      .mk-tail,
+      .mk-z,
+      .mk-tome-float {
+        animation: none !important;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       .mk-sheen-card::before { display: none !important; }
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.border{border-width:1px}.p-1{padding:0.25rem}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.transition-\[transform\,opacity\]{transition-property:transform,opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}.border-t{border-top-width:1px}.duration-300{transition-duration:300ms}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-4{padding-bottom:1rem}.pl-4{padding-left:1rem}.pr-12{padding-right:3rem}.pt-1{padding-top:0.25rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.absolute{position:absolute}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.bg-\[\#69c8cf\]\/15{background-color:rgb(105 200 207 / 0.15)}.bg-\[\#7dbf8a\]\/15{background-color:rgb(125 191 138 / 0.15)}.bg-\[\#b39eeb\]\/15{background-color:rgb(179 158 235 / 0.15)}.bg-\[\#e388b0\]\/15{background-color:rgb(227 136 176 / 0.15)}.bg-\[\#e86d6d\]\/15{background-color:rgb(232 109 109 / 0.15)}.bg-\[\#f2b857\]\/15{background-color:rgb(242 184 87 / 0.15)}.bg-crimson\/20{background-color:rgb(224 99 107 / 0.2)}.bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / 0.1)}.bg-gold\/15{background-color:rgb(242 184 87 / 0.15)}.bg-gold\/20{background-color:rgb(242 184 87 / 0.2)}.bg-ice{background-color:rgb(165 201 217 / 1)}.bg-ice\/10{background-color:rgb(165 201 217 / 0.1)}.bg-ice\/15{background-color:rgb(165 201 217 / 0.15)}.bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / 0.9)}.bg-night-950{background-color:rgb(20 13 10 / 1)}.bg-night-950\/70{background-color:rgb(20 13 10 / 0.7)}.bg-night-950\/80{background-color:rgb(20 13 10 / 0.8)}.bg-night-950\/85{background-color:rgb(20 13 10 / 0.85)}.bg-night-950\/90{background-color:rgb(20 13 10 / 0.9)}.bg-pine\/20{background-color:rgb(125 191 138 / 0.2)}.bg-white\/5{background-color:rgb(255 244 226 / 0.05)}.border-\[\#69c8cf\]\/35{border-color:rgb(105 200 207 / 0.35)}.border-\[\#7dbf8a\]\/35{border-color:rgb(125 191 138 / 0.35)}.border-\[\#b39eeb\]\/35{border-color:rgb(179 158 235 / 0.35)}.border-\[\#e388b0\]\/35{border-color:rgb(227 136 176 / 0.35)}.border-\[\#e86d6d\]\/35{border-color:rgb(232 109 109 / 0.35)}.border-\[\#f2b857\]\/35{border-color:rgb(242 184 87 / 0.35)}.border-crimson{border-color:rgb(224 99 107 / 1)}.border-crimson\/35{border-color:rgb(224 99 107 / 0.35)}.border-dashed{border-style:dashed}.border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/10{border-color:rgb(242 184 87 / 0.1)}.border-gold\/15{border-color:rgb(242 184 87 / 0.15)}.border-gold\/20{border-color:rgb(242 184 87 / 0.2)}.border-gold\/25{border-color:rgb(242 184 87 / 0.25)}.border-gold\/30{border-color:rgb(242 184 87 / 0.3)}.border-gold\/35{border-color:rgb(242 184 87 / 0.35)}.border-gold\/40{border-color:rgb(242 184 87 / 0.4)}.border-ice\/25{border-color:rgb(165 201 217 / 0.25)}.border-ice\/30{border-color:rgb(165 201 217 / 0.3)}.border-pine{border-color:rgb(125 191 138 / 1)}.border-pine\/40{border-color:rgb(125 191 138 / 0.4)}.bottom-6{bottom:1.5rem}.break-words{overflow-wrap:break-word}.col-span-full{grid-column:1 / -1}.cursor-pointer{cursor:pointer}.fixed{position:fixed}.flex{display:flex}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.font-bold{font-weight:700}.font-display{font-family:"Fraunces",Georgia,serif}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-mono{font-family:"JetBrains Mono",monospace}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-semibold{font-weight:600}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.grid{display:grid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.hidden{display:none}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.italic{font-style:italic}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.leading-\[1\.08\]{line-height:1.08}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.left-1\/2{left:50%}.m-0{margin:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-xl{max-width:36rem}.mb-0{margin-bottom:0px}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.ml-auto{margin-left:auto}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.opacity-0{opacity:0}.overflow-x-auto{overflow-x:auto}.placeholder-slate-400::placeholder{color:rgb(191 174 151 / 1)}.pointer-events-none{pointer-events:none}.relative{position:relative}.right-0{right:0px}.right-2\.5{right:0.625rem}.right-3\.5{right:0.875rem}.right-6{right:1.5rem}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shrink-0{flex-shrink:0}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[\#69c8cf\]{color:rgb(105 200 207 / 1)}.text-\[\#7dbf8a\]{color:rgb(125 191 138 / 1)}.text-\[\#b39eeb\]{color:rgb(179 158 235 / 1)}.text-\[\#e388b0\]{color:rgb(227 136 176 / 1)}.text-\[\#e86d6d\]{color:rgb(232 109 109 / 1)}.text-\[\#f2b857\]{color:rgb(242 184 87 / 1)}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-center{text-align:center}.text-crimson{color:rgb(224 99 107 / 1)}.text-gold{color:rgb(242 184 87 / 1)}.text-gold\/80{color:rgb(242 184 87 / 0.8)}.text-ice{color:rgb(165 201 217 / 1)}.text-ice\/70{color:rgb(165 201 217 / 0.7)}.text-left{text-align:left}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-pine{color:rgb(125 191 138 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-white{color:rgb(255 244 226 / 1)}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.top-1\/2{top:50%}.tracking-wider{letter-spacing:0.05em}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.uppercase{text-transform:uppercase}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.whitespace-nowrap{white-space:nowrap}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.focus\:border-gold:focus{border-color:rgb(242 184 87 / 1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.hover\:bg-crimson\/15:hover{background-color:rgb(224 99 107 / 0.15)}.hover\:bg-gold:hover{background-color:rgb(242 184 87 / 1)}.hover\:bg-gold\/15:hover{background-color:rgb(242 184 87 / 0.15)}.hover\:bg-gold\/20:hover{background-color:rgb(242 184 87 / 0.2)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / 0.25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / 0.3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / 0.2)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / 0.15)}.hover\:bg-white\/10:hover{background-color:rgb(255 244 226 / 0.1)}.hover\:border-crimson:hover{border-color:rgb(224 99 107 / 1)}.hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/50:hover{border-color:rgb(242 184 87 / 0.5)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / 0.6)}.hover\:border-ice\/40:hover{border-color:rgb(165 201 217 / 0.4)}.hover\:text-gold:hover{color:rgb(242 184 87 / 1)}.hover\:text-night-950:hover{color:rgb(20 13 10 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}.selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / 0.3)}.selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}@media (min-width:640px){.sm\:p-4{padding:1rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:inline{display:inline}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:inline{display:inline}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:grid-cols-\[1\.25fr_1fr\]{grid-template-columns:1.25fr 1fr}.lg\:justify-start{justify-content:flex-start}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-left{text-align:left}}</style>
 </head>
 <body>
 
@@ -549,7 +624,7 @@
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- Centered Floating Glass Toast -->
-      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
         <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
           <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -562,7 +637,7 @@
       <button
         id="btt"
         type="button"
-        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
         aria-label="Back to top"
         title="Back to top"
       >
@@ -585,7 +660,7 @@
           <button
             id="srch"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gold/10 hover:bg-gold/20 border border-gold/25 text-gold text-xs font-semibold transition-colors"
             title="Search enchantments (press /)"
             aria-label="Search enchantments"
           >
@@ -598,7 +673,7 @@
           <button
             id="snow-toggle"
             type="button"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-all"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
             title="Toggle Snowfall"
             aria-pressed="true"
           >
@@ -611,7 +686,7 @@
             <button
               id="set-btn"
               type="button"
-              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-all"
+              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-colors"
               title="Settings"
               aria-label="Settings"
               aria-haspopup="true"
@@ -784,7 +859,7 @@
             <button
               id="cst"
               type="button"
-              class="relative z-10 mt-3 px-4 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-all"
+              class="relative z-10 mt-3 px-4 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-gold text-xs font-semibold transition-colors"
               title="Change the cat's costume"
               aria-label="Change the cat's costume"
             >
@@ -854,7 +929,7 @@
               aria-label="Clear search"
               title="Clear search"
               hidden
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-all"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-gold/15 border border-gold/35 text-gold hover:bg-gold hover:text-night-950 text-xs font-bold flex items-center justify-center transition-colors"
             >✕</button>
           </div>
 
@@ -873,7 +948,7 @@
                 type="button"
                 id="clear-filters"
                 hidden
-                class="px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all"
+                class="px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors"
               >
                 ✕ Clear filters
               </button>
@@ -911,7 +986,7 @@
           <button
             type="button"
             id="grid-more-btn"
-            class="px-5 py-2.5 rounded-2xl mk-glass-card mk-no-stitch hover:border-gold/60 bg-gold/15 hover:bg-gold/25 border-gold/40 text-gold text-xs sm:text-sm font-semibold shadow-lg transition-all inline-flex items-center gap-2.5"
+            class="px-5 py-2.5 rounded-2xl mk-glass-card mk-no-stitch hover:border-gold/60 bg-gold/15 hover:bg-gold/25 border-gold/40 text-gold text-xs sm:text-sm font-semibold shadow-lg transition-colors inline-flex items-center gap-2.5"
           ></button>
           <span id="grid-more-hint" class="text-[11px] font-mono text-slate-400"></span>
         </div>
@@ -997,7 +1072,7 @@
         <span id="dt" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold border mb-2"></span>
         <h3 id="dn" class="font-display text-2xl font-extrabold text-white leading-tight m-0"></h3>
       </div>
-      <button id="dx" type="button" class="px-3 py-1.5 rounded-xl bg-night-950/90 border border-gold/25 text-xs font-semibold text-slate-200 hover:border-gold hover:text-gold transition-all shrink-0">✕ Close</button>
+      <button id="dx" type="button" class="px-3 py-1.5 rounded-xl bg-night-950/90 border border-gold/25 text-xs font-semibold text-slate-200 hover:border-gold hover:text-gold transition-colors shrink-0">✕ Close</button>
     </div>
 
     <p id="dd" class="text-sm text-slate-300 leading-relaxed my-3"></p>
@@ -1016,8 +1091,8 @@
     <div id="df" class="rounded-xl bg-night-950/90 border border-gold/15 px-3.5 py-2.5 font-mono text-xs text-slate-200 break-words mb-4"></div>
 
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <button id="dlg-fav" type="button" class="px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-all">❤ Favorite</button>
-      <button id="cp" type="button" class="px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold text-xs font-bold transition-all">📋 Copy Enchantment</button>
+      <button id="dlg-fav" type="button" class="px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-colors">❤ Favorite</button>
+      <button id="cp" type="button" class="px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold text-gold text-xs font-bold transition-colors">📋 Copy Enchantment</button>
     </div>
   </div>
 </dialog>
@@ -1313,14 +1388,16 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     }
   }
 
-  document.addEventListener("mousemove", e => {
-    if (document.documentElement.classList.contains("calm")) return;
-    const card = e.target.closest(".mk-sheen-card");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
-    card.style.setProperty("--my", (e.clientY - r.top) + "px");
-  }, { passive: true });
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
 
   // =========================================================================
   // 3. RARITY TIERS OVERVIEW STRIP
@@ -1336,7 +1413,7 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
           type="button"
           data-tier-pick="${tm.key}"
           aria-pressed="${isSelected}"
-          class="mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-3.5 text-left flex flex-col justify-between transition-all ${isSelected ? "ring-2 ring-gold border-gold" : ""}"
+          class="mk-glass-card mk-no-stitch mk-glass-hover mk-sheen-card rounded-2xl p-3.5 text-left flex flex-col justify-between transition-colors ${isSelected ? "ring-2 ring-gold border-gold" : ""}"
           style="border-color: color-mix(in srgb, ${tm.color} 38%, rgba(242,184,87,.18));"
         >
           <div class="flex items-center justify-between gap-2 mb-2">
@@ -1376,8 +1453,8 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     const el = $("sub");
     if (l.length > 1) {
       el.hidden = false;
-      el.innerHTML = `<button type="button" data-s="" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${!sub ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">All ${cur}</button>` +
-        l.map(v => `<button type="button" data-s="${v[0]}" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-all ${sub === v[0] ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${v[0]}</button>`).join("");
+      el.innerHTML = `<button type="button" data-s="" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-colors ${!sub ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">All ${cur}</button>` +
+        l.map(v => `<button type="button" data-s="${v[0]}" class="px-3 py-1 rounded-xl text-xs font-semibold border transition-colors ${sub === v[0] ? "bg-pine/20 border-pine text-pine" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${v[0]}</button>`).join("");
     } else {
       el.hidden = true;
       el.innerHTML = "";
@@ -1387,9 +1464,9 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
   function buildChips() {
     $("chips").innerHTML = Object.keys(F).map(k => {
       const active = cur === k;
-      return `<button type="button" data-k="${k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${CAT_ICONS[k]} ${k}</button>`;
+      return `<button type="button" data-k="${k}" aria-pressed="${active}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${active ? "bg-gold/20 border-gold text-gold" : "bg-night-950/70 border-gold/15 text-slate-300 hover:border-ice/40 hover:text-white"}">${CAT_ICONS[k]} ${k}</button>`;
     }).join("") +
-    `<button type="button" data-k="Favs" aria-pressed="${cur === "Favs"}" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${cur === "Favs" ? "bg-crimson/20 border-crimson text-crimson" : "bg-night-950/70 border-crimson/30 border-dashed text-slate-200 hover:border-crimson hover:text-crimson"}">❤ Favorites <span class="font-mono ml-1 px-1.5 py-0.2 rounded bg-night-900/90 text-[11px]" id="chip-fav-count">${favs.length}</span></button>`;
+    `<button type="button" data-k="Favs" aria-pressed="${cur === "Favs"}" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${cur === "Favs" ? "bg-crimson/20 border-crimson text-crimson" : "bg-night-950/70 border-crimson/30 border-dashed text-slate-200 hover:border-crimson hover:text-crimson"}">❤ Favorites <span class="font-mono ml-1 px-1.5 py-0.2 rounded bg-night-900/90 text-[11px]" id="chip-fav-count">${favs.length}</span></button>`;
   }
 
   function updateURL() {
@@ -1460,7 +1537,7 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
           <div class="text-4xl mb-2">🔮</div>
           <h3 class="font-display font-bold text-white text-xl mb-1">No spells found...</h3>
           <p class="text-sm text-slate-400 mb-4">${cur === "Favs" && !favs.length ? "You haven't saved any favorite enchantments yet. Tap the ❤ on any card!" : "Try searching for a different enchantment or clearing your filters."}</p>
-          <button type="button" id="rst-btn" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-all">🔄 Reset All Filters</button>
+          <button type="button" id="rst-btn" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Reset All Filters</button>
         </div>
       `;
       const rb = $("rst-btn");
@@ -1532,7 +1609,7 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
           <!-- Clickable Gear Tags -->
           <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-gold/10">
             ${e.a.split(/, | and /).map(tag => `
-              <button type="button" data-gear-tag="${esc(tag)}" class="px-2.5 py-0.5 rounded-lg bg-night-950/80 hover:bg-gold/15 border border-gold/20 hover:border-gold/50 text-[11px] font-semibold text-slate-200 hover:text-gold transition-all" title="Filter by ${esc(tag)}">
+              <button type="button" data-gear-tag="${esc(tag)}" class="px-2.5 py-0.5 rounded-lg bg-night-950/80 hover:bg-gold/15 border border-gold/20 hover:border-gold/50 text-[11px] font-semibold text-slate-200 hover:text-gold transition-colors" title="Filter by ${esc(tag)}">
                 ${esc(tag)}
               </button>
             `).join("")}
@@ -1615,8 +1692,8 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     const btn = $("dlg-fav");
     btn.textContent = isF ? "❤ Saved in Favorites" : "🤍 Add to Favorites";
     btn.className = isF
-      ? "px-3.5 py-2 rounded-xl bg-crimson/20 border border-crimson text-crimson text-xs font-semibold transition-all"
-      : "px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-all";
+      ? "px-3.5 py-2 rounded-xl bg-crimson/20 border border-crimson text-crimson text-xs font-semibold transition-colors"
+      : "px-3.5 py-2 rounded-xl bg-night-950/80 border border-crimson/35 text-xs font-semibold text-slate-200 hover:border-crimson transition-colors";
   }
 
   function openD(x) {
@@ -1909,7 +1986,7 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
       if (!out) {
         out = acx.createGain(); out.gain.value = .48;
         const lp = acx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420; lp.Q.value = .35;
-        const dl = acx.createDelay(), fb = acx.createGain(), wt = acx.createGain();
+        const dl = acx.createDelay(), fb = acx.createGain(), wt = ac.createGain();
         dl.delayTime.value = .3; fb.gain.value = .24; wt.gain.value = .2;
         out.connect(lp); lp.connect(acx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wt); wt.connect(acx.destination);
       }
@@ -1963,16 +2040,28 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
   // =========================================================================
   // 7. SNOWFALL, CALM MODE, SETTINGS POPOVER, KEYBOARD & SCROLL-SPY
   // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
   const snowCanvas = $("snow-canvas");
   const snowCtx = snowCanvas.getContext("2d");
   let flakes = [];
   let snowAnimId = null;
   let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
 
-  function resizeSnow() {
-    snowCanvas.width = window.innerWidth;
-    snowCanvas.height = window.innerHeight;
-    const count = Math.min(48, Math.floor(window.innerWidth / 28));
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * snowCanvas.width,
       y: Math.random() * snowCanvas.height,
@@ -1984,7 +2073,10 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
   }
 
   function animateSnow() {
-    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
     snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     for (let i = 0; i < flakes.length; i++) {
       const f = flakes[i];
@@ -2006,17 +2098,32 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     $("snow-toggle").setAttribute("aria-pressed", String(on));
     $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
     if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
       snowCanvas.style.display = "block";
       cancelAnimationFrame(snowAnimId);
-      animateSnow();
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
     } else {
       cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
       snowCanvas.style.display = "none";
     }
   }
   $("snow-toggle").onclick = () => setSnow(!snowEnabled);
-  window.addEventListener("resize", resizeSnow);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
 
   // Calm Mode
   const calmBtn = $("calm");
@@ -2027,9 +2134,11 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
     if (on) {
       cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
     } else if (snowEnabled) {
+      if (!flakes.length) resizeSnow(true);
       snowCanvas.style.display = "block";
-      animateSnow();
+      if (!document.hidden && !snowAnimId) animateSnow();
     }
   }
   try {
@@ -2085,17 +2194,20 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     }
   });
 
-  // Back to Top
+  // Back to Top (boolean-gated so DOM is only touched on state flip)
   const btt = $("btt");
+  let bttShown = false;
   window.addEventListener("scroll", () => {
     const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
     btt.classList.toggle("opacity-0", !show);
     btt.classList.toggle("translate-y-6", !show);
     btt.classList.toggle("pointer-events-none", !show);
   }, { passive: true });
   btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  // Jump Bar Scroll-Spy
+  // Jump Bar Scroll-Spy (IntersectionObserver: 1px band at 175px + footer observer)
   function initScrollSpy() {
     const navContainer = $("desktop-nav");
     const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
@@ -2103,12 +2215,19 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
     const sections = sectionIds.map(id => $(id)).filter(Boolean);
     if (!sections.length) return;
 
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
     let spyLocked = false;
-    let minLockTimer = null;
-    let settleTimer = null;
-    let spyRaf = 0;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
 
     const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
       desktopLinks.forEach(link => {
         const isMatch = link.getAttribute("href") === href;
         link.classList.toggle("active", isMatch);
@@ -2124,68 +2243,77 @@ Zombie Decoy|Spawns a horde of Zombies to distract attackers when you get hit.|1
       });
     };
 
-    const updateScrollSpy = () => {
+    const syncActive = () => {
       if (spyLocked) return;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom) {
-        setActiveHref("#" + sections[sections.length - 1].id);
-        return;
-      }
-      let currentId = null;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= 175) {
-          currentId = sec.id;
-        }
-      }
-      setActiveHref(currentId ? "#" + currentId : null);
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
     };
 
-    const scheduleUnlock = () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        spyLocked = false;
-        updateScrollSpy();
-      }, 250);
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
     };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
 
     desktopLinks.forEach(link => {
       link.addEventListener("click", () => {
-        setActiveHref(link.getAttribute("href"));
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
         spyLocked = true;
-        clearTimeout(minLockTimer);
-        clearTimeout(settleTimer);
-        minLockTimer = setTimeout(scheduleUnlock, 700);
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
       });
     });
 
-    window.addEventListener("scroll", () => {
-      if (spyLocked) {
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
-          spyLocked = false;
-          updateScrollSpy();
-        }, 250);
-        return;
-      }
-      if (spyRaf) return;
-      spyRaf = requestAnimationFrame(() => {
-        spyRaf = 0;
-        updateScrollSpy();
-      });
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
     }, { passive: true });
 
-    window.addEventListener("resize", updateScrollSpy);
-    updateScrollSpy();
+    buildSectionObserver();
+    setActiveHref(null);
   }
 
   // Boot
   function initEnchantsPage() {
     render();
     initScrollSpy();
-    resizeSnow();
+    resizeSnow(true);
     updateCalmUI();
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
       setSnow(false);
     } else if (!document.documentElement.classList.contains("calm")) {
       animateSnow();
