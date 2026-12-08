@@ -1,46 +1,520 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Mokoko! Community Wiki</title>
-<meta name="description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mokoko! Community Wiki">
-<meta property="og:title" content="Mokoko! Community Wiki">
-<meta property="og:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
-<meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<meta property="og:image:type" content="image/gif">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="540">
-<meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mokoko! Community Wiki">
-<meta name="twitter:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
-<meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<meta property="og:url" content="https://mokoko-community.github.io/Mokoko-Wiki/">
-<link rel="canonical" href="https://playmokoko.pages.dev/">
-<link rel="icon" href="logo.gif?v=2" type="image/gif">
-<link rel="manifest" href="assets/manifest.json">
-<link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/style.css">
-<link rel="preload" href="assets/shell.js" as="script">
-<link rel="preload" href="assets/app.js" as="script">
-<script src="assets/shell.js" defer></script>
-<script src="assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Mokoko! Community Wiki</title>
+  <meta name="description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Mokoko! Community Wiki">
+  <meta property="og:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Welcome to Mokoko Community — a quieter kind of Minecraft. Find guides, meet the community and join at play.mokoko.org.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:url" content="https://mokoko-community.github.io/Mokoko-Wiki/">
+  <link rel="canonical" href="https://playmokoko.pages.dev/">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="assets/manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preload" href="assets/shell.js" as="script">
+  <link rel="preload" href="assets/app.js" as="script">
+  <script src="assets/shell.js" defer></script>
+  <script src="assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO HOME — COCOA & CANDLELIGHT THEME
+       Matches the Joining the Server glass, brass plaque,
+       snowfall, and sticky jump-bar architecture under .mk-home.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 72% 42% at 50% -6%, rgba(242, 184, 87, .17), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 8% 95%, rgba(179, 158, 235, .13), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 92% 95%, rgba(125, 191, 138, .12), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-home,
+    .mk-home *,
+    .mk-home *::before,
+    .mk-home *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-home button,
+    .mk-home input,
+    .mk-home select {
+      font-family: inherit;
+    }
+
+    .mk-home button {
+      cursor: pointer;
+    }
+
+    .mk-home a,
+    .mk-home button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-home h1,
+    .mk-home h2,
+    .mk-home h3,
+    .mk-home .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-home h1,
+    .mk-home h2,
+    .mk-home h3,
+    .mk-home p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-home .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-home .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-home .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-home .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Surfaces */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 24px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Hero Gatehouse Surface */
+    .mk-gate-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 55% 60% at 82% 50%, rgba(179, 158, 235, .16), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 15% 0%, rgba(242, 184, 87, .15), transparent 65%),
+        linear-gradient(180deg, rgba(44, 30, 23, .92), rgba(26, 17, 14, .95));
+      border: 1px solid rgba(242, 184, 87, .28);
+      outline: 1px dashed rgba(242, 184, 87, .18);
+      outline-offset: -8px;
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .10);
+    }
+
+    .mk-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      opacity: .9;
+    }
+    .mk-garland .bulb {
+      filter: drop-shadow(0 0 5px currentColor);
+    }
+
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 25%, #b39eeb 50%, #7dbf8a 75%, #fff4e2 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(242, 184, 87, .5)) drop-shadow(0 0 32px rgba(179, 158, 235, .32));
+      animation: mkTitlePulse 6s ease-in-out infinite, mkTitleShimmer 10s linear infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .38)) drop-shadow(0 0 26px rgba(179, 158, 235, .2)); }
+      50% { filter: drop-shadow(0 0 20px rgba(242, 184, 87, .7)) drop-shadow(0 0 44px rgba(179, 158, 235, .42)); }
+    }
+    @keyframes mkTitleShimmer {
+      from { background-position: 0% 50%; }
+      to { background-position: 200% 50%; }
+    }
+
+    /* Pixel Christmas Tree Showcase */
+    .mk-tree-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 184px;
+    }
+    .mk-tree-img {
+      width: 152px;
+      height: auto;
+      position: relative;
+      z-index: 1;
+      image-rendering: pixelated;
+      transition: transform .35s ease;
+    }
+    .mk-tree-stage:hover .mk-tree-img {
+      transform: scale(1.04);
+    }
+    .mk-tree-glow {
+      position: absolute;
+      width: 160px;
+      height: auto;
+      opacity: .42;
+      filter: blur(18px) saturate(1.4);
+      pointer-events: none;
+    }
+
+    /* Perforated Ticket Stub Divider */
+    .mk-ticket-divider {
+      position: relative;
+      border-top: 1.5px dashed rgba(242, 184, 87, .26);
+    }
+    .mk-ticket-divider::before,
+    .mk-ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #140d0a;
+      border: 1px solid rgba(242, 184, 87, .22);
+    }
+    .mk-ticket-divider::before { left: -29px; }
+    .mk-ticket-divider::after { right: -29px; }
+
+    /* Live Server Status Styling (synced with assets/app.js data-state) */
+    [data-server-status][data-state="online"] { color: #7dbf8a; }
+    [data-server-status][data-state="offline"] { color: #e0636b; }
+    [data-server-status][data-state="loading"] { color: #f2b857; }
+
+    /* Section Header Rule */
+    .mk-sec-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 3.25rem 0 1.35rem;
+    }
+    .mk-sec-rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(242, 184, 87, .38), transparent);
+    }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow { animation: none !important; }
+
+    .mk-home *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-home [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-home .nav-link { color: #4a3525; }
+    [data-theme="light"] .mk-home .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-home .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-gate-hero,
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(246, 237, 224, 0.97)) !important;
+      border-color: rgba(166, 114, 28, 0.28);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-ticket-divider::before,
+    [data-theme="light"] .mk-ticket-divider::after {
+      background: #fbf5eb;
+    }
+    [data-theme="light"] .mk-home .text-white { color: #23160f !important; }
+    [data-theme="light"] .mk-home .text-slate-200,
+    [data-theme="light"] .mk-home .text-slate-300 { color: #4a3525 !important; }
+    [data-theme="light"] .mk-home .text-slate-400 { color: #6e5440 !important; }
+    [data-theme="light"] .mk-home .bg-night-950\/70,
+    [data-theme="light"] .mk-home .bg-night-950\/85,
+    [data-theme="light"] .mk-home .bg-night-900 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #6344a6 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
+      .mk-title-glow { filter: none; animation: none; background-image: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #b39eeb 68%, #7dbf8a 100%); background-size: 100% 100%; }
+      .mk-gate-hero { box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 236, 200, .10); }
+      .mk-home .mk-glass-card { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07); }
+      .mk-home .mk-glass-hover:hover { transform: none; }
+      .mk-brass-plaque { box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55); }
+      .mk-sheen-card::before { display: none !important; }
+      .mk-home .animate-pulse { animation: none; }
+      .mk-home .nav-link.active { box-shadow: none !important; }
+      .mk-home .nav-link.active::after { box-shadow: none; }
+      .mk-home .nav-link,
+      .mk-jumpbar button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    /* Welcome highlights card */
+    .mk-join-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:12px;background:rgba(20,13,10,.7);border:1px solid rgba(242,184,87,.22);margin-bottom:12px}
+    .mk-join-tabs button{padding:7px 2px;border-radius:9px;border:1px solid transparent;background:transparent;color:#e2d2bb;font:700 11px/1 "JetBrains Mono",monospace;transition:background .15s,color .15s,border-color .15s}
+    .mk-join-tabs button[aria-selected="true"]{background:rgba(242,184,87,.2);border-color:rgba(242,184,87,.55);color:#f2b857}
+    .mk-join-tabs button:focus-visible{outline:2px solid #f2b857;outline-offset:2px}
+    .mk-hl{margin:0 0 12px;min-height:84px}
+    .mk-hl[hidden]{display:none}
+    .mk-hl-title{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:17px;color:#fff4e2;margin-bottom:4px}
+    .mk-hl p{margin:0;font-size:13px;line-height:1.5;color:#e2d2bb}
+
+    /* Phone smoothness (desktop unchanged) */
+    @media (hover: none), (max-width: 760px) {
+      .mk-garland .bulb { animation: none !important; }
+      .mk-glass-hover { transition: none; }
+      #popular, #community, #rankup, #vote { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+    }
+
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-title-glow,
+      .mk-home .animate-pulse { animation: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <!-- Self-contained Static Utility Styles (matches Joining the Server) -->
+  <style id="tw-static">
+    *,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-shadow:0 0 #0000}
+    @keyframes pulse{50%{opacity:.5}}
+    .animate-pulse{animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite}
+    .antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}
+    .block{display:block}.inline-block{display:inline-block}.inline-flex{display:inline-flex}.flex{display:flex}.grid{display:grid}.hidden{display:none}
+    .flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.shrink-0{flex-shrink:0}
+    .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.col-span-2{grid-column:span 2 / span 2}
+    .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}
+    .p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+    .px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
+    .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+    .pb-3{padding-bottom:.75rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-8{padding-top:2rem}
+    .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-10{margin-bottom:2.5rem}
+    .mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:.625rem}
+    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.max-w-\[320px\]{max-width:320px}
+    .rounded{border-radius:.25rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
+    .font-display{font-family:"Fraunces",Georgia,serif}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-mono{font-family:"JetBrains Mono",monospace}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.uppercase{text-transform:uppercase}.no-underline{text-decoration-line:none}.tracking-wider{letter-spacing:.05em}.leading-\[1\.06\]{line-height:1.06}.leading-relaxed{line-height:1.625}.whitespace-nowrap{white-space:nowrap}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .text-left{text-align:left}.text-center{text-align:center}
+    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
+    .text-white{color:rgb(255 244 226 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}
+    .text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-pine{color:rgb(125 191 138 / 1)}.text-lavender{color:rgb(179 158 235 / 1)}
+    .bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / .1)}.bg-gold\/15{background-color:rgb(242 184 87 / .15)}.bg-gold\/20{background-color:rgb(242 184 87 / .2)}
+    .bg-ice\/10{background-color:rgb(165 201 217 / .1)}.bg-ice\/15{background-color:rgb(165 201 217 / .15)}.bg-ice\/20{background-color:rgb(165 201 217 / .2)}
+    .bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/10{background-color:rgb(125 191 138 / .1)}.bg-pine\/15{background-color:rgb(125 191 138 / .15)}.bg-pine\/20{background-color:rgb(125 191 138 / .2)}
+    .bg-crimson{background-color:rgb(224 99 107 / 1)}
+    .bg-lavender\/15{background-color:rgb(179 158 235 / .15)}
+    .bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-950\/70{background-color:rgb(20 13 10 / .7)}.bg-night-950\/85{background-color:rgb(20 13 10 / .85)}
+    .border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/15{border-color:rgb(242 184 87 / .15)}.border-gold\/25{border-color:rgb(242 184 87 / .25)}.border-gold\/30{border-color:rgb(242 184 87 / .3)}.border-gold\/35{border-color:rgb(242 184 87 / .35)}.border-gold\/40{border-color:rgb(242 184 87 / .4)}
+    .border-ice\/25{border-color:rgb(165 201 217 / .25)}.border-ice\/30{border-color:rgb(165 201 217 / .3)}.border-ice\/35{border-color:rgb(165 201 217 / .35)}
+    .border-pine\/30{border-color:rgb(125 191 138 / .3)}.border-pine\/35{border-color:rgb(125 191 138 / .35)}.border-pine\/40{border-color:rgb(125 191 138 / .4)}
+    .border-lavender\/35{border-color:rgb(179 158 235 / .35)}
+    .fixed{position:fixed}.relative{position:relative}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-6{right:1.5rem}.z-40{z-index:40}.z-50{z-index:50}
+    .opacity-0{opacity:0}.opacity-75{opacity:.75}.invisible{visibility:hidden}.pointer-events-none{pointer-events:none}.overflow-x-auto{overflow-x:auto}.scroll-mt-28{scroll-margin-top:0}.scroll-smooth{scroll-behavior:smooth}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / .45)}
+    .-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .transition-colors{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+    .transition-\[transform\,opacity\]{transition:transform .3s ease,opacity .3s ease}.duration-300{transition-duration:.3s}
+    .hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / .25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / .3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / .2)}.hover\:bg-pine\/25:hover{background-color:rgb(125 191 138 / .25)}
+    .hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / .6)}.hover\:border-ice:hover{border-color:rgb(165 201 217 / 1)}.hover\:border-pine:hover{border-color:rgb(125 191 138 / 1)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}
+    .group:hover .group-hover\:opacity-100{opacity:1}.group:hover .group-hover\:translate-x-1{transform:translateX(.25rem)}.transition-transform{transition:transform .2s ease}
+    .selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / .3)}
+    .selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}
+    @media (min-width:640px){
+      .sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-9{padding:2.25rem}
+      .sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}
+      .sm\:col-span-1{grid-column:span 1 / span 1}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}
+      .sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}
+    }
+    @media (min-width:768px){
+      .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+      .md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}
+    }
+    @media (min-width:1024px){
+      .lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+      .lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}
+      .lg\:mx-0{margin-left:0;margin-right:0}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}
+    }
+  </style>
 </head>
 <body class="home">
 
@@ -50,256 +524,520 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent" class="home-main">
-    <section class="hero" aria-label="Welcome to the Mokoko Community">
-      <div class="home-inner hero-inner">
-        <svg class="garland" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="none" stroke="#5a4636" stroke-width="2" d="M0 5 Q75 65 150 5 T300 5 T450 5 T600 5 T750 5 T900 5 T1050 5 T1200 5"/>
-          <g class="garland-bulbs">
-            <circle class="bulb" cx="30" cy="27" r="5" fill="#e0636b"/><circle class="bulb" cx="75" cy="46" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="120" cy="48" r="5" fill="#7dbf8a"/><circle class="bulb" cx="180" cy="27" r="5" fill="#a5c9d9"/>
-            <circle class="bulb" cx="225" cy="46" r="5" fill="#e0636b"/><circle class="bulb" cx="270" cy="48" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="330" cy="27" r="5" fill="#7dbf8a"/><circle class="bulb" cx="375" cy="46" r="5" fill="#a5c9d9"/>
-            <circle class="bulb" cx="420" cy="48" r="5" fill="#e0636b"/><circle class="bulb" cx="480" cy="27" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="525" cy="46" r="5" fill="#7dbf8a"/><circle class="bulb" cx="570" cy="48" r="5" fill="#a5c9d9"/>
-            <circle class="bulb" cx="630" cy="27" r="5" fill="#e0636b"/><circle class="bulb" cx="675" cy="46" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="720" cy="48" r="5" fill="#7dbf8a"/><circle class="bulb" cx="780" cy="27" r="5" fill="#a5c9d9"/>
-            <circle class="bulb" cx="825" cy="46" r="5" fill="#e0636b"/><circle class="bulb" cx="870" cy="48" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="930" cy="27" r="5" fill="#7dbf8a"/><circle class="bulb" cx="975" cy="46" r="5" fill="#a5c9d9"/>
-            <circle class="bulb" cx="1020" cy="48" r="5" fill="#e0636b"/><circle class="bulb" cx="1080" cy="27" r="5" fill="#f2b857"/>
-            <circle class="bulb" cx="1125" cy="46" r="5" fill="#7dbf8a"/><circle class="bulb" cx="1170" cy="48" r="5" fill="#a5c9d9"/>
-          </g>
+    <div class="mk-home font-sans antialiased selection:bg-gold/30 selection:text-white home-inner">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🌲 Welcome to Mokoko Community — a quieter kind of Minecraft.
+        </p>
+      </noscript>
+
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none invisible transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+        tabindex="-1"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
         </svg>
-        <div class="hero-panel">
-          <div class="hero-copy">
-            <span class="kicker">Mokoko Community</span>
-            <h1 class="hero-title"><span class="grad">Mokoko!</span><br>Community</h1>
-            <p class="hero-tag">A quieter kind of Minecraft. Find your own corner of the world, build at your pace, and share the small moments with good people.</p>
-            <div class="hero-server-details" aria-label="Server status and connection details">
-              <span class="hero-server-connection">
-                <span class="hero-server-pill" aria-label="Live server status">
-                  <span class="hero-server-live">
-                    <span class="dot"></span>
-                    <span class="hero-server-status" data-server-status data-state="loading" aria-live="polite">Checking</span>
-                    <span class="hero-player-count" data-player-count="ratio" aria-label="Players online">--/--</span>
-                  </span>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-5 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#welcome" data-section="welcome" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🌲 Welcome</a>
+          <a href="#explore" data-section="explore" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🧭 Explore</a>
+          <a href="#about" data-section="about" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🔥 About</a>
+          <a href="#popular" data-section="popular" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⭐ Popular</a>
+          <a href="#community" data-section="community" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">💬 Discord</a>
+          <a href="#rankup" data-section="rankup" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🏆 Rankup</a>
+          <a href="#vote" data-section="vote" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🗳️ Vote</a>
+        </nav>
+
+        <!-- Snow Toggle -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall" aria-label="Toggle snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- HERO: MOKOKO GATEHOUSE + LIVE SERVER CONNECTION                     -->
+      <!-- =================================================================== -->
+      <section id="welcome" class="scroll-mt-28" aria-label="Welcome to the Mokoko Community">
+        <div class="mk-gate-hero rounded-3xl p-6 sm:p-9 pt-8">
+          <!-- Festive Garland -->
+          <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="none" stroke="#5a4636" stroke-width="2" d="M0 5 Q75 65 150 5 T300 5 T450 5 T600 5 T750 5 T900 5 T1050 5 T1200 5"/>
+            <g>
+              <circle class="bulb" cx="30" cy="27" r="4.5" fill="#e0636b"/><circle class="bulb" cx="75" cy="46" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="120" cy="48" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="180" cy="27" r="4.5" fill="#a5c9d9"/>
+              <circle class="bulb" cx="225" cy="46" r="4.5" fill="#e0636b"/><circle class="bulb" cx="270" cy="48" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="330" cy="27" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="375" cy="46" r="4.5" fill="#a5c9d9"/>
+              <circle class="bulb" cx="420" cy="48" r="4.5" fill="#e0636b"/><circle class="bulb" cx="480" cy="27" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="525" cy="46" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="570" cy="48" r="4.5" fill="#a5c9d9"/>
+              <circle class="bulb" cx="630" cy="27" r="4.5" fill="#e0636b"/><circle class="bulb" cx="675" cy="46" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="720" cy="48" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="780" cy="27" r="4.5" fill="#a5c9d9"/>
+              <circle class="bulb" cx="825" cy="46" r="4.5" fill="#e0636b"/><circle class="bulb" cx="870" cy="48" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="930" cy="27" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="975" cy="46" r="4.5" fill="#a5c9d9"/>
+              <circle class="bulb" cx="1020" cy="48" r="4.5" fill="#e0636b"/><circle class="bulb" cx="1080" cy="27" r="4.5" fill="#f2b857"/>
+              <circle class="bulb" cx="1125" cy="46" r="4.5" fill="#7dbf8a"/><circle class="bulb" cx="1170" cy="48" r="4.5" fill="#a5c9d9"/>
+            </g>
+          </svg>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column (7 cols) -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold mk-title-glow mb-4 leading-[1.06]">Mokoko! Community</h1>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+                Welcome home. This is a quieter kind of Minecraft: find your own corner of the world, build at your pace and share the little moments with good people.
+              </p>
+
+              <!-- Live Server Connection Panel -->
+              <aside class="mk-glass-card mk-no-stitch rounded-2xl p-4 sm:p-5 border-gold/25 text-left mb-5" aria-label="Live server status">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gold/15">
+                  <span class="font-display font-bold text-white text-sm sm:text-base">📡 Live Server Status</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-pine/15 border border-pine/35 text-pine font-mono text-[11px] font-bold">v26.3 · Java &amp; Bedrock</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5">
+                  <a href="https://minecraftservers.org/server/692405" target="_blank" rel="noopener noreferrer" class="mk-brass-plaque rounded-xl p-3 block no-underline hover:border-gold transition-colors group" aria-label="Live players online">
+                    <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      <span>Players</span>
+                      <span class="text-gold opacity-75 group-hover:opacity-100">Stats ↗</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                      <span id="player-dot" class="inline-block w-2 h-2 rounded-full bg-gold animate-pulse" aria-hidden="true"></span>
+                      <span class="font-mono text-sm font-extrabold text-white" data-player-count="ratio" aria-live="polite">--/--</span>
+                      <span class="sr-only" data-server-status data-state="loading">Checking</span>
+                    </div>
+                    <div id="player-sub" class="text-[11px] text-slate-400 mt-0.5 truncate">Checking server…</div>
+                  </a>
+
+                  </div>
+                <div class="sr-only" data-copy-feedback aria-live="polite"></div>
+              </aside>
+
+              <!-- Hero Action Buttons -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="/getting-started/joining">
+                  Join the server
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
+                  Join Discord
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column (5 cols): Pixel Tree Showcase & At-a-Glance Stats -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-[320px] rounded-2xl bg-night-950/85 border border-gold/25 p-5 text-center shadow-2xl">
+                <div class="mk-join mb-3 text-left" id="join-steps">
+                  <div class="mk-join-tabs" role="tablist" aria-label="What awaits you on Mokoko"><button type="button" role="tab" id="jt-build" aria-selected="true" aria-controls="jp-build" data-href="/gameplay/survival" data-cta="Survival basics →">Build</button><button type="button" role="tab" id="jt-fish" aria-selected="false" aria-controls="jp-fish" data-href="/fishing" data-cta="Go fishing →" tabindex="-1">Fish</button><button type="button" role="tab" id="jt-cook" aria-selected="false" aria-controls="jp-cook" data-href="/tycoon/restaurant-tycoon" data-cta="Open shop →" tabindex="-1">Cook</button><button type="button" role="tab" id="jt-climb" aria-selected="false" aria-controls="jp-climb" data-href="/rankup" data-cta="See the ranks →" tabindex="-1">Climb</button></div>
+                  <div class="mk-hl" id="jp-build" role="tabpanel" aria-labelledby="jt-build"><div class="mk-hl-title">🏡 Claim your corner</div><p>Claim land, build at your own pace and make a home that is truly yours.</p></div><div class="mk-hl" id="jp-fish" role="tabpanel" aria-labelledby="jt-fish" hidden><div class="mk-hl-title">🎣 Cast a line</div><p>Sell your catch, collect augments and hunt for the perfect bait.</p></div><div class="mk-hl" id="jp-cook" role="tabpanel" aria-labelledby="jt-cook" hidden><div class="mk-hl-title">🍣 Run a shop</div><p>Open a café, sushi bar or fast-food spot with friends.</p></div><div class="mk-hl" id="jp-climb" role="tabpanel" aria-labelledby="jt-climb" hidden><div class="mk-hl-title">🏆 Climb the ranks</div><p>Fifteen ranks of rewards, from crate keys to an Elytra.</p></div>
+                </div>
+<div class="grid grid-cols-3 gap-2 mb-3" aria-label="Server at a glance">
+                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                    <div class="font-mono text-sm font-extrabold text-gold">8 Aug</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400" title="Founded 8 August 2026">Founded</div>
+                  </div>
+                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                    <div class="font-mono text-sm font-extrabold text-pine">26.3</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Minecraft</div>
+                  </div>
+                  <div class="mk-brass-plaque rounded-xl p-2 text-center">
+                    <div class="font-mono text-sm font-extrabold text-ice">Java+</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Bedrock</div>
+                  </div>
+                </div>
+
+                <a id="hl-link" href="/gameplay/survival" class="block w-full py-2 px-3 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors">Survival basics →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: EXPLORE THE WIKI                                         -->
+      <!-- =================================================================== -->
+      <section id="explore" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Your next adventure</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🧭 Explore the Wiki</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 mb-5 max-w-2xl">
+          Everything you need to settle in, find your next project and make the server feel like home.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/getting-started/joining">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
                 </span>
-                <button class="hero-address-pill" type="button" data-copy-value="play.mokoko.org" aria-label="Copy server address play.mokoko.org">
-                  <code>play.mokoko.org</code>
-                  <span class="copy-label">Copy</span>
-                </button>
-              </span>
-              <span class="hero-server-pill hero-server-platform">Java &amp; Bedrock</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[11px] font-bold text-gold uppercase">Start</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Getting Started</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Join the server, read the rules and take your first quiet steps.</p>
             </div>
-            <div class="hero-actions">
-              <a class="btn btn-brand" href="/getting-started/joining">
-                Join the server
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-              <a class="btn btn-ghost" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Join Discord</a>
-            </div>
-          </div>
-          <div class="hero-art">
-            <div class="tree-wrap">
-              <img class="tree tree-glow" src="assets/christmas-tree.svg" alt="" aria-hidden="true">
-              <img class="tree" src="assets/christmas-tree.svg" alt="A decorated pixel Christmas tree">
-            </div>
-          </div>
-        </div>
-        <div class="hero-stats" aria-label="Server at a glance">
-          <div class="hero-stat"><span class="stat-v">Since '26</span><span class="stat-l">Community</span></div>
-          <div class="hero-stat"><span class="stat-v">26.2</span><span class="stat-l">Minecraft</span></div>
-          <div class="hero-stat"><span class="stat-v">Java+</span><span class="stat-l">Bedrock</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="explore" class="home-section home-inner">
-      <div class="section-head">
-        <span class="kicker">Your next adventure</span>
-        <h2>Explore the wiki</h2>
-        <p>Everything you need to settle in, find your next project and make the server feel like home.</p>
-      </div>
-      <div class="home-grid">
-        <a class="home-card" href="/getting-started/joining">
-          <span class="home-card-tag">Start</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg></span>
-          <span class="home-card-title">Getting Started</span>
-          <span class="home-card-desc">Join the server, read the rules and take your first quiet steps.</span>
-          <span class="home-card-go">Start here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="home-card" href="/gameplay/survival">
-          <span class="home-card-tag">Survival</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></span>
-          <span class="home-card-title">Survival Basics</span>
-          <span class="home-card-desc">Claims, economy, enchantments, limits and the commands you need.</span>
-          <span class="home-card-go">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="home-card" href="/fishing">
-          <span class="home-card-tag">Fishing</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-3.5 7-5 11-5 3 0 5.5 2 7 5-1.5 3-4 5-7 5-4 0-8-1.5-11-5z"/><circle cx="8.5" cy="11" r=".6" fill="currentColor" stroke="none"/><path d="M21 12l2-3M21 12l2 3"/></svg></span>
-          <span class="home-card-title">Fishing</span>
-          <span class="home-card-desc">Sell your catch, collect augments and pick the right baits.</span>
-          <span class="home-card-go">Cast a line <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="home-card" href="/tycoon/restaurant-tycoon">
-          <span class="home-card-tag">Tycoon</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v7M10 3v7M7 13v8"/><path d="M15 3v18M15 3c3 0 5 2 5 5s-2 5-5 5"/></svg></span>
-          <span class="home-card-title">Restaurant Tycoon</span>
-          <span class="home-card-desc">Run a caf&eacute;, sushi bar or fast-food spot with friends.</span>
-          <span class="home-card-go">Open shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="home-card" href="/community/ranks">
-          <span class="home-card-tag">Community</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg></span>
-          <span class="home-card-title">Ranks &amp; Perks</span>
-          <span class="home-card-desc">See what each rank unlocks and how staff spot helpful players.</span>
-          <span class="home-card-go">View ranks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="home-card" href="/getting-started/rules">
-          <span class="home-card-tag">Reference</span>
-          <span class="home-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></span>
-          <span class="home-card-title">Server Rules</span>
-          <span class="home-card-desc">The short version of how we keep Mokoko kind, fair and welcoming.</span>
-          <span class="home-card-go">Read the rules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-      </div>
-    </section>
-
-    <section class="home-section home-inner">
-      <div class="section-head">
-        <span class="kicker">Getting Started</span>
-        <h2>Welcome to Mokoko! Community</h2>
-      </div>
-      <div class="home-about">
-        <div class="prose">
-          <p><b>Mokoko</b> is a sanctuary for anyone who misses the honest, old-school heart of Minecraft. It's a world built on the idea that the real joy is in the journey itself, not in the hollow grind of automated farms or paying for shortcuts. It is a peaceful refuge where you can claim your own piece of land, trade fairly, and just enjoy the quiet rhythm of fishing or mining. More than anything, Mokoko is a warm, friendly space where you can unwind after a long day.</p>
-          <p>The real beauty of the server isn't just in its builds, but in the people who share the fire. If you are looking to escape the noise and build something lasting with kind, like-minded players, you'll find a wonderful home here.</p>
-          <div class="callout"><b>Bedrock users:</b> connect using port <code class="inline">18475</code>.</div>
-        </div>
-        <aside class="server-panel" aria-label="Server details">
-          <div class="server-panel-title">Server details</div>
-          <div class="server-row"><span>Java status</span><span class="server-status" data-server-status data-state="loading">Checking…</span></div>
-          <div class="server-row"><span>Players</span><span data-player-count>Checking…</span></div>
-          <div class="server-row"><span>Java IP</span><span class="server-value"><code>play.mokoko.org</code><button class="copy-btn" type="button" data-copy-value="play.mokoko.org" aria-label="Copy Java server IP">Copy</button></span></div>
-          <div class="server-row"><span>Bedrock port</span><span class="server-value"><code>18475</code><button class="copy-btn" type="button" data-copy-value="18475" aria-label="Copy Bedrock port">Copy</button></span></div>
-          <div class="server-row"><span>Version</span><span>26.2</span></div>
-          <div class="server-row"><span>Platform</span><span>Java &amp; Bedrock</span></div>
-          <div class="server-row"><span>Location</span><span>Asia</span></div>
-          <div class="copy-feedback" data-copy-feedback aria-live="polite"></div>
-          <a class="btn btn-brand" href="/getting-started/joining">How to join</a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="home-section home-inner">
-      <div class="section-head">
-        <span class="kicker">Popular</span>
-        <h2>Most-read pages</h2>
-      </div>
-      <div class="popular-grid">
-        <a class="home-pop" href="/getting-started/joining">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-          <span>Joining the Server</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-        <a class="home-pop" href="/getting-started/rules">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
-          <span>Server Rules</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-        <a class="home-pop" href="/gameplay/claims">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <span>Land Claims</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-        <a class="home-pop" href="/gameplay/enchantments">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 13l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg>
-          <span>Enchantments</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-        <a class="home-pop" href="/community/ranks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg>
-          <span>Ranks &amp; Perks</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <section class="home-section home-inner">
-      <div class="discord-cta">
-        <div class="discord-cta-copy">
-          <span class="kicker">Community</span>
-          <h2>Join the <span class="grad">Discord</span></h2>
-          <p>Trade stories, ask for a hand, share your builds and hear about server updates. The fire is always warm.</p>
-          <a class="btn btn-brand" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
-            Join the Discord
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">
+              Start here <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
           </a>
-          <span class="discord-meta"><span class="dot"></span> Community-run &middot; everyone welcome</span>
-        </div>
-        <div class="discord-features">
-          <div class="discord-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <b>Friendly community</b>
-            <span>Meet kind, like-minded players.</span>
-          </div>
-          <div class="discord-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/><path d="M8 9h8M8 13h5"/></svg>
-            <b>Help &amp; support</b>
-            <span>Stuck on a claim or a command? Ask away.</span>
-          </div>
-          <div class="discord-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-            <b>Server updates</b>
-            <span>Be first to hear what is changing.</span>
-          </div>
-          <div class="discord-feature">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
-            <b>Events &amp; giveaways</b>
-            <span>Community nights are on the way.</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="home-section home-inner rankup-section">
-      <div class="section-head">
-        <span class="kicker">Rankup</span>
-        <h2>Your cozy climb to Rank XV</h2>
-        <p>Every rank is a gift waiting to be unwrapped. Climb all 15 and unlock crate keys, Claim Fly, an Elytra, and every chat color.</p>
-      </div>
-      <div class="rank-ladder">
-        <div class="rank-step"><span class="rank-tier">Start</span><span class="rank-name">I</span><span class="rank-note">Newbie &middot; everyone starts here</span></div>
-        <div class="rank-step"><span class="rank-tier">Mid</span><span class="rank-name">V</span><span class="rank-note">Claim Fly access &middot; Mystic Key</span></div>
-        <div class="rank-step"><span class="rank-tier">Late</span><span class="rank-name">X</span><span class="rank-note">Elytra &middot; Radiant Key x2</span></div>
-        <div class="rank-step"><span class="rank-tier">Late</span><span class="rank-name">XI</span><span class="rank-note">Every chat color unlocks</span></div>
-        <div class="rank-step"><span class="rank-tier">Endgame</span><span class="rank-name">XV</span><span class="rank-note">Final rank &middot; Radiant Key x5</span></div>
-      </div>
-      <p class="rankup-note">Run <code class="inline">/rankinfo</code> to check what is left, then <code class="inline">/rankup</code> when every requirement is done. Lifetime stats are never spent.</p>
-      <div class="rankup-actions">
-        <a class="btn btn-brand" href="/rankup">
-          Open the Rankup Guide
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="/community/ranks">Ranks &amp; Perks</a>
-      </div>
-    </section>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/gameplay/survival">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-pine/15 border border-pine/30 font-mono text-[11px] font-bold text-pine uppercase">Survival</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Survival Basics</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Claims, economy, enchantments, limits and the commands you need.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-pine">
+              Read the guide <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
 
-    <section class="home-section home-inner">
-      <div class="vote-strip">
-        <div>
-          <h2>Vote for Mokoko</h2>
-          <p>Help the server grow and keep the fire burning.</p>
-        </div>
-        <div class="vote-actions">
-          <a class="btn btn-ghost" href="https://minecraft-mp.com/server/362210/vote/" target="_blank" rel="noopener">minecraft-mp.com</a>
-          <a class="btn btn-ghost" href="https://minecraftservers.org/vote/692405" target="_blank" rel="noopener">minecraftservers.org</a>
-        </div>
-      </div>
-    </section>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/fishing">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-3.5 7-5 11-5 3 0 5.5 2 7 5-1.5 3-4 5-7 5-4 0-8-1.5-11-5z"/><circle cx="8.5" cy="11" r=".6" fill="currentColor" stroke="none"/><path d="M21 12l2-3M21 12l2 3"/></svg>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-ice/15 border border-ice/30 font-mono text-[11px] font-bold text-ice uppercase">Fishing</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Fishing</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Sell your catch, collect augments and pick the right baits.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-ice">
+              Cast a line <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
 
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/tycoon/restaurant-tycoon">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v7M10 3v7M7 13v8"/><path d="M15 3v18M15 3c3 0 5 2 5 5s-2 5-5 5"/></svg>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/30 font-mono text-[11px] font-bold text-gold uppercase">Tycoon</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Restaurant Tycoon</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">Run a caf&eacute;, sushi bar or fast-food spot with friends.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">
+              Open shop <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/community/ranks">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-lavender/15 border border-lavender/35 text-lavender flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5 5 1.3 7-6.3-3.4L6.7 21.3 8 14.3l-5-5 7-.8L12 2z"/></svg>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-lavender/15 border border-lavender/35 font-mono text-[11px] font-bold text-lavender uppercase">Community</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Ranks &amp; Perks</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">See what each rank unlocks and how staff spot helpful players.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-lavender">
+              View ranks <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-6 no-underline flex flex-col justify-between group" href="/getting-started/rules">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-pine/15 border border-pine/30 font-mono text-[11px] font-bold text-pine uppercase">Reference</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mb-2">Server Rules</h3>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">The short version of how we keep Mokoko kind, fair and welcoming.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-pine">
+              Read the rules <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: ABOUT MOKOKO & SERVER DETAILS BOARDING PASS              -->
+      <!-- =================================================================== -->
+      <section id="about" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Getting Started</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🔥 Welcome to Mokoko! Community</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Story / About Card -->
+          <div class="md:col-span-7 mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7">
+            <p class="text-base sm:text-lg text-white leading-relaxed mb-3"><strong>Mokoko</strong> is a calm survival server for players who miss the old-school feel of Minecraft.</p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-0">Build at your own pace, claim your land and play alongside kind, friendly people. No rush, no pressure.</p>
+          </div>
+
+          <!-- Server Details Ticket Card -->
+          <aside class="md:col-span-5 mk-glass-card mk-sheen-card rounded-3xl p-6 border-gold/30" aria-label="Server details">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-gold/15">
+              <span class="font-display font-bold text-white text-lg">🎫 Server Details</span>
+              <span class="font-mono text-xs font-bold" data-server-status data-state="loading">Checking…</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm mb-5">
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
+                <span class="text-slate-400">Players</span>
+                <span class="font-mono font-bold text-white" data-player-count>Checking…</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
+                <span class="text-slate-400">Founded</span>
+                <span class="font-mono font-bold text-white">8 August 2026</span>
+              </div>
+              
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
+                <span class="text-slate-400">Version</span>
+                <span class="font-mono font-bold text-gold">26.3</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
+                <span class="text-slate-400">Platform</span>
+                <span class="font-semibold text-white">Java &amp; Bedrock</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-night-950/70 border border-gold/15 px-3.5 py-2">
+                <span class="text-slate-400">Location</span>
+                <span class="font-mono font-bold text-pine">Asia</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: MOST-READ PAGES                                          -->
+      <!-- =================================================================== -->
+      <section id="popular" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Popular</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">⭐ Most-Read Pages</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/getting-started/joining">
+            <span class="text-2xl" aria-hidden="true">🚪</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Joining the Server</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Connect on Java or Bedrock in a minute.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/getting-started/rules">
+            <span class="text-2xl" aria-hidden="true">📜</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Server Rules</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">How we keep Mokoko friendly and fair.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/gameplay/claims">
+            <span class="text-2xl" aria-hidden="true">🗺️</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Land Claims</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Protect your builds and manage your land.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/gameplay/enchantments">
+            <span class="text-2xl" aria-hidden="true">✨</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Enchantments</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">What is available and how to get it.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/community/ranks">
+            <span class="text-2xl" aria-hidden="true">⭐</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Ranks &amp; Perks</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">See what each rank unlocks.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="mk-glass-card mk-glass-hover mk-sheen-card rounded-3xl p-5 no-underline flex flex-col gap-2 group" href="/rankup">
+            <span class="text-2xl" aria-hidden="true">🪜</span>
+            <h3 class="font-display text-lg font-bold text-white mb-0">Rankup Guide</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">Costs and rewards for all 15 ranks.</p>
+            <span class="mt-auto pt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-gold">Read page <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: JOIN THE DISCORD                                         -->
+      <!-- =================================================================== -->
+      <section id="community" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-lavender/15 border border-lavender/35 text-lavender text-xs font-mono font-bold uppercase tracking-wider">Community</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">💬 Join the Discord</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-lavender/35" style="background: linear-gradient(105deg, rgba(179,158,235,.13), rgba(34,24,19,.92) 55%);">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5">
+              <p class="font-display italic text-base text-gold mb-1">The fire is always warm</p>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">Hang out with the community</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+                Trade stories, ask for a hand, share your builds and hear about server updates.
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.028C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.501-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.419 0 1.333-.946 2.419-2.157 2.419Z"/></svg>
+                  Join the Discord
+                </a>
+                <span class="inline-flex items-center gap-2 text-xs font-mono text-slate-400">
+                  <span class="inline-block w-2 h-2 rounded-full bg-pine"></span> Community-run · everyone welcome
+                </span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="mk-brass-plaque rounded-2xl p-4">
+                <div class="font-display font-bold text-white text-base mb-1">🤝 Friendly community</div>
+                <p class="text-xs sm:text-sm text-slate-300 mb-0">Meet kind, like-minded players.</p>
+              </div>
+              <div class="mk-brass-plaque rounded-2xl p-4">
+                <div class="font-display font-bold text-white text-base mb-1">🛟 Help &amp; support</div>
+                <p class="text-xs sm:text-sm text-slate-300 mb-0">Stuck on a claim or a command? Ask away.</p>
+              </div>
+              <div class="mk-brass-plaque rounded-2xl p-4">
+                <div class="font-display font-bold text-white text-base mb-1">🔔 Server updates</div>
+                <p class="text-xs sm:text-sm text-slate-300 mb-0">Be first to hear what is changing.</p>
+              </div>
+              <div class="mk-brass-plaque rounded-2xl p-4">
+                <div class="font-display font-bold text-white text-base mb-1">🎉 Events &amp; giveaways</div>
+                <p class="text-xs sm:text-sm text-slate-300 mb-0">Giveaways and community nights are announced here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: RANKUP LADDER                                            -->
+      <!-- =================================================================== -->
+      <section id="rankup" class="scroll-mt-28">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Rankup</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🏆 Rank Up as You Play</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7">
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5 max-w-2xl">
+            Meet each rank's requirements and move up at your own pace. Along the way you unlock crate keys, Claim Fly, an Elytra and every chat color across 15 ranks.
+          </p>
+
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
+            <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Start</div>
+              <div class="font-display text-2xl font-extrabold text-white mt-1">I</div>
+              <div class="text-xs text-slate-300 mt-1">Newbie · everyone starts here</div>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-pine">Mid</div>
+              <div class="font-display text-2xl font-extrabold text-pine mt-1">V</div>
+              <div class="text-xs text-slate-300 mt-1">Claim Fly access · Mystic Key</div>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-ice">Late</div>
+              <div class="font-display text-2xl font-extrabold text-ice mt-1">X</div>
+              <div class="text-xs text-slate-300 mt-1">Elytra · Radiant Key x2</div>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl p-4 text-center">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-lavender">Late</div>
+              <div class="font-display text-2xl font-extrabold text-lavender mt-1">XI</div>
+              <div class="text-xs text-slate-300 mt-1">Every chat color unlocks</div>
+            </div>
+            <div class="mk-brass-plaque rounded-2xl p-4 text-center col-span-2 sm:col-span-1">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gold">Endgame</div>
+              <div class="font-display text-2xl font-extrabold text-gold mt-1">XV</div>
+              <div class="text-xs text-slate-300 mt-1">Final rank · Radiant Key x5</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300 mb-5">
+            Run <button type="button" onclick="copyText('/rankinfo', 'Copied /rankinfo')" class="font-mono text-pine bg-pine/15 px-1.5 py-0.5 rounded border border-pine/30">/rankinfo</button> to check what is left, then <button type="button" onclick="copyText('/rankup', 'Copied /rankup')" class="font-mono text-gold bg-gold/15 px-1.5 py-0.5 rounded border border-gold/30">/rankup</button> when every requirement is done. Lifetime stats are never spent.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="/rankup">
+              Open the Rankup Guide
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="/community/ranks">
+              Ranks &amp; Perks
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: VOTE STRIP                                               -->
+      <!-- =================================================================== -->
+      <section id="vote" class="scroll-mt-28 mb-10">
+        <div class="mk-sec-rule">
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">Support</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">🗳️ Vote for Mokoko</h2>
+          <div class="mk-sec-rule-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-pine/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5" style="background: linear-gradient(95deg, rgba(125,191,138,.12), rgba(34,24,19,.92) 55%);">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold text-white mb-1">Keep the fire burning</h3>
+            <p class="text-sm sm:text-base text-slate-300 mb-0">Help the server grow and welcome more kind players.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a class="px-4 py-2.5 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine no-underline transition-colors" href="https://minecraft-mp.com/server/362210/vote/" target="_blank" rel="noopener">minecraft-mp.com ↗</a>
+            <a class="px-4 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold no-underline transition-colors" href="https://minecraftservers.org/vote/692405" target="_blank" rel="noopener">minecraftservers.org ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation & Footer -->
     <div class="home-inner home-pagenav">
-      <div class="pagenav"><span></span><a class="pagenav-card next" href="/getting-started/joining"><span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span><span class="title">Joining the Server</span></a></div>
+      <div class="pagenav">
+        <span></span>
+        <a class="pagenav-card next" href="/getting-started/joining">
+          <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+          <span class="title">Joining the Server</span>
+        </a>
+      </div>
       <div class="doc-footer">
         <span>Mokoko! Community Wiki &middot; made by the community</span>
         <span>Questions? <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Find us on Discord</a>.</span>
@@ -307,7 +1045,327 @@
     </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. TOAST, CLIPBOARD & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 2. SNOWFALL, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let snowSkip = false;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 14 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
+    if (isTouch && (snowSkip = !snowSkip)) { snowAnimId = requestAnimationFrame(animateSnow); return; }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    $("snow-toggle").setAttribute("aria-pressed", String(on));
+    $("snow-toggle-label").textContent = on ? "Snow: On" : "Snow: Off";
+    if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+  $("snow-toggle").onclick = () => setSnow(!snowEnabled);
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+    btt.classList.toggle("invisible", !show);
+    btt.tabIndex = show ? 0 : -1;
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "location");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Players tile status dot sync with assets/app.js
+  function initPlayerDot() {
+    const st = document.querySelector("[data-server-status]");
+    const dot = $("player-dot");
+    const sub = $("player-sub");
+    if (!st || !dot || !sub) return;
+    const sync = () => {
+      const state = st.dataset.state;
+      const map = {
+        online:  ["bg-pine", "Server online"],
+        offline: ["bg-crimson", "Server offline"],
+        loading: ["bg-gold animate-pulse", "Checking server…"]
+      };
+      const [cls, text] = map[state] || map.loading;
+      dot.className = "inline-block w-2 h-2 rounded-full " + cls;
+      sub.textContent = text;
+    };
+    new MutationObserver(sync).observe(st, { attributes: true, attributeFilter: ["data-state"] });
+    sync();
+  }
+
+  function initHomePage() {
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    } else if (snowEnabled) {
+      cancelAnimationFrame(snowAnimId);
+      snowCanvas.style.display = "block";
+      animateSnow();
+    }
+    initPlayerDot();
+  }
+
+  // Highlights tabs in the hero card
+  (function initJoinTabs() {
+    const tabs = Array.from(document.querySelectorAll("#join-steps [role='tab']"));
+    if (!tabs.length) return;
+    const link = $("hl-link");
+    const show = t => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (link) { link.href = t.dataset.href; link.textContent = t.dataset.cta; }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => show(t));
+      t.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); show(n);
+      });
+    });
+  })();
+
+  if (document.readyState === "complete") {
+    initHomePage();
+  } else {
+    window.addEventListener("load", initHomePage);
+  }
+})();
+</script>
 </body>
 </html>
