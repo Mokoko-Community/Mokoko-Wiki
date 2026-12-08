@@ -6,7 +6,7 @@ A small static documentation site for the **Mokoko! Community** Minecraft server
 
 ```
 assets/        shared CSS, JS, logo, icons
-logo.gif/png   optional root-level site logo
+logo.gif       animated browser-tab favicon
 getting-started/
 gameplay/
 fishing/
@@ -35,14 +35,10 @@ frosty blue-and-ice palette. The selection is saved in the browser and shared
 across pages. Both themes keep the frosted-glass panels. The
 shared snowflake mark lives in
 `assets/brand-mark.svg` and is used by the navigation, homepage,
-browser tabs and installable app icons.
+and installable app icons.
 
-To use a custom site logo, put an animated GIF named `logo.gif` in the
-repository root. It appears in the homepage and sidebar branding, including
-the mobile navigation drawer. A transparent PNG named `logo.png` is also
-supported as a fallback. A 512 × 128 px landscape image is recommended (it is
-displayed at up to 180 × 48 px); the built-in Mokoko branding is used
-automatically when both files are absent.
+The animated `logo.gif` in the repository root is used only as the browser-tab
+favicon. The navigation and sidebar keep the built-in Mokoko branding.
 
 Falling snow has been removed. The homepage pairs a floating glass navigation
 bar and full-width glowing string lights, ending at their raised points, with

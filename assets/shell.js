@@ -58,7 +58,6 @@
     + '  </button>'
     + '  <a class="brand" href="' + ROOT + '">'
     + '    <span class="logo-mark"><img src="' + ROOT + 'assets/brand-mark.svg" alt=""></span>'
-    + '    <img class="brand-custom-logo" alt="Mokoko! Community" hidden>'
     + '    <span class="brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '  </a>'
     + '  <nav class="home-nav" aria-label="Main sections">'
@@ -70,7 +69,6 @@
     + '  </nav>'
     + '  <div class="section-nav-slot" id="sectionNavSlot"></div>'
     + '  <div class="topbar-right">'
-    + '    <a class="icon-btn topbar-discord" href="' + DISCORD_URL + '" target="_blank" rel="noopener" aria-label="Join the Mokoko Discord" title="Join the Discord">' + DISCORD_ICON + '</a>'
     + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
     + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
     + '    </button>'
@@ -111,7 +109,6 @@
     + '  <div class="sidebar-head">'
     + '    <a class="sidebar-brand" href="' + ROOT + '">'
     + '      <img class="sidebar-brand-mark" src="' + ROOT + 'assets/brand-mark.svg" alt="">'
-    + '      <img class="brand-custom-logo" alt="Mokoko! Community" hidden>'
     + '      <span class="sidebar-brand-text">'
     + '        <span class="sidebar-brand-name"><span class="brand-hl">Mokoko!</span> Community</span>'
     + '        <span class="sidebar-brand-sub">A quieter kind of Minecraft</span>'
@@ -138,6 +135,24 @@
   var sectionNavSlot = document.getElementById('sectionNavSlot');
   var jumpbar = document.querySelector('main .mk-jumpbar');
   if(topbar && sectionNavSlot && jumpbar){
+    var pageButtons = Array.prototype.slice.call(jumpbar.querySelectorAll('button:not(#snow-toggle)'));
+    if(pageButtons.length){
+      var actionsSlot = document.createElement('div');
+      actionsSlot.className = 'section-actions-slot';
+      pageButtons.forEach(function(button){
+        if(!jumpbar.contains(button)) return;
+        var wrapper = button.closest('.relative');
+        if(wrapper && jumpbar.contains(wrapper) && !wrapper.querySelector('#snow-toggle')){
+          actionsSlot.appendChild(wrapper);
+        }else{
+          actionsSlot.appendChild(button);
+        }
+      });
+      if(actionsSlot.children.length){
+        jumpbar.parentElement.insertBefore(actionsSlot, jumpbar);
+      }
+    }
+
     var scope = jumpbar.parentElement;
     var pageMain = document.querySelector('main');
     while(scope && scope !== document.body){
@@ -157,25 +172,6 @@
   // paints above the mobile drawer and blurs the navigation itself.
   if(shell) shell.insertAdjacentHTML('afterbegin', BACKDROP_HTML);
   else document.body.insertAdjacentHTML('beforeend', BACKDROP_HTML);
-
-  document.querySelectorAll('.brand-custom-logo').forEach(function(img){
-    img.addEventListener('load', function(){
-      if(!img.naturalWidth) return;
-      img.hidden = false;
-      img.parentNode.classList.add('has-custom-logo');
-    });
-    var logoPaths = [ROOT + 'logo.gif', ROOT + 'logo.png'];
-    var logoIndex = 0;
-    img.addEventListener('error', function(){
-      logoIndex += 1;
-      if(logoIndex < logoPaths.length){
-        img.src = logoPaths[logoIndex];
-      }else{
-        img.remove();
-      }
-    });
-    img.src = logoPaths[logoIndex];
-  });
 
   var themeToggle = document.getElementById('themeToggle');
   if(themeToggle){
