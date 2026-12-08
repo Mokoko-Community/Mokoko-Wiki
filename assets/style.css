@@ -478,6 +478,12 @@ body.home.scrolled .topbar{
   pointer-events: none;
 }
 
+#snow-canvas.site-snow-canvas{
+  z-index: 20;
+  width: 100vw;
+  height: 100vh;
+}
+
 .menu-btn{ display: none; }
 
 .menu-toggle svg{ transition: transform .18s ease; }

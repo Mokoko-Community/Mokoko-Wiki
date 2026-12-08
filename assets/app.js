@@ -26,7 +26,27 @@
 
   function setupSharedSnow(){
     var toggle = document.getElementById('globalSnowToggle');
-    if(!toggle || document.getElementById('snow-canvas')) return;
+    var pageCanvas = document.getElementById('snow-canvas');
+    if(pageCanvas){
+      pageCanvas.classList.add('site-snow-canvas');
+      var shell = document.querySelector('.shell');
+      if(shell) shell.insertBefore(pageCanvas, shell.firstChild);
+      else document.body.appendChild(pageCanvas);
+
+      var pageToggle = document.getElementById('snow-toggle');
+      if(pageToggle){
+        function startPageSnow(){
+          if(prefersReducedMotion() || prefersReducedData() || prefersLowEndTouch() ||
+              document.documentElement.classList.contains('calm')) return;
+          if(pageToggle.getAttribute('aria-pressed') === 'true') pageToggle.click();
+          pageToggle.click();
+        }
+        if(document.readyState === 'complete') startPageSnow();
+        else window.addEventListener('load', startPageSnow, {once: true});
+      }
+      return;
+    }
+    if(!toggle) return;
 
     var canvas = document.createElement('canvas');
     canvas.className = 'site-snow-canvas';
@@ -37,7 +57,9 @@
       toggle.title = 'Snowfall is unavailable in this browser';
       return;
     }
-    document.body.appendChild(canvas);
+    var shell = document.querySelector('.shell');
+    if(shell) shell.insertBefore(canvas, shell.firstChild);
+    else document.body.appendChild(canvas);
 
     var width = 0;
     var height = 0;
@@ -114,10 +136,7 @@
     });
 
     resize();
-    var reducedData = false;
-    try{ reducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches; }catch(e){}
-    var lowEnd = isTouch && (navigator.hardwareConcurrency || 8) <= 4;
-    setSnowEnabled(!(prefersReducedMotion() || reducedData || lowEnd));
+    setSnowEnabled(!(prefersReducedMotion() || prefersReducedData() || prefersLowEndTouch()));
   }
 
   function setupWinterEasterEgg(){
@@ -181,6 +200,19 @@
   function prefersReducedMotion(){
     try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
     catch(e){ return false; }
+  }
+
+  function prefersReducedData(){
+    try{ return window.matchMedia('(prefers-reduced-data: reduce)').matches; }
+    catch(e){ return false; }
+  }
+
+  function prefersLowEndTouch(){
+    try{
+      return window.matchMedia('(hover: none)').matches &&
+        typeof navigator.hardwareConcurrency === 'number' &&
+        navigator.hardwareConcurrency <= 4;
+    }catch(e){ return false; }
   }
 
   setupVisibilityPause();
