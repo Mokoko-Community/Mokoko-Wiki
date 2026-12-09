@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="preload" href="../assets/shell.js" as="script">
   <link rel="preload" href="../assets/app.js" as="script">
+  <link rel="preload" href="../assets/brand-mark.svg" as="image" type="image/svg+xml">
   <script src="../assets/shell.js" defer></script>
   <script src="../assets/app.js" defer></script>
 
@@ -382,10 +383,19 @@
 
     /* Favorite Heart Button */
     .mk-fav-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0.25rem;
+      line-height: 1;
       color: rgba(191, 174, 151, 0.45);
       transition: transform .18s ease, color .18s ease, filter .18s ease;
     }
-    .mk-fav-btn:hover {
+    .mk-fav-btn:hover,
+    .mk-fav-btn:focus-visible {
+      background: transparent;
       transform: scale(1.18);
       color: #e0636b;
     }
@@ -724,7 +734,7 @@
       <!-- =================================================================== -->
       <!-- SPLIT EDITORIAL HERO + INTERACTIVE ENCHANTING TABLE CAT             -->
       <!-- =================================================================== -->
-      <section class="pt-1 pb-4">
+      <section class="pt-1">
         <!-- Curved SVG Holiday String-Lights Garland -->
         <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
           <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
@@ -754,7 +764,7 @@
           <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
         </svg>
 
-        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5 mb-8">
+        <div class="grid lg:grid-cols-[1.25fr_1fr] gap-8 items-center mt-5">
           <!-- Left Column -->
           <div class="text-center lg:text-left">
             <div class="eyebrow mb-1">Gameplay · Holiday Edition</div>
@@ -880,13 +890,6 @@
           </div>
         </div>
       </section>
-
-      <!-- Minimalist Frost Divider -->
-      <div class="mk-frost-divider" aria-hidden="true">
-        <div class="mk-frost-divider-line"></div>
-        <span class="text-gold/80 text-xs">✦</span>
-        <div class="mk-frost-divider-line"></div>
-      </div>
 
       <!-- =================================================================== -->
       <!-- SECTION 1: RARITY TIERS OVERVIEW STRIP                              -->
