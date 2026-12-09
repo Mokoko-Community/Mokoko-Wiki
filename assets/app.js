@@ -35,6 +35,18 @@
 
       var pageToggle = document.getElementById('snow-toggle');
       if(pageToggle){
+        if(toggle && document.body.classList.contains('home')){
+          pageToggle.hidden = true;
+          function syncSnowToggle(){
+            var enabled = pageToggle.getAttribute('aria-pressed') === 'true';
+            toggle.setAttribute('aria-pressed', String(enabled));
+            toggle.setAttribute('aria-label', enabled ? 'Turn snowfall off' : 'Turn snowfall on');
+            toggle.title = enabled ? 'Snowfall: on' : 'Snowfall: off';
+          }
+          toggle.addEventListener('click', function(){ pageToggle.click(); });
+          pageToggle.addEventListener('click', syncSnowToggle);
+          syncSnowToggle();
+        }
         function startPageSnow(){
           if(prefersReducedMotion() || prefersReducedData() || prefersLowEndTouch() ||
               document.documentElement.classList.contains('calm')) return;

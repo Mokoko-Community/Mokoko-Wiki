@@ -164,7 +164,8 @@
   }
   var globalSnowToggle = document.getElementById('globalSnowToggle');
   if(globalSnowToggle){
-    globalSnowToggle.hidden = !!document.getElementById('snow-toggle');
+    globalSnowToggle.hidden = !!document.getElementById('snow-toggle') &&
+      !document.body.classList.contains('home');
   }
 
   // The backdrop must live inside .shell's stacking context, otherwise it

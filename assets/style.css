@@ -468,6 +468,11 @@ body.home.scrolled .topbar{
 .icon-btn:active{ transform: scale(.94); }
 
 .global-snow-toggle[hidden]{ display: none !important; }
+.global-snow-toggle[aria-pressed="true"]{
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft-2);
+}
 
 .site-snow-canvas{
   position: fixed;
@@ -3057,7 +3062,6 @@ h2,
   box-shadow: 0 18px 40px -28px var(--shadow-lg), inset 0 1px 0 rgba(255,244,226,.06);
 }
 
-.topbar::after{ display: none; }
 body.home .topbar,
 body.home.scrolled .topbar{
   background: linear-gradient(165deg, rgba(52,36,28,.94), rgba(29,19,16,.96));

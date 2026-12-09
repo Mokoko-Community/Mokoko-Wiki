@@ -30,7 +30,7 @@
   <style>
     body.changelog-page.home .shell{ display:block; padding:0; gap:0; }
     body.changelog-page main.home-main{ max-width:860px; margin:0 auto; padding:calc(var(--topbar-h) + 28px) 0 80px; }
-    .back-home{ display:inline-flex; align-items:center; gap:8px; margin-left:auto; padding:8px 14px; border-radius:999px; border:1px solid var(--btn-ghost-border); background:var(--btn-ghost-bg); color:var(--text); font-family:"Nunito",system-ui,sans-serif; font-weight:800; font-size:.82rem; letter-spacing:.01em; text-decoration:none; white-space:nowrap; }
+    .back-home{ display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; margin-left:6px; min-height:34px; padding:6px 12px; border-radius:999px; border:1px solid var(--btn-ghost-border); background:var(--btn-ghost-bg); color:var(--text); font-family:"Nunito",system-ui,sans-serif; font-weight:800; font-size:.78rem; letter-spacing:.01em; text-decoration:none; white-space:nowrap; }
     .back-home:hover{ background:var(--btn-ghost-bg-hover); color:var(--accent-2); }
     .cl-kicker{ display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
     .cl-title{ margin:0 0 8px; font-family:"Fraunces",Georgia,serif; font-size:clamp(2.2rem,5vw,3.4rem); font-weight:650; letter-spacing:-.02em; line-height:1.05; }
@@ -51,7 +51,8 @@
     .cl-empty{ padding:22px 18px; border-radius:18px; border:1px dashed var(--border-strong); background:var(--surface); color:var(--muted); line-height:1.55; }
     .cl-garland{ display:block; width:100%; height:54px; margin:0 0 8px; }
     @media (max-width:640px){
-      .back-home{ padding:8px 10px; font-size:.75rem; }
+      .back-home{ width:34px; padding:0; }
+      .back-home-label{ display:none; }
       .cl-card{ grid-template-columns:42px minmax(0,1fr); gap:10px; }
       .cl-avatar{ width:42px; height:42px; }
       .cl-time{ margin-left:0; }
@@ -239,9 +240,11 @@
     var link = document.createElement("a");
     link.className = "back-home";
     link.href = new URL("./", location.href).pathname;
-    link.innerHTML = "<span aria-hidden=\"true\">\u2190</span> Back to main page";
-    var slot = document.getElementById("sectionNavSlot");
-    if(slot) bar.insertBefore(link, slot);
+    link.setAttribute("aria-label", "Back to main page");
+    link.title = "Back to main page";
+    link.innerHTML = "<span aria-hidden=\"true\">\u2190</span><span class=\"back-home-label\">Back to main page</span>";
+    var controls = bar.querySelector(".topbar-right");
+    if(controls) controls.appendChild(link);
     else bar.appendChild(link);
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", installBackButton);
