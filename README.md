@@ -43,12 +43,12 @@ logo image.
 
 Falling snow has been removed. The homepage pairs a floating glass navigation
 bar and full-width glowing string lights, ending at their raised points, with
-an open two-column welcome hero and the pixel-art holiday tree from the ranks
+a centered single-column welcome hero and the pixel-art holiday tree from the ranks
 wiki design. Content pages share that tree and a matching branded intro while
 keeping their own section label, title and description.
 
-On the welcome page, typing `mokoko` shows a message; `penguin` or `santa`
-summons one of two custom winter friends.
+The welcome page now uses a single-column hero. Typing `mokoko` shows a
+message; `santa` summons a custom winter friend.
 The homepage's “Mokoko!” heading uses a smoothly blended gold-to-pine gradient.
 The welcome and joining pages show live Java server availability and player
 count, plus copy buttons for the Java address and Bedrock port. Status is polled

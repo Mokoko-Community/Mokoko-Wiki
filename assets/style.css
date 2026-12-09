@@ -488,12 +488,16 @@ body.home.scrolled .topbar{
 }
 
 @media (max-width: 640px){
-  .global-snow-label{ display: none; }
-  .topbar-right .global-snow-toggle{ width: 33px; padding: 0; }
-}
-
-@media (max-width: 360px){
-  .topbar-right .global-snow-toggle{ width: 30px; }
+  .topbar-right .global-snow-toggle{
+    gap: 4px;
+    padding: 0 6px;
+    font-size: .64rem;
+  }
+  .topbar #snow-toggle{
+    gap: 4px !important;
+    padding: 0 6px !important;
+    font-size: .64rem !important;
+  }
 }
 
 .site-snow-canvas{
@@ -3695,7 +3699,7 @@ body::before{
 }
 
 :root[data-theme="frost"] .shell main :is(
-  button:not(.btn):not(.mk-penguin-btn),
+  button:not(.btn),
   input:not([type="checkbox"]):not([type="radio"]),
   select,
   textarea
@@ -3716,8 +3720,8 @@ body::before{
   color: var(--text) !important;
 }
 
-:root[data-theme="frost"] .shell main button:not(.btn):not(.mk-penguin-btn):hover,
-:root[data-theme="frost"] .shell main button:not(.btn):not(.mk-penguin-btn)[aria-pressed="true"],
+:root[data-theme="frost"] .shell main button:not(.btn):hover,
+:root[data-theme="frost"] .shell main button:not(.btn)[aria-pressed="true"],
 :root[data-theme="frost"] .topbar .mk-jumpbar button:not(.btn):hover,
 :root[data-theme="frost"] .topbar .mk-jumpbar button:not(.btn)[aria-pressed="true"]{
   background-color: var(--btn-ghost-bg-hover) !important;
@@ -3803,6 +3807,7 @@ body::before{
   flex: 1 1 auto;
   align-items: center;
   min-width: 0;
+  overflow: hidden;
 }
 
 .section-nav-slot:empty,
@@ -3843,8 +3848,16 @@ body.home .section-nav-slot{
 .topbar .mk-jumpbar > div{ flex: none; }
 .topbar .mk-jumpbar .nav-link{ flex: none; white-space: nowrap; }
 
+body.has-section-nav .topbar .brand{
+  flex: 0 0 auto;
+}
+
+body.has-section-nav .topbar .section-nav-slot{
+  flex: 1 1 0%;
+}
+
 @media (max-width: 960px){
-  .topbar .section-nav-slot{ flex: 1 1 auto; }
+  body.has-section-nav .topbar{ gap: 12px; }
   .topbar .mk-jumpbar{ gap: 4px; }
   .topbar .mk-jumpbar .nav-link{ padding-right: 7px; padding-left: 7px; font-size: .68rem; }
   nav.sidebar .sidebar-body{ display: flex; flex-direction: column; }
@@ -3861,9 +3874,14 @@ body.home .section-nav-slot{
   .topbar .mk-jumpbar .nav-link{ padding: 5px 6px; font-size: .64rem; }
 }
 
-.topbar .mk-jumpbar #snow-toggle{
+.topbar-right .global-snow-toggle{ width: auto; }
+
+.topbar #snow-toggle{
+  display: inline-flex !important;
+  align-items: center !important;
   min-height: 34px !important;
   justify-content: center !important;
+  gap: 6px !important;
   padding: 0 9px !important;
   border: 1px solid transparent !important;
   border-radius: 8px !important;
@@ -3871,12 +3889,18 @@ body.home .section-nav-slot{
   color: var(--muted) !important;
   font: inherit !important;
   font-size: .72rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
   transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease !important;
 }
 
-.topbar .mk-jumpbar #snow-toggle[aria-pressed="true"],
-.topbar .mk-jumpbar #snow-toggle:hover{
+.topbar #snow-toggle[aria-pressed="true"],
+.topbar #snow-toggle:hover{
   border-color: var(--accent-soft-2) !important;
   background: var(--accent-soft) !important;
   color: var(--accent-2) !important;
+}
+
+.topbar #snow-toggle-label{
+  display: inline !important;
 }

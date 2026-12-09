@@ -68,12 +68,12 @@
     + '  </nav>'
     + '  <div class="section-nav-slot" id="sectionNavSlot"></div>'
     + '  <div class="topbar-right">'
-    + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
-    + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
-    + '    </button>'
     + '    <button class="icon-btn global-snow-toggle" id="globalSnowToggle" type="button" aria-pressed="false" aria-label="Turn snowfall on" title="Snowfall: off" hidden>'
     + '      ' + icon('<path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07 19.07 4.93"/><path d="m8 4 4 2 4-2M8 20l4-2 4 2M4 8l2 4-2 4M20 8l-2 4 2 4"/>')
     + '      <span class="global-snow-label">Snow: Off</span>'
+    + '    </button>'
+    + '    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-pressed="' + (currentTheme === 'frost' ? 'true' : 'false') + '" aria-label="Toggle color theme" title="Toggle color theme">'
+    + '      <span class="theme-swatch theme-swatch-' + currentTheme + '" aria-hidden="true"></span>'
     + '    </button>'
     + '    <div class="menu-wrap">'
     + '      <button class="icon-btn menu-toggle" id="linksBtn" aria-label="More links" aria-haspopup="true" aria-expanded="false">'
@@ -148,6 +148,24 @@
         button.remove();
       }
     });
+
+    var pageSnowToggle = jumpbar.querySelector('#snow-toggle');
+    if(pageSnowToggle && !document.body.classList.contains('home')){
+      var snowWrapper = pageSnowToggle.parentElement;
+      var topbarRight = topbar.querySelector('.topbar-right');
+      var themeToggle = topbar.querySelector('#themeToggle');
+      if(topbarRight) topbarRight.insertBefore(pageSnowToggle, themeToggle);
+      if(snowWrapper && snowWrapper !== jumpbar && !snowWrapper.children.length){
+        snowWrapper.remove();
+      }
+    }
+
+    var sectionNav = jumpbar.querySelector('nav');
+    if(sectionNav){
+      Array.prototype.slice.call(jumpbar.children).forEach(function(child){
+        if(!child.contains(sectionNav)) child.remove();
+      });
+    }
 
     var scope = jumpbar.parentElement;
     var pageMain = document.querySelector('main');
