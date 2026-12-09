@@ -3660,7 +3660,8 @@ body::before{
   .mk-tackle-hero,
   .mk-diner-hero,
   .mk-crimson-callout,
-  [class*="mk-"][class*="card"],
+  /* The staff roster supplies its own theme-specific card surfaces. */
+  [class*="mk-"][class*="card"]:not(.mk-admin-card):not(.mk-staff-card):not(.mk-discord-card):not(.mk-empty-card),
   [class*="mk-"][class*="panel"],
   [class*="mk-"][class*="box"],
   [class*="mk-"][class*="stage"],

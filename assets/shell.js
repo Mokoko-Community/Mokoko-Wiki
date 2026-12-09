@@ -163,7 +163,10 @@
     var sectionNav = jumpbar.querySelector('nav');
     if(sectionNav){
       Array.prototype.slice.call(jumpbar.children).forEach(function(child){
-        if(!child.contains(sectionNav)) child.remove();
+        if(!child.contains(sectionNav) &&
+            !(document.body.classList.contains('home') && pageSnowToggle && child.contains(pageSnowToggle))){
+          child.remove();
+        }
       });
     }
 

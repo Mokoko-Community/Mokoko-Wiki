@@ -65,6 +65,20 @@
       --mk-muted: #bfae97;
     }
 
+    :root[data-theme="frost"] {
+      --mk-cocoa-950: #08131d;
+      --mk-cocoa-900: #0b1c29;
+      --mk-cocoa-850: #112737;
+      --mk-cocoa-800: #183448;
+      --mk-gold: #8edcf5;
+      --mk-pine: #79cde5;
+      --mk-ice: #a7e7fa;
+      --mk-lavender: #c4e7f2;
+      --mk-cream: #eaf7ff;
+      --mk-sand: #d2e7f2;
+      --mk-muted: #b6cedc;
+    }
+
     body::before {
       content: "";
       position: fixed;
@@ -80,7 +94,6 @@
     [data-theme="light"] body::before {
       display: none;
     }
-
     .mk-roster,
     .mk-roster *,
     .mk-roster *::before,
@@ -598,25 +611,106 @@
       color: var(--mk-gold);
     }
 
-    [data-theme="frost"] .mk-guide-section {
+    :root[data-theme="frost"] .mk-masthead { border-bottom-color: rgba(158, 218, 242, .24); }
+    :root[data-theme="frost"] .mk-roster-title span {
+      background: linear-gradient(100deg, #e4f8ff 0%, #8edcf5 55%, #79cde5 100%);
+    }
+    :root[data-theme="frost"] .mk-div-accent--gold { box-shadow: 0 0 12px rgba(142, 220, 245, .38); }
+    :root[data-theme="frost"] .mk-div-accent--pine { box-shadow: 0 0 12px rgba(121, 205, 229, .34); }
+    :root[data-theme="frost"] .mk-div-accent--lavender { box-shadow: 0 0 12px rgba(196, 231, 242, .34); }
+
+    :root[data-theme="frost"] .mk-meta-pill,
+    :root[data-theme="frost"] .mk-ign-tag,
+    :root[data-theme="frost"] .mk-scope-chip {
+      background: rgba(8, 19, 29, .82);
+      border-color: rgba(158, 218, 242, .24);
+      color: var(--mk-sand);
+    }
+    :root[data-theme="frost"] .mk-role-pill--gold {
+      background: rgba(142, 220, 245, .14);
+      border-color: rgba(142, 220, 245, .38);
+      color: var(--mk-gold);
+    }
+    :root[data-theme="frost"] .mk-role-pill--pine {
+      background: rgba(121, 205, 229, .13);
+      border-color: rgba(121, 205, 229, .34);
+      color: var(--mk-pine);
+    }
+    :root[data-theme="frost"] .mk-role-pill--lavender {
+      background: rgba(196, 231, 242, .12);
+      border-color: rgba(196, 231, 242, .34);
+      color: var(--mk-lavender);
+    }
+    :root[data-theme="frost"] .mk-ign-tag strong { color: var(--mk-cream); }
+
+    :root[data-theme="frost"] .mk-admin-card {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(142, 220, 245, .13), transparent 55%),
+        linear-gradient(160deg, rgba(17, 39, 55, .92), rgba(8, 19, 29, .97));
+      border-color: rgba(158, 218, 242, .34);
+      outline-color: rgba(158, 218, 242, .18);
+      box-shadow: 0 20px 42px -20px rgba(0, 5, 12, .72), inset 0 1px 0 rgba(228, 248, 255, .08);
+    }
+    :root[data-theme="frost"] .mk-medallion {
+      background: linear-gradient(145deg, rgba(142, 220, 245, .7), rgba(121, 205, 229, .18));
+      box-shadow: 0 10px 24px -10px rgba(0, 5, 12, .66);
+    }
+    :root[data-theme="frost"] .mk-medallion-inner,
+    :root[data-theme="frost"] .mk-staff-avatar,
+    :root[data-theme="frost"] .mk-discord-avatar { background: #08131d; }
+
+    :root[data-theme="frost"] .mk-staff-card {
+      background: linear-gradient(180deg, rgba(17, 39, 55, .9), rgba(8, 19, 29, .96));
+      border-color: rgba(121, 205, 229, .28);
+      border-top-color: var(--mk-pine);
+      box-shadow: 0 14px 30px -18px rgba(0, 5, 12, .7), inset 0 1px 0 rgba(228, 248, 255, .06);
+    }
+    :root[data-theme="frost"] .mk-staff-avatar {
+      border-color: rgba(121, 205, 229, .4);
+    }
+    :root[data-theme="frost"] .mk-staff-duties { border-top-color: rgba(158, 218, 242, .18); }
+    :root[data-theme="frost"] .mk-staff-footer { border-top-color: rgba(121, 205, 229, .24); }
+
+    :root[data-theme="frost"] .mk-discord-card {
+      background:
+        radial-gradient(circle at 95% 20%, rgba(196, 231, 242, .14), transparent 55%),
+        linear-gradient(160deg, rgba(17, 39, 55, .9), rgba(8, 19, 29, .96));
+      border-color: rgba(196, 231, 242, .32);
+      border-left-color: var(--mk-lavender);
+      box-shadow: 0 16px 36px -18px rgba(0, 5, 12, .7), inset 0 1px 0 rgba(228, 248, 255, .06);
+    }
+    :root[data-theme="frost"] .mk-discord-avatar { border-color: rgba(196, 231, 242, .42); }
+    :root[data-theme="frost"] .mk-discord-link {
+      background: rgba(142, 220, 245, .14);
+      border-color: rgba(142, 220, 245, .4);
+      color: var(--mk-gold);
+    }
+    :root[data-theme="frost"] .mk-discord-link:hover { background: rgba(142, 220, 245, .22); }
+
+    :root[data-theme="frost"] .mk-guide-section {
       background: linear-gradient(180deg, rgba(17, 39, 55, .94), rgba(8, 19, 29, .97));
       border-color: rgba(158, 218, 242, .3);
       box-shadow: 0 18px 40px -20px rgba(0, 5, 12, .72);
-      color: #eaf7ff;
+      color: var(--mk-cream);
     }
-    [data-theme="frost"] .mk-guide-title,
-    [data-theme="frost"] .mk-guide-item h3 { color: #eaf7ff; }
-    [data-theme="frost"] .mk-guide-sub { color: #b6cedc; }
-    [data-theme="frost"] .mk-guide-item {
+    :root[data-theme="frost"] .mk-guide-title,
+    :root[data-theme="frost"] .mk-guide-item h3 { color: var(--mk-cream); }
+    :root[data-theme="frost"] .mk-guide-sub { color: var(--mk-muted); }
+    :root[data-theme="frost"] .mk-guide-item {
       background: rgba(8, 19, 29, .82);
       border-color: rgba(158, 218, 242, .2);
-      color: #d2e7f2;
+      color: var(--mk-sand);
     }
-    [data-theme="frost"] .mk-guide-item p { color: #d2e7f2; }
-    [data-theme="frost"] .mk-guide-item a { color: #8edcf5; }
-    [data-theme="frost"] .mk-guide-item code {
+    :root[data-theme="frost"] .mk-guide-item p { color: var(--mk-sand); }
+    :root[data-theme="frost"] .mk-guide-item a { color: var(--mk-gold); }
+    :root[data-theme="frost"] .mk-guide-item code {
       background: rgba(142, 220, 245, .14);
-      color: #8edcf5;
+      color: var(--mk-gold);
+    }
+
+    :root[data-theme="frost"] .mk-empty-card {
+      background: rgba(8, 19, 29, .9);
+      border-color: rgba(158, 218, 242, .34);
     }
 
     .mk-empty-card {
@@ -699,6 +793,18 @@
       }
       .mk-discord-link {
         min-height: 40px;
+      }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      :root[data-theme="frost"] .mk-admin-card,
+      :root[data-theme="frost"] .mk-medallion {
+        box-shadow: 0 8px 18px -12px rgba(0, 5, 12, .64), inset 0 1px 0 rgba(228, 248, 255, .08);
+      }
+      :root[data-theme="frost"] .mk-staff-card,
+      :root[data-theme="frost"] .mk-discord-card,
+      :root[data-theme="frost"] .mk-guide-section {
+        box-shadow: 0 8px 18px -12px rgba(0, 5, 12, .64), inset 0 1px 0 rgba(228, 248, 255, .06);
       }
     }
 
