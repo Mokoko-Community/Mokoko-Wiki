@@ -6,11 +6,11 @@
   <style>html{background:#140d0a}</style>
   <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
   <title>Fishing · Mokoko! Community Wiki</title>
-  <meta name="description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 16 fishing commands.">
+  <meta name="description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 15 fishing commands.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mokoko! Community Wiki">
   <meta property="og:title" content="Fishing · Mokoko! Community Wiki">
-  <meta property="og:description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 16 fishing commands.">
+  <meta property="og:description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 15 fishing commands.">
   <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
   <meta property="og:image:type" content="image/gif">
   <meta property="og:image:width" content="960">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fishing · Mokoko! Community Wiki">
-  <meta name="twitter:description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 16 fishing commands.">
+  <meta name="twitter:description" content="Mokoko's fishing runs on PyroFishingPro — cast for custom-tier fish, level up, earn entropy for rod augments, calculate tier XP, and browse all 15 fishing commands.">
   <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
 
   <!-- Shared Repository Icons, Manifest & Theme Meta -->
@@ -509,7 +509,7 @@
         <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
           <a href="#core-mechanics" data-section="core-mechanics" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚙️ Core Mechanics</a>
           <a href="#tier-xp" data-section="tier-xp" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🐟 Tier XP &amp; Calc</a>
-          <a href="#commands-sec" data-section="commands-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Commands (16)</a>
+          <a href="#commands-sec" data-section="commands-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Commands (15)</a>
         </nav>
 
         <!-- Right Controls -->
@@ -759,7 +759,7 @@
       <!-- =================================================================== -->
       <section id="commands-sec" class="scroll-mt-28 mb-10">
         <div class="mk-sec-rule">
-          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">16 Commands</span>
+          <span class="px-3 py-1 rounded-full bg-pine/15 border border-pine/30 text-pine text-xs font-mono font-bold uppercase tracking-wider">15 Commands</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-0">📜 Fishing Commands</h2>
           <div class="mk-sec-rule-line" aria-hidden="true"></div>
         </div>
@@ -844,7 +844,6 @@
     { cmd: "/fish boosters",       copy: "/fish boosters",   effect: "View your active entropy boosters",                    cat: "Progress", tone: "pine" },
     { cmd: "/fish deliveries",     copy: "/fish deliveries", effect: "Opens the Deliveries menu",                            cat: "Progress", tone: "gold" },
     { cmd: "/fish skills",         copy: "/fish skills",     effect: "View and spend Fishing Skill points",                  cat: "Progress", tone: "pine" },
-    { cmd: "/ft info",             copy: "/ft info",         effect: "View info on the current fishing tournament",          cat: "Events",   tone: "crimson" }
   ];
 
   const CMD_CATEGORIES = [
@@ -853,7 +852,6 @@
     { k: "Economy",  label: "💰 Sell, Gut & Bait (4)" },
     { k: "Progress", label: "📊 Stats & Skills (5)" },
     { k: "Augments", label: "🪄 Augments (2)" },
-    { k: "Events",   label: "🏆 Tournaments (1)" }
   ];
 
   const TONE_STYLES = {
@@ -1026,7 +1024,7 @@
           <div class="text-3xl mb-2">🎣</div>
           <h3 class="font-display font-bold text-white text-lg mb-1">No fishing commands match "${esc(rawQ)}"</h3>
           <p class="text-sm text-slate-400 mb-4">Try searching for another keyword or reset the category filter.</p>
-          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Show All 16 Commands</button>
+          <button type="button" id="cmd-reset-all" class="px-4 py-2 rounded-xl bg-gold/15 border border-gold/40 text-gold text-xs font-semibold hover:bg-gold/25 transition-colors">🔄 Show All 15 Commands</button>
         </div>
       `;
       const rb = $("cmd-reset-all");
