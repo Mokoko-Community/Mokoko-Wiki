@@ -309,8 +309,7 @@
       animation: mkPenguinWave 2.4s ease-in-out infinite;
     }
 
-    html:not([data-theme="light"]) body #mainContent .mk-home #mk-penguin-cloud,
-    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud,
+    html:not([data-theme="light"]):not([data-theme="blue"]) body:not([data-theme="light"]):not([data-theme="blue"]) #mainContent .mk-home #mk-penguin-cloud,
     .mk-penguin-cloud {
       position: relative !important;
       display: flex !important;
@@ -331,6 +330,53 @@
       text-decoration: none !important;
       cursor: pointer !important;
       transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease !important;
+    }
+
+    /* Blue Theme Styling for Changelog Speech Cloud (replaces brown/yellow box) */
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud {
+      background: linear-gradient(165deg, rgba(22, 48, 66, .95), rgba(14, 31, 45, .97)) !important;
+      border: 1.5px solid rgba(117, 183, 204, .52) !important;
+      box-shadow:
+        0 14px 30px -12px rgba(0, 0, 0, .82),
+        inset 0 1px 0 rgba(210, 240, 255, .14) !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud::before,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud::before,
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud::after,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud::after {
+      background: #163042 !important;
+      border-color: rgba(117, 183, 204, .52) !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud .mk-cloud-tail path:first-child,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud .mk-cloud-tail path:first-child {
+      fill: #112636 !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud .mk-cloud-tail path:last-child,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud .mk-cloud-tail path:last-child {
+      stroke: rgba(117, 183, 204, .52) !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud .mk-cloud-title,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud .mk-cloud-title {
+      color: #eef7ff !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud .mk-cloud-cta,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud .mk-cloud-cta {
+      color: #86d0e9 !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud:hover,
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud:focus-visible,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud:hover,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud:focus-visible {
+      border-color: #86d0e9 !important;
+      box-shadow:
+        0 18px 34px -12px rgba(0, 0, 0, .88),
+        0 0 24px rgba(134, 208, 233, .26),
+        inset 0 1px 0 rgba(210, 240, 255, .2) !important;
+    }
+    html[data-theme="blue"] body #mainContent .mk-home #mk-penguin-cloud:hover .mk-cloud-cta,
+    html body[data-theme="blue"] #mainContent .mk-home #mk-penguin-cloud:hover .mk-cloud-cta {
+      color: #bceaff !important;
     }
 
     /* Fluffy Cloud Puffs on Top Edge */
