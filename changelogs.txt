@@ -18,3 +18,61 @@ This is a tets
 Announcement from Ryvern,
 atleast from the txt
 file jay created.
+---
+name: Mokoko
+user: mokoko
+avatar: https://cdn.discordapp.com/embed/avatars/0.png
+time: 2026-12-09 12:51
+Changelog v1.3 (Phase 1)
+This update brings the Christmas season to Mokoko: an advent calendar, new pets and emotes, a new way to get keys, and the Halloween build contest results.
+
+__Advent Calendar__
+Open /calendar to claim a present every day until Dec 31!
+Rewards include money, claim blocks, crate keys, emote keys and three exclusive pets.
+
+Missed the start? You can claim any presents from Day 1 to Day 10 right away—just be sure to claim them before Dec 11!
+From Day 11 onwards, you need to log in every day to claim that day's present. If you miss a day, you can't claim it later!
+
+You need 2 hours of playtime to claim, and each present can be claimed by one account per IP.
+
+__Christmas Pets__
+Three new pets are available as calendar rewards:
+- Blue Gnome (Day 1)
+- Reindeer (Day 10)
+- Santa Claus (Day 25)
+Use /pets to summon them.
+
+__Emotes__
+Emote keys are now part of the calendar rewards (8 in total)! Open your emote key at /emote.
+You can also buy an Emote Key from the Vote Shop for 8 vote points.
+
+__Mystery Dust Exchanger__
+The Mystery Dust NPC exchanger is now available at /warp crates. Trade your dust for keys!
+
+__Halloween Build Contest Winners__
+Congratulations to everyone who took part! Here are the winners:
+
+1st Place: anibisa and bbsk
+3x Radiant Keys
+1x Chibi Pet
+5x Emote Keys
+$100k
+
+2nd Place: BaBaBishTa, DrageAglet, lalalala and nicasia
+2x Radiant Keys
+1x Chibi Pet
+3x Emote Keys
+$50k
+
+Winners, please create a ticket to claim your rewards!
+
+__Fixes__
+Fixed chat colors not unlocking at Rank XI.
+If you reached Rank XI but still don't have access to custom colors, create a ticket and we will sort it out.
+
+__Upcoming: Phase 2 of v1.3__
+» Mokoko! Crates Rework
+» Fishing Tournament and Market Updates
+» New Dark Auctions
+» Christmas Crate
+» Grappling Hook
