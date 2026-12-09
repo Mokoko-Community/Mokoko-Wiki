@@ -1,27 +1,7 @@
 ---
-name: Mokoko
-user: mokoko
-avatar: 
-time: 2026-12-08 21:00
-Welcome to the changelog. Edit this file to post an update. Each post starts with --- on its own line.
----
-name: Staff
-user: staff
-time: 2026-12-08 21:30
-Newest posts go at the bottom.
-This line stays in the same message.
----
 name: Ryvern
 user: Ryyvern
-time: 2026-12-31 00:00
-This is a tets
-Announcement from Ryvern,
-atleast from the txt
-file jay created.
----
-name: Ryvern
-user: Ryyvern
-avatar: https://cdn.discordapp.com/embed/avatars/674267260394799104.png
+avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
 time: 2026-12-09 12:54
 🎄 CHANGELOG v1.3 (PHASE 1)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
