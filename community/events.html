@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>html{background:#140d0a}</style>
   <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-  <title>Events &amp; Harbour Board · Mokoko! Community Wiki</title>
-  <meta name="description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <title>Events, Advent Calendar &amp; Harbour Board · Mokoko! Community Wiki</title>
+  <meta name="description" content="December Advent Calendar (/calendar) daily rewards, Crabmas event countdown, secret NPC locations, and daily Harbour Board deals on the Mokoko Minecraft server.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mokoko! Community Wiki">
   <meta property="og:title" content="Events &amp; Harbour Board · Mokoko! Community Wiki">
-  <meta property="og:description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <meta property="og:description" content="December Advent Calendar (/calendar) daily rewards, Crabmas event countdown, secret NPC locations, and daily Harbour Board deals on the Mokoko Minecraft server.">
   <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
   <meta property="og:image:type" content="image/gif">
   <meta property="og:image:width" content="960">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Events &amp; Harbour Board · Mokoko! Community Wiki">
-  <meta name="twitter:description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <meta name="twitter:description" content="December Advent Calendar (/calendar) daily rewards, Crabmas event countdown, secret NPC locations, and daily Harbour Board deals on the Mokoko Minecraft server.">
   <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
 
   <!-- Shared Repository Icons, Manifest & Theme Meta -->
@@ -361,6 +361,224 @@
       color: #f2b857;
       white-space: nowrap;
     }
+    .mk-key-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(179, 158, 235, .16);
+      border: 1px solid rgba(179, 158, 235, .38);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #c8b6ff;
+      white-space: nowrap;
+    }
+    .mk-npc-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.65rem;
+      background: rgba(20, 13, 10, .78);
+      border: 1px solid rgba(165, 201, 217, .28);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #a5c9d9;
+      margin-bottom: 0.75rem;
+    }
+    .mk-npc-loc strong {
+      color: #fff4e2;
+      font-weight: 700;
+    }
+    .mk-bonus-box {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.85rem;
+      background: rgba(20, 13, 10, .72);
+      border: 1px dashed rgba(242, 184, 87, .26);
+      font-size: 0.78rem;
+      color: #e2d2bb;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .mk-bonus-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+
+    /* =========================================================
+       DECEMBER ADVENT CALENDAR (/calendar)
+       ========================================================= */
+    .mk-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .mk-cal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .mk-cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1180px) {
+      .mk-cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    }
+
+    .mk-cal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 0.85rem;
+      border-radius: 1.05rem;
+      background: linear-gradient(175deg, rgba(52, 36, 28, .86), rgba(31, 21, 17, .94));
+      border: 1px solid rgba(242, 184, 87, .20);
+      box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .06);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .mk-cal-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .55);
+      box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .82), 0 0 18px rgba(242, 184, 87, .14);
+    }
+    .mk-cal-card.is-pet {
+      border-color: rgba(224, 99, 107, .48);
+      background: linear-gradient(165deg, rgba(72, 36, 40, .86), rgba(33, 21, 19, .95));
+    }
+    .mk-cal-card.is-holiday {
+      border-color: rgba(242, 184, 87, .55);
+      background: linear-gradient(165deg, rgba(74, 50, 30, .90), rgba(33, 22, 17, .96));
+    }
+    .mk-cal-card.is-mystery {
+      border: 1px dashed rgba(179, 158, 235, .42);
+      background: linear-gradient(165deg, rgba(44, 34, 56, .88), rgba(24, 18, 28, .96));
+    }
+    .mk-cal-card.is-mystery:hover {
+      border-color: rgba(179, 158, 235, .75);
+      box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .82), 0 0 18px rgba(179, 158, 235, .18);
+    }
+    .mk-cal-card.is-selected {
+      border: 1.5px solid #f2b857 !important;
+      box-shadow: 0 0 0 3px rgba(242, 184, 87, .22), 0 18px 34px -14px rgba(0, 0, 0, .85) !important;
+    }
+    .mk-cal-card.is-today {
+      border-color: rgba(125, 191, 138, .72);
+    }
+
+    .mk-cal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 0.45rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      line-height: 1.25;
+      width: 100%;
+    }
+    .mk-cal-chip--gold {
+      background: rgba(242, 184, 87, .14);
+      border: 1px solid rgba(242, 184, 87, .32);
+      color: #f2b857;
+    }
+    .mk-cal-chip--pine {
+      background: rgba(125, 191, 138, .14);
+      border: 1px solid rgba(125, 191, 138, .32);
+      color: #7dbf8a;
+    }
+    .mk-cal-chip--ice {
+      background: rgba(165, 201, 217, .14);
+      border: 1px solid rgba(165, 201, 217, .32);
+      color: #a5c9d9;
+    }
+    .mk-cal-chip--lavender {
+      background: rgba(179, 158, 235, .15);
+      border: 1px solid rgba(179, 158, 235, .35);
+      color: #c8b6ff;
+    }
+    .mk-cal-chip--crimson {
+      background: rgba(224, 99, 107, .18);
+      border: 1px solid rgba(224, 99, 107, .42);
+      color: #ff9aa1;
+    }
+    .mk-cal-chip--mystery {
+      background: rgba(179, 158, 235, .12);
+      border: 1px dashed rgba(179, 158, 235, .36);
+      color: #cbb9ff;
+    }
+
+    .mk-cal-filter {
+      padding: 0.42rem 0.8rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(242, 184, 87, .2);
+      background: rgba(20, 13, 10, .75);
+      color: #e2d2bb;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .mk-cal-filter:hover {
+      border-color: rgba(165, 201, 217, .48);
+      color: #fff4e2;
+    }
+    .mk-cal-filter[aria-pressed="true"] {
+      background: rgba(242, 184, 87, .22);
+      border-color: #f2b857;
+      color: #f2b857;
+    }
+
+    [data-theme="light"] .mk-cal-card {
+      background: linear-gradient(180deg, rgba(255, 250, 242, .96), rgba(246, 237, 224, .97));
+      border-color: rgba(166, 114, 28, .28);
+      box-shadow: 0 10px 22px -14px rgba(60, 40, 20, .15);
+    }
+    [data-theme="light"] .mk-cal-card.is-pet {
+      background: linear-gradient(180deg, rgba(255, 242, 242, .97), rgba(248, 230, 230, .97));
+      border-color: rgba(168, 50, 62, .42);
+    }
+    [data-theme="light"] .mk-cal-card.is-holiday {
+      background: linear-gradient(180deg, rgba(255, 248, 232, .97), rgba(248, 236, 212, .97));
+      border-color: rgba(180, 120, 20, .48);
+    }
+    [data-theme="light"] .mk-cal-card.is-mystery {
+      background: linear-gradient(180deg, rgba(248, 244, 255, .97), rgba(238, 231, 248, .97));
+      border: 1px dashed rgba(115, 82, 186, .42);
+    }
+    [data-theme="light"] .mk-cal-chip--mystery {
+      background: rgba(115, 82, 186, .10);
+      border: 1px dashed rgba(115, 82, 186, .35);
+      color: #5b3aa6;
+    }
+    [data-theme="light"] .mk-cal-chip--gold { color: #8a5406; }
+    [data-theme="light"] .mk-cal-chip--pine { color: #2b6a3d; }
+    [data-theme="light"] .mk-cal-chip--ice { color: #2c6280; }
+    [data-theme="light"] .mk-cal-chip--lavender { color: #5b3aa6; }
+    [data-theme="light"] .mk-cal-chip--crimson { color: #a8323e; }
+    [data-theme="light"] .mk-cal-filter {
+      background: #f7efe2;
+      border-color: rgba(166, 114, 28, .28);
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-cal-filter[aria-pressed="true"] {
+      background: rgba(212, 148, 36, .22);
+      border-color: rgba(180, 120, 20, .65);
+      color: #8a5406;
+    }
+    [data-theme="light"] .mk-events .text-lavender { color: #5b3aa6 !important; }
 
     /* Calm Mode */
     .calm #snow-canvas,
@@ -422,6 +640,22 @@
     [data-theme="light"] .mk-deal-list .q { color: #6e5440; }
     [data-theme="light"] .mk-deal-list .dots { border-bottom-color: rgba(166, 114, 28, 0.32); }
     [data-theme="light"] .mk-deal-list .p { color: #8a5406; }
+    [data-theme="light"] .mk-key-badge {
+      background: rgba(115, 82, 186, .12);
+      border-color: rgba(115, 82, 186, .34);
+      color: #5b3aa6;
+    }
+    [data-theme="light"] .mk-npc-loc {
+      background: #f5ead8;
+      border-color: rgba(44, 98, 128, .32);
+      color: #2c6280;
+    }
+    [data-theme="light"] .mk-npc-loc strong { color: #23160f; }
+    [data-theme="light"] .mk-bonus-box {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, .34);
+      color: #4a3525;
+    }
     [data-theme="light"] .mk-events .text-white { color: #23160f !important; }
     [data-theme="light"] .mk-events .text-slate-200,
     [data-theme="light"] .mk-events .text-slate-300 { color: #4a3525 !important; }
@@ -471,7 +705,9 @@
       .mk-events .nav-link,
       #snow-toggle,
       #set-btn,
-      #today-btn {
+      #today-btn,
+      #cal-today-btn,
+      #cal-more-btn {
         min-height: 40px;
         display: inline-flex;
         align-items: center;
@@ -504,10 +740,10 @@
     .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}
     .p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
     .px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
-    .py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+    .py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
     .pb-4{padding-bottom:1rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}
     .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mb-10{margin-bottom:2.5rem}
-    .mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
+    .mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
     .space-y-1 > :not([hidden]) ~ :not([hidden]){margin-top:.25rem}
     .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-8{width:2rem}.h-8{height:2rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-52{width:13rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}
     .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
@@ -517,7 +753,7 @@
     .text-left{text-align:left}.text-center{text-align:center}
     .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
     .text-white{color:rgb(255 244 226 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}
-    .text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-pine{color:rgb(125 191 138 / 1)}.text-crimson{color:rgb(224 99 107 / 1)}
+    .text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-pine{color:rgb(125 191 138 / 1)}.text-crimson{color:rgb(224 99 107 / 1)}.text-lavender{color:rgb(179 158 235 / 1)}.bg-lavender\/15{background-color:rgb(179 158 235 / .15)}.border-lavender\/35{border-color:rgb(179 158 235 / .35)}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / .1)}.bg-gold\/15{background-color:rgb(242 184 87 / .15)}.bg-gold\/20{background-color:rgb(242 184 87 / .2)}
     .bg-ice{background-color:rgb(165 201 217 / 1)}.bg-ice\/10{background-color:rgb(165 201 217 / .1)}.bg-ice\/15{background-color:rgb(165 201 217 / .15)}.bg-ice\/20{background-color:rgb(165 201 217 / .2)}
     .bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/15{background-color:rgb(125 191 138 / .15)}.bg-pine\/20{background-color:rgb(125 191 138 / .2)}
@@ -530,7 +766,7 @@
     .border-crimson\/30{border-color:rgb(224 99 107 / .3)}.border-crimson\/35{border-color:rgb(224 99 107 / .35)}
     .fixed{position:fixed}.relative{position:relative}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-0{right:0}.right-6{right:1.5rem}.z-40{z-index:40}.z-50{z-index:50}
     .opacity-0{opacity:0}.pointer-events-none{pointer-events:none}.overflow-x-auto{overflow-x:auto}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}
-    .shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / .45)}
+    .shadow-lg{box-shadow:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1)}.shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / .45)}
     .-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
     .translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
     .translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
@@ -551,7 +787,7 @@
       .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
     @media (min-width:1024px){
-      .lg\:grid-cols-\[1\.15fr_1fr\]{grid-template-columns:1.15fr 1fr}
+      .lg\:grid-cols-\[1\.15fr_1fr\]{grid-template-columns:1.15fr 1fr}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
       .lg\:mx-0{margin-left:0;margin-right:0}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}
     }
   </style>
@@ -600,6 +836,7 @@
       <!-- Sticky Section Jump Pill Bar (Sits below #topbarSlot) -->
       <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
         <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#calendar-sec" data-section="calendar-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🎄 Advent Calendar</a>
           <a href="#crabmas-sec" data-section="crabmas-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🦀 Crabmas Event</a>
           <a href="#board-sec" data-section="board-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚓ Harbour Board</a>
           <a href="#rules-sec" data-section="rules-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Rules &amp; Contracts</a>
@@ -686,8 +923,16 @@
               Crabmas runs <strong class="text-white">December 12 to January 1</strong>. Find the crab, collect orbs, and fight the boss for the <span class="text-ice font-semibold">Snow Globe</span>—plus check daily deals at the docks.
             </p>
 
-            <!-- 3 Crisp Spec Callout Pills -->
+            <!-- Crisp Spec Callout Pills -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <button
+                type="button"
+                onclick="copyText('/calendar', 'Copied /calendar')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-gold/15 border border-gold/40 text-xs font-semibold text-slate-200 transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span class="font-mono font-bold text-gold">/calendar</span> Advent Rewards
+              </button>
               <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-crimson/35 text-xs font-semibold text-slate-200">
                 <span class="w-2 h-2 rounded-full bg-crimson"></span>
                 <span class="font-mono font-bold text-crimson">Dec 12 – Jan 1</span> Crabmas Window
@@ -698,15 +943,6 @@
               >
                 <span class="w-2 h-2 rounded-full bg-gold"></span>
                 <span class="font-mono font-bold text-gold">7</span> Daily Deal Rotations
-              </a>
-              <a
-                href="https://discord.gg/2gbfRfr4DE"
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/30 text-xs font-semibold text-slate-200 no-underline transition-colors"
-              >
-                <span class="w-2 h-2 rounded-full bg-pine"></span>
-                <span class="font-mono font-bold text-pine">#events</span> on Discord ↗
               </a>
             </div>
           </div>
@@ -754,6 +990,143 @@
       <!-- Minimalist Frost Divider -->
       <div class="mk-frost-divider" aria-hidden="true">
         <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">🎄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TOP SECTION: DECEMBER ADVENT CALENDAR (/calendar)                   -->
+      <!-- =================================================================== -->
+      <section id="calendar-sec" class="scroll-mt-28">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-display italic text-lg text-crimson">December 1 – 31 · Daily Presents</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">🎄 Advent Calendar</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">
+              Open one present every day in December using <button type="button" onclick="copyText('/calendar', 'Copied /calendar')" class="font-mono font-bold text-gold bg-gold/15 hover:bg-gold/25 border border-gold/35 px-2 py-0.5 rounded-lg transition-colors">/calendar</button>. Equip pets at <button type="button" onclick="copyText('/pets', 'Copied /pets')" class="font-mono text-xs text-ice bg-ice/15 hover:bg-ice/20 border border-ice/30 px-1.5 py-0.5 rounded transition-colors">/pets</button> and open emote keys at <button type="button" onclick="copyText('/emote', 'Copied /emote')" class="font-mono text-xs text-pine bg-pine/15 hover:bg-pine/20 border border-pine/30 px-1.5 py-0.5 rounded transition-colors">/emote</button>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="cal-today-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-colors"
+            >
+              🎁 Today’s Door
+            </button>
+            <button
+              type="button"
+              onclick="copyText('/calendar', 'Copied /calendar')"
+              class="px-3.5 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-mono text-xs font-bold text-gold transition-colors"
+            >
+              📋 Copy /calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- 31-Day Cumulative Rewards Summary Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-gold tabular-nums">$100,000</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Total Coins</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-pine tabular-nums">5,000</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Claimblocks</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-lavender tabular-nums">20</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Mystic Keys</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-ice tabular-nums">12</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Radiant Keys</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-ice tabular-nums">15</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Fishing Keys</div>
+          </div>
+          <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+            <div class="font-mono text-lg sm:text-xl font-extrabold text-crimson tabular-nums">8 + 3 Pets</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Emote Keys &amp; Pets</div>
+          </div>
+        </div>
+
+        <!-- Selected Day Spotlight Inspector -->
+        <div id="cal-spotlight" class="mk-glass-card mk-sheen-card rounded-2xl p-4 sm:p-5 border-gold/35 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="cal-spot-badge" class="px-2.5 py-0.5 rounded-lg bg-gold/20 border border-gold/40 font-mono text-xs font-bold text-gold">Day 1 · Tue, Dec 1</span>
+              <span id="cal-spot-tag" class="px-2.5 py-0.5 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-[11px] font-bold text-crimson">Opening Day · Blue Gnome Pet</span>
+            </div>
+            <p id="cal-spot-msg" class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-2"></p>
+            <div id="cal-spot-rewards" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="cal-spot-actions" class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="copyText('/calendar', 'Copied /calendar')" class="px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors">
+              📋 /calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- Reward Filter Pills -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3 sm:p-4 border-gold/25 shadow-xl mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="cal-filters" role="group" aria-label="Filter calendar rewards">
+            <button type="button" data-cal-filter="all" aria-pressed="true" class="mk-cal-filter">✨ All Days (31)</button>
+            <button type="button" data-cal-filter="pet" aria-pressed="false" class="mk-cal-filter">🐾 Pets (2)</button>
+            <button type="button" data-cal-filter="radiant" aria-pressed="false" class="mk-cal-filter">💎 Radiant Keys (5)</button>
+            <button type="button" data-cal-filter="mystic" aria-pressed="false" class="mk-cal-filter">🗝️ Mystic Keys (10)</button>
+            <button type="button" data-cal-filter="emote" aria-pressed="false" class="mk-cal-filter">🎭 Emote Keys (5)</button>
+            <button type="button" data-cal-filter="cb" aria-pressed="false" class="mk-cal-filter">🧱 Claimblocks (8)</button>
+            <button type="button" data-cal-filter="money" aria-pressed="false" class="mk-cal-filter">💰 Coins (10)</button>
+          </div>
+          <span id="cal-filter-count" class="font-mono text-xs text-slate-400">Showing all 31 days</span>
+        </div>
+
+        <!-- 31-Day Advent Calendar Grid -->
+        <div id="cal-grid" class="mk-cal-grid" aria-label="December 1 to 31 Advent Calendar rewards"></div>
+
+        <!-- Expand / Collapse Advent Calendar Button -->
+        <div id="cal-more-wrap" class="mt-6 mb-6 flex flex-col items-center gap-2" hidden>
+          <button
+            type="button"
+            id="cal-more-btn"
+            class="px-5 py-2.5 rounded-2xl mk-glass-card mk-no-stitch hover:border-gold/60 bg-gold/15 hover:bg-gold/25 border-gold/40 text-gold text-xs sm:text-sm font-semibold shadow-lg transition-colors inline-flex items-center gap-2.5"
+          ></button>
+          <span id="cal-more-hint" class="text-[11px] font-mono text-slate-400"></span>
+        </div>
+
+        <!-- Detailed Advent Calendar Guide (3 Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center text-lg mb-2.5">🎁</div>
+            <h3 class="font-display font-bold text-white text-base mb-1">One Present Per Day</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-0">
+              Run <code class="font-mono text-gold">/calendar</code> once each day from <strong class="text-white">December 1 to December 31</strong> to unwrap that day’s gift. Click any door above to inspect its exact payout.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="w-9 h-9 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson flex items-center justify-center text-lg mb-2.5">🐾</div>
+            <h3 class="font-display font-bold text-white text-base mb-1">3 Exclusive Holiday Pets</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-0">
+              Unlock the <strong class="text-white">Blue Gnome Pet</strong> (Day 1), <strong class="text-white">Reindeer Pet</strong> (Day 10), and a <strong class="text-lavender">secret festive pet</strong> hidden among the mystery days. Summon them anytime via <code class="font-mono text-ice">/pets</code>.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-5">
+            <div class="w-9 h-9 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-lg mb-2.5">🗝️</div>
+            <h3 class="font-display font-bold text-white text-base mb-1">Keys, Coins &amp; Claimblocks</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-0">
+              Redeem <strong class="text-lavender">Mystic</strong>, <strong class="text-ice">Radiant</strong>, and <strong class="text-ice">Fishing Keys</strong> at spawn crates, open <strong class="text-gold">Emote Keys</strong> with <code class="font-mono text-pine">/emote</code>, and spend coins or claimblocks right away.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
         <span class="text-ice/70 text-xs">❄</span>
         <div class="mk-frost-divider-line"></div>
       </div>
@@ -766,7 +1139,7 @@
           <div>
             <span class="font-display italic text-lg text-gold">Daily Harbour Chalkboard</span>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">⚓ Harbour Board</h2>
-            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Pick a day to inspect orders from <strong class="text-white">The Fence</strong> and <strong class="text-white">The Tavern Keeper</strong>. A green dot marks today.</p>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Pick a day to inspect deals from <strong class="text-white">Black Market</strong> and <strong class="text-white">The Tavern Keeper</strong>. A green dot marks today.</p>
           </div>
           <button
             id="today-btn"
@@ -777,6 +1150,25 @@
           </button>
         </div>
 
+        <!-- Secret NPC Locations Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 border-crimson/35 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-display font-bold text-white text-base">🏴‍☠️ Black Market <span class="font-mono text-xs text-crimson">(Secret NPC)</span></div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">📍 Located somewhere in <strong class="text-gold">Fishing District</strong></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-[11px] font-bold text-crimson shrink-0">Secret NPC</span>
+          </div>
+
+          <div class="mk-glass-card mk-no-stitch rounded-2xl p-4 border-gold/35 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-display font-bold text-white text-base">🍺 Tavern Keeper <span class="font-mono text-xs text-gold">(Secret NPC)</span></div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">📍 Located somewhere in the <strong class="text-gold">Brewery</strong></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[11px] font-bold text-gold shrink-0">Secret NPC</span>
+          </div>
+        </div>
+
         <!-- Day Picker Bar -->
         <div class="mk-glass-card mk-no-stitch rounded-2xl p-3 sm:p-4 border-gold/25 shadow-xl mb-6 flex flex-wrap items-center justify-between gap-3">
           <nav class="flex flex-wrap gap-1.5" id="tabs" aria-label="Pick a day"></nav>
@@ -785,35 +1177,63 @@
 
         <!-- Two Harbour Board Columns -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- The Fence -->
+          <!-- Black Market -->
           <section class="mk-glass-card mk-sheen-card rounded-3xl p-6 flex flex-col justify-between border-gold/25">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <h3 class="font-display text-2xl font-extrabold text-white mb-0">🏴‍☠️ The Fence</h3>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-2xl font-extrabold text-white mb-0">🏴‍☠️ Black Market</h3>
                 <span class="px-2.5 py-0.5 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-[11px] font-bold text-crimson">4 Deals / Day</span>
               </div>
-              <p class="text-sm text-slate-400 mb-4">Black Market. Four deals a day, once each.</p>
+              <div class="mk-npc-loc">📍 <strong>Secret NPC</strong> · Located somewhere in Fishing District</div>
+              <p class="text-sm text-slate-400 mb-3">Four contraband deals a day, once each (+1 Rep &amp; +1 Heat per sale).</p>
               <ul id="bm" class="mk-deal-list"></ul>
             </div>
-            <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
-              <span class="font-semibold text-slate-300">Day total</span>
-              <b id="bmt" class="font-mono text-base font-extrabold text-pine"></b>
+
+            <div>
+              <div class="mk-bonus-box">
+                <div class="mk-bonus-row">
+                  <span>✨ <strong>Clean Sweep Bonus</strong> (all 4 daily deals)</span>
+                  <span class="font-mono font-bold text-gold">+400 coins</span>
+                </div>
+                <div class="mk-bonus-row">
+                  <span>📜 <strong>Weekly Contract</strong> (25+ Rep · 16× Blaze Rod)</span>
+                  <span class="font-mono font-bold text-pine">1,500 coins + Key</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
+                <span class="font-semibold text-slate-300">Day total (w/ Clean Sweep)</span>
+                <b id="bmt" class="font-mono text-base font-extrabold text-pine"></b>
+              </div>
             </div>
           </section>
 
           <!-- The Tavern Keeper -->
           <section class="mk-glass-card mk-sheen-card rounded-3xl p-6 flex flex-col justify-between border-gold/25">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center justify-between gap-2 mb-2">
                 <h3 class="font-display text-2xl font-extrabold text-white mb-0">🍺 The Tavern Keeper</h3>
                 <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[11px] font-bold text-gold">3 Orders / Day</span>
               </div>
-              <p class="text-sm text-slate-400 mb-4">Three food orders a day, once each.</p>
+              <div class="mk-npc-loc">📍 <strong>Secret NPC</strong> · Located somewhere in the Brewery</div>
+              <p class="text-sm text-slate-400 mb-3">Three food orders a day, once each (+1 Regular point per order).</p>
               <ul id="tv" class="mk-deal-list"></ul>
             </div>
-            <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
-              <span class="font-semibold text-slate-300">Day total</span>
-              <b id="tvt" class="font-mono text-base font-extrabold text-pine"></b>
+
+            <div>
+              <div class="mk-bonus-box">
+                <div class="mk-bonus-row">
+                  <span>🎉 <strong>Weekly Special</strong> (15+ Regular pts · 8× Cake)</span>
+                  <span class="font-mono font-bold text-gold">1,500 coins + Key</span>
+                </div>
+                <div class="mk-bonus-row">
+                  <span>⭐ <strong>Tavern Ranks</strong></span>
+                  <span class="font-mono text-xs text-ice">Regular (15) · Legend (60)</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
+                <span class="font-semibold text-slate-300">Day total</span>
+                <b id="tvt" class="font-mono text-base font-extrabold text-pine"></b>
+              </div>
             </div>
           </section>
         </div>
@@ -833,31 +1253,31 @@
         <div class="text-center max-w-2xl mx-auto mb-8">
           <span class="font-display italic text-lg text-pine">Harbour Ledger</span>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">📜 Rules &amp; Weekly Contracts</h2>
-          <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">How daily resets, heat limits, and weekly contracts work on the Harbour Board.</p>
+          <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">How daily resets, heat caps, secret NPC locations, and weekly contracts work.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
           <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
-            <div class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl mb-3">🕛</div>
-            <h3 class="font-display font-bold text-white text-lg mb-1.5">Midnight Server Reset</h3>
+            <div class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl mb-3">🧭</div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Secret NPCs &amp; Daily Reset</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">
-              Deals change at <strong class="text-white">midnight server time</strong>, so your local day may differ by a few hours. Each daily deal can be completed once per day.
+              Find <strong class="text-white">Black Market</strong> in the <strong class="text-gold">Fishing District</strong> and <strong class="text-white">The Tavern Keeper</strong> in the <strong class="text-gold">Brewery</strong>. Deals reset at <strong class="text-white">midnight server time</strong>.
             </p>
           </div>
 
           <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson flex items-center justify-center text-xl mb-3">🔥</div>
-            <h3 class="font-display font-bold text-white text-lg mb-1.5">The Fence &amp; Heat Cap</h3>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Black Market Heat &amp; Ranks</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">
-              The Fence stops buying at <strong class="text-crimson">10 heat</strong> in an hour. The weekly contract needs <strong class="text-gold">25 reputation</strong> to unlock.
+              Selling stops at <strong class="text-crimson">10 Heat</strong> per hour (+1 Heat/sale). Earn +1 Reputation per deal to reach <strong class="text-gold">Trusted (25 Rep)</strong> for the Weekly Contract and <strong class="text-white">Partner (100 Rep)</strong>.
             </p>
           </div>
 
           <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
             <div class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-xl mb-3">🍲</div>
-            <h3 class="font-display font-bold text-white text-lg mb-1.5">Tavern Weekly Special</h3>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Tavern Ranks &amp; Crate Keys</h3>
             <p class="text-sm text-slate-300 leading-relaxed mb-0">
-              The Tavern’s weekly special needs <strong class="text-pine">15 Regular points</strong>. Fulfill daily food orders to build up your standing.
+              Earn +1 Regular point per order to reach <strong class="text-pine">Regular (15 pts)</strong> for the Weekly Special and <strong class="text-white">Local Legend (60 pts)</strong>. Rare &amp; weekend orders also award a <strong class="text-gold">Mystic Crate Key</strong>.
             </p>
           </div>
         </div>
@@ -894,25 +1314,7 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-
-  // =========================================================================
-  // 1. HARBOUR BOARD DATA & DAILY RENDERER (ALL 7 DAYS VERBATIM)
-  // =========================================================================
-  const DATA = {
-    "Mon": { "bm": [["Rotten Flesh", 32, 8], ["String", 32, 12], ["Ender Pearl", 8, 30], ["Leather", 16, 16]], "tv": [["Beetroot Soup", 8, 70], ["Honey Bottle", 8, 90], ["Cookie", 32, 60]] },
-    "Tue": { "bm": [["Bone", 32, 12], ["Gunpowder", 16, 20], ["Magma Cream", 8, 24], ["Feather", 32, 10]], "tv": [["Mushroom Stew", 8, 80], ["Bread", 32, 70], ["Milk Bucket", 4, 60]] },
-    "Wed": { "bm": [["Spider Eye", 16, 12], ["Slime Ball", 16, 24], ["Blaze Rod", 8, 40], ["Ink Sac", 16, 12]], "tv": [["Rabbit Stew", 4, 100], ["Pumpkin Pie", 8, 80], ["Baked Potato", 32, 60]] },
-    "Thu": { "bm": [["Rotten Flesh", 32, 8], ["Gunpowder", 16, 20], ["Ghast Tear", 4, 50], ["Leather", 16, 16]], "tv": [["Steak", 32, 90], ["Sweet Berries", 32, 50], ["Honey Bottle", 8, 90]] },
-    "Fri": { "bm": [["String", 32, 12], ["Ender Pearl", 8, 30], ["Phantom Membrane", 8, 40], ["Feather", 32, 10]], "tv": [["Cake", 2, 120], ["Golden Carrot", 8, 100], ["Apple", 16, 60]] },
-    "Sat": { "bm": [["Bone", 32, 12], ["Slime Ball", 16, 24], ["Blaze Rod", 8, 40], ["Ghast Tear", 4, 50]], "tv": [["Cooked Cod", 16, 70], ["Pumpkin Pie", 16, 160], ["Mushroom Stew", 8, 80]] },
-    "Sun": { "bm": [["Spider Eye", 16, 12], ["Magma Cream", 8, 24], ["Phantom Membrane", 8, 40], ["Ink Sac", 16, 12]], "tv": [["Cake", 3, 180], ["Porkchop", 32, 90], ["Dried Kelp", 32, 50]] }
-  };
-
-  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   const now = new Date();
-  const todayIdx = (now.getDay() + 6) % 7;
-  let sel = todayIdx;
 
   const esc = t => String(t)
     .replace(/&/g, "&amp;")
@@ -921,15 +1323,295 @@
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-  const row = r => `<li><span class="n">${esc(r[0])}</span><span class="q">×${r[1]}</span><span class="dots" aria-hidden="true"></span><span class="p">${r[2]} coins</span></li>`;
-  const sum = a => `${a.reduce((t, r) => t + r[2], 0)} coins`;
+  // =========================================================================
+  // 0. DECEMBER ADVENT CALENDAR (/calendar) DATA & RENDERER
+  // =========================================================================
+  const ADVENT_DAYS = [{"day": 1, "dow": "Tue", "tag": "Opening Day · Blue Gnome Pet", "msg": "Day 1 present claimed! You received: $3,000, 1 Fishing Key, Blue Gnome Pet Use your pet at (/pets)", "cats": ["fishingkey", "money", "pet"], "rewards": [{"cat": "money", "icon": "💰", "label": "$3,000", "tone": "gold"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "pet", "icon": "🐾", "label": "Blue Gnome Pet", "tone": "crimson"}]}, {"day": 2, "dow": "Wed", "tag": "", "msg": "Day 2 present claimed! You received: 200 Claimblocks, 1 Mystic Key", "cats": ["cb", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "200 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 3, "dow": "Thu", "tag": "", "msg": "Day 3 present claimed! You received: $2,000, 1 Fishing Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["emote", "fishingkey", "money"], "rewards": [{"cat": "money", "icon": "💰", "label": "$2,000", "tone": "gold"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 4, "dow": "Fri", "tag": "", "msg": "Day 4 present claimed! You received: $4,000, 1 Radiant Key", "cats": ["money", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$4,000", "tone": "gold"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}]}, {"day": 5, "dow": "Sat", "tag": "", "msg": "Day 5 present claimed! You received: 200 Claimblocks, 1 Mystic Key", "cats": ["cb", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "200 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 6, "dow": "Sun", "tag": "", "msg": "Day 6 present claimed! You received: $3,000, 1 Fishing Key", "cats": ["fishingkey", "money"], "rewards": [{"cat": "money", "icon": "💰", "label": "$3,000", "tone": "gold"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 7, "dow": "Mon", "tag": "", "msg": "Day 7 present claimed! You received: 300 Claimblocks, 1 Mystic Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["cb", "emote", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 8, "dow": "Tue", "tag": "", "msg": "Day 8 present claimed! You received: $4,000, 1 Radiant Key", "cats": ["money", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$4,000", "tone": "gold"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}]}, {"day": 9, "dow": "Wed", "tag": "", "msg": "Day 9 present claimed! You received: 200 Claimblocks, 1 Mystic Key, 1 Fishing Key", "cats": ["cb", "fishingkey", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "200 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 10, "dow": "Thu", "tag": "Mid-Month Surprise · Reindeer Pet", "msg": "Day 10 present claimed! You received: $3,000, 1 Fishing Key, 1 Emote Key, Reindeer Pet Open your emote key at (/emote) Use your pet at (/pets)", "cats": ["emote", "fishingkey", "money", "pet"], "rewards": [{"cat": "money", "icon": "💰", "label": "$3,000", "tone": "gold"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}, {"cat": "pet", "icon": "🐾", "label": "Reindeer Pet", "tone": "crimson"}]}, {"day": 11, "dow": "Fri", "tag": "", "msg": "Day 11 present claimed! You received: 300 Claimblocks, 1 Mystic Key", "cats": ["cb", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 12, "dow": "Sat", "tag": "", "msg": "Day 12 present claimed! You received: $5,000, 1 Mystic Key, 1 Radiant Key", "cats": ["money", "mystic", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$5,000", "tone": "gold"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}]}, {"day": 13, "dow": "Sun", "tag": "", "msg": "Day 13 present claimed! You received: 1 Mystic Key, 1 Radiant Key, 1 Fishing Key", "cats": ["fishingkey", "mystic", "radiant"], "rewards": [{"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 14, "dow": "Mon", "tag": "", "msg": "Day 14 present claimed! You received: 300 Claimblocks, 1 Fishing Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["cb", "emote", "fishingkey"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 15, "dow": "Tue", "tag": "", "msg": "Day 15 present claimed! You received: $5,000, 1 Mystic Key", "cats": ["money", "mystic"], "rewards": [{"cat": "money", "icon": "💰", "label": "$5,000", "tone": "gold"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 16, "dow": "Wed", "tag": "", "msg": "Day 16 present claimed! You received: 400 Claimblocks, 1 Fishing Key", "cats": ["cb", "fishingkey"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "400 Claimblocks", "tone": "pine"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 17, "dow": "Thu", "tag": "", "msg": "Day 17 present claimed! You received: $4,000, 1 Mystic Key", "cats": ["money", "mystic"], "rewards": [{"cat": "money", "icon": "💰", "label": "$4,000", "tone": "gold"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 18, "dow": "Fri", "tag": "", "msg": "Day 18 present claimed! You received: 1 Radiant Key, 1 Fishing Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["emote", "fishingkey", "radiant"], "rewards": [{"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 19, "dow": "Sat", "tag": "", "msg": "Day 19 present claimed! You received: $5,000, 300 Claimblocks, 1 Mystic Key", "cats": ["cb", "money", "mystic"], "rewards": [{"cat": "money", "icon": "💰", "label": "$5,000", "tone": "gold"}, {"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 20, "dow": "Sun", "tag": "", "msg": "Day 20 present claimed! You received: 1 Mystic Key, 1 Fishing Key", "cats": ["fishingkey", "mystic"], "rewards": [{"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 21, "dow": "Mon", "tag": "", "msg": "Day 21 present claimed! You received: $4,000, 500 Claimblocks", "cats": ["cb", "money"], "rewards": [{"cat": "money", "icon": "💰", "label": "$4,000", "tone": "gold"}, {"cat": "cb", "icon": "🧱", "label": "500 Claimblocks", "tone": "pine"}]}, {"day": 22, "dow": "Tue", "tag": "", "msg": "Day 22 present claimed! You received: 1 Mystic Key, 1 Radiant Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["emote", "mystic", "radiant"], "rewards": [{"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 23, "dow": "Wed", "tag": "", "msg": "Day 23 present claimed! You received: $6,000, 1 Fishing Key", "cats": ["fishingkey", "money"], "rewards": [{"cat": "money", "icon": "💰", "label": "$6,000", "tone": "gold"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 24, "dow": "Thu", "tag": "Christmas Eve", "msg": "Christmas Eve present claimed! You received: $8,000, 1 Mystic Key, 1 Radiant Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["emote", "money", "mystic", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$8,000", "tone": "gold"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 25, "dow": "Fri", "tag": "Christmas Day · Santa Pet", "msg": "Merry Christmas! Day 25 present claimed! You received: $20,000, 1000 Claimblocks, 2 Mystic Keys, 1 Radiant Key, 1 Fishing Key, Santa Claus Pet Use your pet at (/pets)", "cats": ["cb", "fishingkey", "money", "mystic", "pet", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$20,000", "tone": "gold"}, {"cat": "cb", "icon": "🧱", "label": "1,000 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "2 Mystic Keys", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}, {"cat": "pet", "icon": "🐾", "label": "Santa Claus Pet", "tone": "crimson"}]}, {"day": 26, "dow": "Sat", "tag": "", "msg": "Day 26 present claimed! You received: $5,000, 1 Mystic Key", "cats": ["money", "mystic"], "rewards": [{"cat": "money", "icon": "💰", "label": "$5,000", "tone": "gold"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 27, "dow": "Sun", "tag": "", "msg": "Day 27 present claimed! You received: 300 Claimblocks, 1 Mystic Key, 1 Fishing Key", "cats": ["cb", "fishingkey", "mystic"], "rewards": [{"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 28, "dow": "Mon", "tag": "", "msg": "Day 28 present claimed! You received: $4,000, 1 Radiant Key, 1 Emote Key Open your emote key at (/emote)", "cats": ["emote", "money", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$4,000", "tone": "gold"}, {"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "emote", "icon": "🎭", "label": "1 Emote Key", "tone": "gold"}]}, {"day": 29, "dow": "Tue", "tag": "", "msg": "Day 29 present claimed! You received: $5,000, 300 Claimblocks, 1 Mystic Key", "cats": ["cb", "money", "mystic"], "rewards": [{"cat": "money", "icon": "💰", "label": "$5,000", "tone": "gold"}, {"cat": "cb", "icon": "🧱", "label": "300 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "1 Mystic Key", "tone": "lavender"}]}, {"day": 30, "dow": "Wed", "tag": "", "msg": "Day 30 present claimed! You received: 1 Radiant Key, 1 Fishing Key", "cats": ["fishingkey", "radiant"], "rewards": [{"cat": "radiant", "icon": "💎", "label": "1 Radiant Key", "tone": "ice"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}, {"day": 31, "dow": "Thu", "tag": "New Year's Eve Finale", "msg": "Happy new year! Final present claimed! You received: $10,000, 700 Claimblocks, 2 Mystic Keys, 2 Radiant Keys, 1 Fishing Key", "cats": ["cb", "fishingkey", "money", "mystic", "radiant"], "rewards": [{"cat": "money", "icon": "💰", "label": "$10,000", "tone": "gold"}, {"cat": "cb", "icon": "🧱", "label": "700 Claimblocks", "tone": "pine"}, {"cat": "mystic", "icon": "🗝️", "label": "2 Mystic Keys", "tone": "lavender"}, {"cat": "radiant", "icon": "💎", "label": "2 Radiant Keys", "tone": "ice"}, {"cat": "fishingkey", "icon": "🎣", "label": "1 Fishing Key", "tone": "ice"}]}];
+
+  const INITIAL_CAL_LIMIT = 7;
+  const MYSTERY_START_DAY = 20;
+  const isDec = now.getMonth() === 11;
+  const currentDecDay = isDec ? now.getDate() : 1;
+  let selectedCalDay = currentDecDay;
+  let calFilter = "all";
+  let showAllCalDays = false;
+
+  function renderCalSpotlight(dayObj) {
+    const isToday = isDec && dayObj.day === currentDecDay;
+    const isMystery = dayObj.day >= MYSTERY_START_DAY;
+    $("cal-spot-badge").textContent = `Day ${dayObj.day} · ${dayObj.dow}, Dec ${dayObj.day}${isToday ? " (Today)" : ""}`;
+    const tagEl = $("cal-spot-tag");
+
+    if (isMystery) {
+      tagEl.textContent = "🔮 Mystery Present · Sealed";
+      tagEl.hidden = false;
+      $("cal-spot-msg").textContent = `This present is still wrapped! Run /calendar in-game on December ${dayObj.day} to unwrap what’s inside.`;
+      $("cal-spot-rewards").innerHTML = `
+        <span class="mk-cal-chip mk-cal-chip--mystery" style="width:auto">🎁 Sealed Present</span>
+        <span class="mk-cal-chip mk-cal-chip--mystery" style="width:auto">✨ ??? Mystery Reward</span>
+      `;
+      $("cal-spot-actions").innerHTML = `
+        <button type="button" onclick="copyText('/calendar', 'Copied /calendar')" class="px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors">📋 /calendar</button>
+      `;
+      return;
+    }
+
+    if (dayObj.tag) {
+      tagEl.textContent = `✨ ${dayObj.tag}`;
+      tagEl.hidden = false;
+    } else {
+      tagEl.hidden = true;
+    }
+    $("cal-spot-msg").textContent = dayObj.msg || "";
+    $("cal-spot-rewards").innerHTML = dayObj.rewards.map(r =>
+      `<span class="mk-cal-chip mk-cal-chip--${r.tone}" style="width:auto">${r.icon} ${esc(r.label)}</span>`
+    ).join("");
+
+    const btns = [
+      `<button type="button" onclick="copyText('/calendar', 'Copied /calendar')" class="px-3.5 py-2 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 font-mono text-xs font-bold text-gold transition-colors">📋 /calendar</button>`
+    ];
+    if (dayObj.cats.includes("pet")) {
+      btns.push(`<button type="button" onclick="copyText('/pets', 'Copied /pets')" class="px-3 py-2 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 font-mono text-xs font-bold text-crimson transition-colors">🐾 /pets</button>`);
+    }
+    if (dayObj.cats.includes("emote")) {
+      btns.push(`<button type="button" onclick="copyText('/emote', 'Copied /emote')" class="px-3 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-colors">🎭 /emote</button>`);
+    }
+    $("cal-spot-actions").innerHTML = btns.join("");
+  }
+
+  function renderAdventCalendar() {
+    const list = calFilter === "all"
+      ? ADVENT_DAYS
+      : ADVENT_DAYS.filter(d => d.day < MYSTERY_START_DAY && d.cats.includes(calFilter));
+
+    const canCollapse = calFilter === "all" && list.length > INITIAL_CAL_LIMIT;
+    const visibleList = (!showAllCalDays && canCollapse) ? list.slice(0, INITIAL_CAL_LIMIT) : list;
+
+    $("cal-filter-count").textContent = calFilter === "all"
+      ? (visibleList.length < list.length ? `Showing ${visibleList.length} of ${list.length} days (Days 20–31 sealed)` : "Showing all 31 days (Days 20–31 sealed)")
+      : `Showing ${list.length} revealed ${list.length === 1 ? "day" : "days"}`;
+
+    if (canCollapse) {
+      $("cal-more-wrap").hidden = false;
+      if (!showAllCalDays) {
+        const remaining = list.length - INITIAL_CAL_LIMIT;
+        $("cal-more-btn").innerHTML = `<span>🎄 Show all ${list.length} days</span><span class="px-2 py-0.5 rounded-lg bg-night-950/80 border border-gold/30 font-mono text-xs text-white">+${remaining} more</span>`;
+        $("cal-more-hint").textContent = `Showing first ${INITIAL_CAL_LIMIT} of ${list.length} days`;
+      } else {
+        $("cal-more-btn").innerHTML = `<span>🔼 Show fewer days</span><span class="px-2 py-0.5 rounded-lg bg-night-950/80 border border-gold/30 font-mono text-xs text-slate-300">Collapse to ${INITIAL_CAL_LIMIT}</span>`;
+        $("cal-more-hint").textContent = `Showing all ${list.length} days · Days 20–31 are sealed mystery presents`;
+      }
+    } else {
+      $("cal-more-wrap").hidden = true;
+    }
+
+    $("cal-grid").innerHTML = visibleList.map(d => {
+      const isToday = isDec && d.day === currentDecDay;
+      const isSelected = d.day === selectedCalDay;
+      const isMystery = d.day >= MYSTERY_START_DAY;
+      const hasPet = !isMystery && d.cats.includes("pet");
+      const isHoliday = !isMystery && [24, 25, 31].includes(d.day);
+      const cls = [
+        "mk-cal-card",
+        isMystery ? "is-mystery" : (hasPet ? "is-pet" : (isHoliday ? "is-holiday" : "")),
+        isToday ? "is-today" : "",
+        isSelected ? "is-selected" : ""
+      ].filter(Boolean).join(" ");
+
+      const topBadge = isToday
+        ? `<span class="px-1.5 py-0.5 rounded bg-pine/20 border border-pine/40 font-mono text-[10px] font-bold text-pine">TODAY</span>`
+        : isMystery
+          ? `<span class="px-1.5 py-0.5 rounded bg-lavender/15 border border-lavender/35 font-mono text-[10px] font-bold text-lavender">🔮 ???</span>`
+          : hasPet
+            ? `<span class="px-1.5 py-0.5 rounded bg-crimson/20 border border-crimson/40 font-mono text-[10px] font-bold text-crimson">PET</span>`
+            : isHoliday
+              ? `<span class="px-1.5 py-0.5 rounded bg-gold/20 border border-gold/40 font-mono text-[10px] font-bold text-gold">SPECIAL</span>`
+              : `<span class="font-mono text-[11px] text-slate-400">${d.dow}</span>`;
+
+      const chips = isMystery
+        ? `
+          <div class="mk-cal-chip mk-cal-chip--mystery"><span>🎁</span><span>Sealed Present</span></div>
+          <div class="mk-cal-chip mk-cal-chip--mystery"><span>✨</span><span>??? Mystery Reward</span></div>
+        `
+        : d.rewards.map(r =>
+            `<div class="mk-cal-chip mk-cal-chip--${r.tone}"><span>${r.icon}</span><span>${esc(r.label)}</span></div>`
+          ).join("");
+
+      return `
+        <button type="button" data-cal-day="${d.day}" class="${cls}" aria-pressed="${isSelected}">
+          <div class="w-full flex items-center justify-between gap-1.5 mb-2">
+            <span class="font-display font-extrabold text-base text-white">Day ${d.day}</span>
+            ${topBadge}
+          </div>
+          <div class="w-full space-y-1">${chips}</div>
+        </button>
+      `;
+    }).join("");
+
+    const activeObj = ADVENT_DAYS.find(d => d.day === selectedCalDay) || ADVENT_DAYS[0];
+    renderCalSpotlight(activeObj);
+  }
+
+  $("cal-grid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-cal-day]");
+    if (!btn) return;
+    selectedCalDay = Number(btn.dataset.calDay);
+    renderAdventCalendar();
+  });
+
+  $("cal-filters").addEventListener("click", e => {
+    const btn = e.target.closest("[data-cal-filter]");
+    if (!btn) return;
+    calFilter = btn.dataset.calFilter;
+    document.querySelectorAll("#cal-filters button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.calFilter === calFilter));
+    });
+    renderAdventCalendar();
+  });
+
+  $("cal-more-btn").onclick = () => {
+    const wasExpanded = showAllCalDays;
+    showAllCalDays = !showAllCalDays;
+    renderAdventCalendar();
+    if (wasExpanded) {
+      $("calendar-sec").scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  $("cal-today-btn").onclick = () => {
+    calFilter = "all";
+    document.querySelectorAll("#cal-filters button").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.calFilter === "all"));
+    });
+    selectedCalDay = currentDecDay;
+    if (currentDecDay > INITIAL_CAL_LIMIT) {
+      showAllCalDays = true;
+    }
+    renderAdventCalendar();
+    const card = document.querySelector(`[data-cal-day="${currentDecDay}"]`);
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showToast(isDec ? `🎁 Highlighted Day ${currentDecDay} (Today)` : "🎁 Showing Day 1 (December 1)");
+  };
+
+  // =========================================================================
+  // 1. HARBOUR BOARD DATA & DAILY RENDERER (SYNCED WITH SERVER YAML CONFIGS)
+  // =========================================================================
+  // Tuple format: [Item Name, Quantity, Coins, Optional Bonus Tag]
+  const DATA = {
+    "Mon": {
+      "bm": [
+        ["Rotten Flesh", 32, 200],
+        ["String", 32, 250],
+        ["Ender Pearl", 8, 500],
+        ["Leather", 16, 250]
+      ],
+      "tv": [
+        ["Beetroot Soup", 8, 200],
+        ["Honey Bottle", 8, 250],
+        ["Cookie", 32, 200]
+      ]
+    },
+    "Tue": {
+      "bm": [
+        ["Bone", 32, 200],
+        ["Gunpowder", 16, 300],
+        ["Magma Cream", 8, 400],
+        ["Feather", 32, 200]
+      ],
+      "tv": [
+        ["Mushroom Stew", 8, 220],
+        ["Bread", 32, 200],
+        ["Milk Bucket", 4, 200]
+      ]
+    },
+    "Wed": {
+      "bm": [
+        ["Spider Eye", 16, 220],
+        ["Slime Ball", 16, 350],
+        ["Blaze Rod", 8, 650],
+        ["Ink Sac", 16, 220]
+      ],
+      "tv": [
+        ["Rabbit Stew", 4, 300],
+        ["Pumpkin Pie", 8, 240],
+        ["Baked Potato", 32, 200]
+      ]
+    },
+    "Thu": {
+      "bm": [
+        ["Rotten Flesh", 32, 200],
+        ["Gunpowder", 16, 300],
+        ["Ghast Tear", 4, 900, "+1 Mystic Key"],
+        ["Leather", 16, 250]
+      ],
+      "tv": [
+        ["Steak", 32, 280],
+        ["Sweet Berries", 32, 200],
+        ["Honey Bottle", 8, 260]
+      ]
+    },
+    "Fri": {
+      "bm": [
+        ["String", 32, 250],
+        ["Ender Pearl", 8, 500],
+        ["Rabbit Foot", 8, 600, "+1 Mystic Key"],
+        ["Feather", 32, 200]
+      ],
+      "tv": [
+        ["Cake", 2, 500],
+        ["Golden Carrot", 8, 350],
+        ["Apple", 16, 200]
+      ]
+    },
+    "Sat": {
+      "bm": [
+        ["Bone", 32, 200],
+        ["Slime Ball", 16, 350],
+        ["Blaze Rod", 8, 650],
+        ["Ghast Tear", 4, 900, "+1 Mystic Key"]
+      ],
+      "tv": [
+        ["Cooked Cod", 16, 220],
+        ["Pumpkin Pie", 16, 700, "+1 Mystic Key"],
+        ["Mushroom Stew", 8, 240]
+      ]
+    },
+    "Sun": {
+      "bm": [
+        ["Spider Eye", 16, 220],
+        ["Magma Cream", 8, 400],
+        ["Rabbit Foot", 8, 600, "+1 Mystic Key"],
+        ["Ink Sac", 16, 220]
+      ],
+      "tv": [
+        ["Cake", 3, 800, "+1 Mystic Key"],
+        ["Porkchop", 32, 280],
+        ["Dried Kelp", 32, 200]
+      ]
+    }
+  };
+
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const todayIdx = (now.getDay() + 6) % 7;
+  let sel = todayIdx;
+
+  const row = r => {
+    const keyTag = r[3] ? `<span class="mk-key-badge">🗝️ ${esc(r[3])}</span>` : "";
+    return `<li><span class="n">${esc(r[0])}</span><span class="q">×${r[1]}</span>${keyTag}<span class="dots" aria-hidden="true"></span><span class="p">${r[2].toLocaleString()} coins</span></li>`;
+  };
 
   function drawBoard() {
     const D = DATA[DAYS[sel]];
     $("bm").innerHTML = D.bm.map(row).join("");
     $("tv").innerHTML = D.tv.map(row).join("");
-    $("bmt").textContent = sum(D.bm);
-    $("tvt").textContent = sum(D.tv);
+
+    const bmBase = D.bm.reduce((t, r) => t + r[2], 0);
+    const bmSweep = bmBase + 400;
+    $("bmt").textContent = `${bmBase.toLocaleString()} (${bmSweep.toLocaleString()} w/ Bonus)`;
+
+    const tvBase = D.tv.reduce((t, r) => t + r[2], 0);
+    $("tvt").textContent = `${tvBase.toLocaleString()} coins · +${D.tv.length} pts`;
 
     const bs = document.querySelectorAll("#tabs button");
     bs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === sel)));
@@ -1010,6 +1692,26 @@
       t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
     }, 2400);
   }
+
+  function copyText(text, msg) {
+    const ok = () => showToast(msg || `Copied: ${text}`);
+    const legacy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? ok() : showToast("Could not copy automatically"); }
+      catch (e) { showToast("Could not copy automatically"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, legacy);
+    } else {
+      legacy();
+    }
+  }
+  window.copyText = copyText;
 
   if (matchMedia("(hover: hover)").matches) {
     document.addEventListener("mousemove", e => {
@@ -1309,6 +2011,7 @@
       themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
     }
 
+    renderAdventCalendar();
     buildDayTabs();
     drawBoard();
     tick();
