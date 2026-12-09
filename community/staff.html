@@ -613,7 +613,11 @@
 
     :root[data-theme="frost"] .mk-masthead { border-bottom-color: rgba(158, 218, 242, .24); }
     :root[data-theme="frost"] .mk-roster-title span {
-      background: linear-gradient(100deg, #ffffff 0%, #eaf7ff 58%, #b6cedc 100%);
+      background: none;
+      background-clip: border-box;
+      -webkit-background-clip: border-box;
+      color: var(--mk-cream);
+      -webkit-text-fill-color: var(--mk-cream);
     }
     :root[data-theme="frost"] .mk-div-accent--gold { box-shadow: 0 0 12px rgba(142, 220, 245, .38); }
     :root[data-theme="frost"] .mk-div-accent--pine { box-shadow: 0 0 12px rgba(121, 205, 229, .34); }
