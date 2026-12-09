@@ -259,13 +259,50 @@
       50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .6)) drop-shadow(0 0 40px rgba(224, 99, 107, .35)); }
     }
 
-    /* Cat Showcase & Candlelight Aura */
-    .mk-cat-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Cat Showcase & Candlelight Aura (2-ID override beats #mainContent theme rules) */
+    html body #mainContent .mk-limits #mk-cat-stage,
+    html[data-theme] body #mainContent .mk-limits #mk-cat-stage,
+    html body[data-theme] #mainContent .mk-limits #mk-cat-stage,
+    html[data-theme="blue"] body #mainContent .mk-limits #mk-cat-stage,
+    html body[data-theme="blue"] #mainContent .mk-limits #mk-cat-stage {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 none transparent !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html body #mainContent .mk-limits #mk-cat-stage::before,
+    html body #mainContent .mk-limits #mk-cat-stage::after,
+    html body #mainContent .mk-limits #cw::before,
+    html body #mainContent .mk-limits #cw::after {
+      content: none !important;
+      display: none !important;
+    }
+    html body #mainContent .mk-limits #cw,
+    html[data-theme] body #mainContent .mk-limits #cw,
+    html body[data-theme] #mainContent .mk-limits #cw,
+    html body #mainContent .mk-limits #cat,
+    html[data-theme] body #mainContent .mk-limits #cat,
+    html body[data-theme] #mainContent .mk-limits #cat {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 none transparent !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     .mk-cat-aura {
       position: absolute;
@@ -297,7 +334,7 @@
       -webkit-user-select: none;
     }
     .mk-catwrap:hover .mk-cat { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .65)); }
-    .mk-cat:focus-visible { outline: 2px solid #f2b857; outline-offset: 4px; border-radius: 12px; }
+    html body #mainContent .mk-limits #cat:focus-visible { outline: 2px solid #f2b857 !important; outline-offset: 4px !important; border-radius: 12px !important; }
     .mk-tail { transform-origin: 20px 100px; animation: mkWag 3s ease-in-out infinite; cursor: pointer; }
     .mk-z { animation: mkFl 3s ease-in-out infinite; font: 600 16px Fraunces, Georgia, serif; }
     .mk-z2 { animation-delay: 1s; }
@@ -456,6 +493,11 @@
 
     .mk-limits *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
     .mk-limits [hidden] { display: none !important; }
+
+    /* Blue Theme Compatibility (prevents shared stylesheet box around cat showcase) */
+    [data-theme="blue"] .mk-cat-aura {
+      background: radial-gradient(circle, rgba(242, 184, 87, .22) 0%, rgba(165, 201, 217, .14) 48%, transparent 74%);
+    }
 
     /* Light Theme Compatibility (when toggled via ../assets/theme.js) */
     [data-theme="light"] .mk-jumpbar {
@@ -796,7 +838,7 @@
           </div>
 
           <!-- Right Column: Cat Showcase with Candlelight Aura & Glowing Lantern -->
-          <div class="mk-cat-stage">
+          <div id="mk-cat-stage" class="mk-cat-stage">
             <div class="mk-cat-aura" aria-hidden="true"></div>
             <div class="mk-catwrap" id="cw">
               <svg class="mk-cat" id="cat" data-cs="beanie" viewBox="0 0 300 150" role="button" tabindex="0" aria-label="Mokoko chunk-keeper cat. Press to wake it up">
@@ -2709,8 +2751,29 @@
     el.innerHTML = el.innerHTML.replace(/\{(\w+)\}/g, (m, k) => FV[k] ?? m);
   });
 
+  // Strip any inline box styles injected on the cat showcase during theme switches
+  function clearCatStageBox() {
+    ["mk-cat-stage", "cw", "cat"].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.style.setProperty("background", "transparent", "important");
+      el.style.setProperty("background-color", "transparent", "important");
+      el.style.setProperty("background-image", "none", "important");
+      el.style.setProperty("border", "0 none transparent", "important");
+      el.style.setProperty("box-shadow", "none", "important");
+      el.style.setProperty("backdrop-filter", "none", "important");
+      el.style.setProperty("-webkit-backdrop-filter", "none", "important");
+    });
+  }
+
   // Boot
   function initLimitsPage() {
+    clearCatStageBox();
+    const themeObs = new MutationObserver(clearCatStageBox);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    if (document.body) {
+      themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    }
     populateCheckerSelect();
     renderGroupCalculator();
     try {
