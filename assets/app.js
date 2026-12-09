@@ -42,6 +42,7 @@
             toggle.setAttribute('aria-pressed', String(enabled));
             toggle.setAttribute('aria-label', enabled ? 'Turn snowfall off' : 'Turn snowfall on');
             toggle.title = enabled ? 'Snowfall: on' : 'Snowfall: off';
+            toggle.querySelector('.global-snow-label').textContent = enabled ? 'Snow: On' : 'Snow: Off';
           }
           toggle.addEventListener('click', function(){ pageToggle.click(); });
           pageToggle.addEventListener('click', syncSnowToggle);
@@ -126,6 +127,7 @@
       toggle.setAttribute('aria-pressed', String(enabled));
       toggle.setAttribute('aria-label', enabled ? 'Turn snowfall off' : 'Turn snowfall on');
       toggle.title = enabled ? 'Snowfall: on' : 'Snowfall: off';
+      toggle.querySelector('.global-snow-label').textContent = enabled ? 'Snow: On' : 'Snow: Off';
       canvas.style.display = enabled ? 'block' : 'none';
       if(enabled && !document.hidden){
         if(!animationFrame) animate();
