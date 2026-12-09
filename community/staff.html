@@ -913,6 +913,15 @@
       .mk-masthead::before { animation: none; filter: blur(14px); height: 11rem; }
     }
 
+    /* Compact "Roles at a Glance" */
+    .mk-roles { margin-top: 0; margin-bottom: 1rem; padding: 1rem 1.15rem; border-radius: 18px; }
+    .mk-roles .mk-guide-header { margin-bottom: 0.7rem; }
+    .mk-roles .mk-guide-title { font-size: 1.1rem; margin: 0; }
+    .mk-roles .mk-guide-grid { gap: 0.7rem; }
+    .mk-roles .mk-guide-item { padding: 0.7rem 0.85rem; border-radius: 12px; }
+    .mk-roles .mk-guide-kicker { margin-bottom: 0.25rem; }
+    .mk-roles .mk-guide-item p { font-size: 0.82rem; line-height: 1.5; }
+
     @media (prefers-reduced-data: reduce) {
       body::before, .mk-masthead::before { display: none; }
     }
@@ -971,9 +980,8 @@
         </svg>
 
         <div class="mk-masthead-copy">
-          <div class="eyebrow">Community · Guild Roster</div>
           <h1 class="mk-roster-title">Meet the <span>Staff Team</span></h1>
-          <p class="mk-roster-lede">Meet the people who help make Mokoko! a welcoming, fair, and laid-back place to play across Minecraft and Discord.</p>
+          <p class="mk-roster-lede">These are the people behind Mokoko! They keep things friendly, fair and relaxed, both in-game and on Discord.</p>
         </div>
 
         <div class="mk-masthead-meta" aria-label="Team summary">
@@ -1028,25 +1036,21 @@
       <!-- =================================================================== -->
       <!-- ROLES AT A GLANCE                                                   -->
       <!-- =================================================================== -->
-      <section class="mk-guide-section" aria-label="What each role does" style="margin-top:0">
+      <section class="mk-guide-section mk-roles" aria-label="What each role does">
         <div class="mk-guide-header">
           <h2 class="mk-guide-title">Roles at a Glance</h2>
-          <p class="mk-guide-sub">What each part of the team is responsible for.</p>
         </div>
         <div class="mk-guide-grid">
           <div class="mk-guide-item">
             <span class="mk-guide-kicker" style="color:var(--mk-gold)">👑 Admin</span>
-            <h3>Server-Wide Decisions</h3>
             <p>Contact an admin for big-picture matters, like server decisions or concerns about the staff team.</p>
           </div>
           <div class="mk-guide-item">
             <span class="mk-guide-kicker" style="color:var(--mk-pine)">🛡️ Staff</span>
-            <h3>Your First Contact</h3>
             <p>The best people to ask about rules or to report a player, whether you are in-game or on Discord.</p>
           </div>
           <div class="mk-guide-item">
             <span class="mk-guide-kicker" style="color:var(--mk-lavender)">🛠️ Server Technician</span>
-            <h3>Discord Roles</h3>
             <p>Ranked up in-game? Ping @bbsk on Discord and your matching role will be added.</p>
           </div>
         </div>
