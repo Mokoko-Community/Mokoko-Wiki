@@ -259,12 +259,38 @@
     }
 
     /* Market-Keeper Cat Showcase & Candlelight Aura */
-    .mk-cat-stage {
+    html .mk-economy .mk-cat-stage,
+    html[data-theme] .mk-economy .mk-cat-stage,
+    [data-theme="blue"] .mk-economy .mk-cat-stage,
+    .mk-economy .mk-cat-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    html .mk-economy .mk-cat-stage::before,
+    html .mk-economy .mk-cat-stage::after,
+    html .mk-economy .mk-catwrap::before,
+    html .mk-economy .mk-catwrap::after {
+      content: none !important;
+      display: none !important;
+    }
+    html .mk-economy .mk-catwrap,
+    html[data-theme] .mk-economy .mk-catwrap,
+    html .mk-economy #cat,
+    html[data-theme] .mk-economy #cat {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
     }
     .mk-cat-aura {
       position: absolute;
@@ -296,7 +322,7 @@
       -webkit-user-select: none;
     }
     .mk-catwrap:hover .mk-cat { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .65)); }
-    .mk-cat:focus-visible { outline: 2px solid #f2b857; outline-offset: 4px; border-radius: 12px; }
+    html .mk-economy #cat:focus-visible { outline: 2px solid #f2b857 !important; outline-offset: 4px !important; border-radius: 12px !important; }
     .mk-tail { transform-origin: 20px 100px; animation: mkWag 3s ease-in-out infinite; cursor: pointer; }
     .mk-z { animation: mkFl 3s ease-in-out infinite; font: 600 16px Fraunces, Georgia, serif; }
     .mk-z2 { animation-delay: 1s; }
@@ -391,6 +417,11 @@
 
     .mk-economy *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
     .mk-economy [hidden] { display: none !important; }
+
+    /* Blue Theme Compatibility (prevents shared stylesheet box around cat showcase) */
+    [data-theme="blue"] .mk-cat-aura {
+      background: radial-gradient(circle, rgba(242, 184, 87, .22) 0%, rgba(165, 201, 217, .14) 48%, transparent 74%);
+    }
 
     /* Light Theme Compatibility (when toggled via ../assets/theme.js) */
     [data-theme="light"] .mk-jumpbar {
