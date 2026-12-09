@@ -1,44 +1,560 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#140d0a}</style>
-<script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
-<title>Events (Coming Soon) · Mokoko! Community Wiki</title>
-<meta name="description" content="Mokoko! community events are coming soon. Watch Discord for contests, tournaments and seasonal nights.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Mokoko! Community Wiki">
-<meta property="og:title" content="Events (Coming Soon) · Mokoko! Community Wiki">
-<meta property="og:description" content="Mokoko! community events are coming soon. Watch Discord for contests, tournaments and seasonal nights.">
-<meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<meta property="og:image:type" content="image/gif">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="540">
-<meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Events (Coming Soon) · Mokoko! Community Wiki">
-<meta name="twitter:description" content="Mokoko! community events are coming soon. Watch Discord for contests, tournaments and seasonal nights.">
-<meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
-<link rel="icon" href="../logo.gif?v=2" type="image/gif">
-<link rel="manifest" href="../assets/manifest.json">
-<link rel="apple-touch-icon" href="../assets/icon-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" id="themeColorMeta" content="#140d0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<script src="../assets/theme.js"></script>
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="preload" href="../assets/shell.js" as="script">
-<link rel="preload" href="../assets/app.js" as="script">
-<script src="../assets/shell.js" defer></script>
-<script src="../assets/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Events &amp; Harbour Board · Mokoko! Community Wiki</title>
+  <meta name="description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Events &amp; Harbour Board · Mokoko! Community Wiki">
+  <meta property="og:description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Events &amp; Harbour Board · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Crabmas seasonal event countdown and daily Harbour Board deals from The Fence and The Tavern Keeper on the Mokoko Minecraft server.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO EVENTS & HARBOUR BOARD — COCOA & CANDLELIGHT UI
+       Scoped under .mk-events so ../assets/shell.js & style.css
+       control the topbar, sidebar, and page navigation cleanly.
+       ========================================================= */
+    html {
+      scroll-padding-top: 136px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(242, 184, 87, .16), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(224, 99, 107, .13), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 100% 100%, rgba(242, 140, 60, .12), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 15% 20%, rgba(60, 120, 80, .14), transparent 60%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: 100vw;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mk-no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mk-no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mk-events,
+    .mk-events *,
+    .mk-events *::before,
+    .mk-events *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-events button,
+    .mk-events input,
+    .mk-events select {
+      font-family: inherit;
+    }
+
+    .mk-events button {
+      cursor: pointer;
+    }
+
+    .mk-events a,
+    .mk-events button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-events h1,
+    .mk-events h2,
+    .mk-events h3,
+    .mk-events .font-display {
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -.005em;
+    }
+
+    .mk-events h1,
+    .mk-events h2,
+    .mk-events h3,
+    .mk-events p {
+      margin-top: 0;
+    }
+
+    /* Sticky Section Jump Pill Bar */
+    .mk-jumpbar {
+      position: sticky;
+      top: 66px;
+      z-index: 25;
+      background: rgba(29, 19, 16, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 184, 87, 0.22);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .mk-events .nav-link {
+      position: relative;
+      border: 1px solid transparent;
+      color: #e2d2bb;
+      text-decoration: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .mk-events .nav-link:hover {
+      background: rgba(255, 244, 226, 0.06);
+      color: #fff4e2;
+    }
+    .mk-events .nav-link.active {
+      background: rgba(242, 184, 87, 0.22) !important;
+      border: 1px solid rgba(242, 184, 87, 0.65) !important;
+      color: #f2b857 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 16px rgba(242, 184, 87, 0.28) !important;
+    }
+    .mk-events .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: #f2b857;
+      box-shadow: 0 0 8px rgba(242, 184, 87, 0.85);
+    }
+
+    /* Stitched Espresso Glass Cards */
+    .mk-glass-card {
+      background: linear-gradient(180deg, rgba(52, 36, 28, .84), rgba(34, 24, 19, .90));
+      border: 1px solid rgba(242, 184, 87, .18);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -6px;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 236, 200, .07);
+    }
+    .mk-no-stitch { outline: none; }
+
+    .mk-glass-hover {
+      background: linear-gradient(165deg, rgba(66, 46, 35, .88), rgba(36, 25, 20, .92));
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .48), inset 0 1px 0 rgba(255, 236, 200, .08), 0 16px 32px -18px rgba(0, 0, 0, .75);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .mk-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 184, 87, .48);
+      box-shadow: inset 0 3px 0 rgba(242, 184, 87, .88), 0 22px 40px -16px rgba(0, 0, 0, .82), 0 0 26px rgba(242, 184, 87, .14);
+    }
+
+    /* Candlelight Cursor Hover Sheen */
+    .mk-sheen-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .mk-sheen-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 184, 87, .11), transparent 70%);
+      transition: opacity .28s ease;
+      z-index: 0;
+    }
+    .mk-sheen-card:hover::before { opacity: 1; }
+    .mk-sheen-card > * { position: relative; z-index: 1; }
+
+    /* Illuminated Brass Plaque */
+    .mk-brass-plaque {
+      background: linear-gradient(180deg, rgba(20, 13, 10, .94), rgba(29, 19, 16, .92));
+      border: 1px solid rgba(242, 184, 87, .32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .65), 0 0 14px -4px rgba(242, 184, 87, .22);
+    }
+
+    /* Minimalist Frost Divider */
+    .mk-frost-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 3.75rem auto;
+      max-width: 36rem;
+      opacity: .85;
+    }
+    @media (min-width: 768px) { .mk-frost-divider { margin: 4.75rem auto; } }
+    .mk-frost-divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .42), transparent);
+    }
+
+    /* String Lights Garland */
+    .mk-garland { width: 100%; height: auto; display: block; pointer-events: none; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+    /* Hero Title Glow */
+    .mk-title-glow {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(242, 184, 87, .45)) drop-shadow(0 0 32px rgba(224, 99, 107, .25));
+      animation: mkTitlePulse 6s ease-in-out infinite;
+    }
+    @keyframes mkTitlePulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(242, 184, 87, .35)) drop-shadow(0 0 26px rgba(224, 99, 107, .2)); }
+      50% { filter: drop-shadow(0 0 18px rgba(242, 184, 87, .6)) drop-shadow(0 0 40px rgba(224, 99, 107, .35)); }
+    }
+
+    /* Countdown Stage (2-ID override prevents blue-theme outer box bleed) */
+    html body #mainContent .mk-events #mk-countdown-stage,
+    html[data-theme] body #mainContent .mk-events #mk-countdown-stage,
+    html body[data-theme] #mainContent .mk-events #mk-countdown-stage,
+    html[data-theme="blue"] body #mainContent .mk-events #mk-countdown-stage,
+    html body[data-theme="blue"] #mainContent .mk-events #mk-countdown-stage {
+      position: relative !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      border: 0 none transparent !important;
+      outline: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    /* Crabmas Tide Progress Bar */
+    .mk-tide {
+      height: 8px;
+      background: rgba(20, 13, 10, .88);
+      border: 1px solid rgba(242, 184, 87, .22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mk-tide i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7dbf8a, #f2b857 55%, #e0636b);
+      transition: width .8s ease;
+    }
+
+    /* Day Picker Tabs */
+    .mk-day-tab {
+      position: relative;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(242, 184, 87, .22);
+      background: rgba(20, 13, 10, .75);
+      color: #e2d2bb;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+    }
+    .mk-day-tab:hover {
+      border-color: rgba(165, 201, 217, .5);
+      color: #fff4e2;
+    }
+    .mk-day-tab[aria-pressed="true"] {
+      background: rgba(242, 184, 87, .22);
+      border-color: #f2b857;
+      color: #f2b857;
+      box-shadow: 0 0 14px rgba(242, 184, 87, .22);
+    }
+    .mk-day-tab.today::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #7dbf8a;
+      box-shadow: 0 0 6px rgba(125, 191, 138, .9);
+    }
+
+    /* Chalkboard Menu Dotted Price Rows */
+    .mk-deal-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mk-deal-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      padding: 0.6rem 0;
+    }
+    .mk-deal-list .n {
+      font-weight: 700;
+      color: #fff4e2;
+    }
+    .mk-deal-list .q {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: #bfae97;
+    }
+    .mk-deal-list .dots {
+      flex: 1;
+      border-bottom: 2px dotted rgba(242, 184, 87, .26);
+      transform: translateY(-4px);
+      min-width: 16px;
+    }
+    .mk-deal-list .p {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #f2b857;
+      white-space: nowrap;
+    }
+
+    /* Calm Mode */
+    .calm #snow-canvas,
+    .calm .mk-garland,
+    .calm .mk-sheen-card::before { display: none !important; }
+    .calm .mk-title-glow,
+    .calm .mk-bulb { animation: none !important; }
+    .calm .mk-tide i { transition: none !important; }
+
+    .mk-events *:focus-visible { outline: 2px solid #f2b857; outline-offset: 2px; }
+    .mk-events [hidden] { display: none !important; }
+
+    /* Light Theme Compatibility */
+    [data-theme="light"] .mk-jumpbar {
+      background: rgba(251, 245, 235, 0.92);
+      border-color: rgba(166, 114, 28, 0.28);
+    }
+    [data-theme="light"] .mk-events .nav-link {
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-events .nav-link:hover {
+      background: rgba(166, 114, 28, 0.08);
+      color: #1f140d;
+    }
+    [data-theme="light"] .mk-events .nav-link.active {
+      background: rgba(212, 148, 36, 0.22) !important;
+      border-color: rgba(180, 120, 20, 0.65) !important;
+      color: #8a5406 !important;
+    }
+    [data-theme="light"] .mk-glass-card,
+    [data-theme="light"] .mk-glass-hover {
+      background: linear-gradient(180deg, rgba(255, 250, 242, 0.95), rgba(246, 237, 224, 0.96));
+      border-color: rgba(166, 114, 28, 0.26);
+      outline-color: rgba(166, 114, 28, 0.22);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, 0.16);
+      color: #2b1c14;
+    }
+    [data-theme="light"] .mk-brass-plaque {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, 0.42);
+      box-shadow: inset 0 1px 3px rgba(60, 40, 20, 0.12);
+    }
+    [data-theme="light"] .mk-tide {
+      background: #eadbc6;
+      border-color: rgba(166, 114, 28, 0.35);
+    }
+    [data-theme="light"] .mk-day-tab {
+      background: #f7efe2;
+      border-color: rgba(166, 114, 28, 0.28);
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-day-tab[aria-pressed="true"] {
+      background: rgba(212, 148, 36, 0.22);
+      border-color: rgba(180, 120, 20, 0.65);
+      color: #8a5406;
+      box-shadow: none;
+    }
+    [data-theme="light"] .mk-deal-list .n { color: #23160f; }
+    [data-theme="light"] .mk-deal-list .q { color: #6e5440; }
+    [data-theme="light"] .mk-deal-list .dots { border-bottom-color: rgba(166, 114, 28, 0.32); }
+    [data-theme="light"] .mk-deal-list .p { color: #8a5406; }
+    [data-theme="light"] .mk-events .text-white { color: #23160f !important; }
+    [data-theme="light"] .mk-events .text-slate-200,
+    [data-theme="light"] .mk-events .text-slate-300 { color: #4a3525 !important; }
+    [data-theme="light"] .mk-events .text-slate-400 { color: #6e5440 !important; }
+    [data-theme="light"] .mk-events .bg-night-950,
+    [data-theme="light"] .mk-events .bg-night-950\/70,
+    [data-theme="light"] .mk-events .bg-night-950\/80,
+    [data-theme="light"] .mk-events .bg-night-950\/85,
+    [data-theme="light"] .mk-events .bg-night-900,
+    [data-theme="light"] .mk-events .bg-night-900\/90 {
+      background-color: #f7efe2 !important;
+      border-color: rgba(166, 114, 28, 0.28) !important;
+      color: #23160f !important;
+    }
+    [data-theme="light"] .mk-title-glow {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-events .text-gold { color: #8a5406 !important; }
+    [data-theme="light"] .mk-events .text-pine { color: #2b6a3d !important; }
+    [data-theme="light"] .mk-events .text-ice { color: #2c6280 !important; }
+    [data-theme="light"] .mk-events .text-crimson { color: #a8323e !important; }
+
+    @media (max-width: 760px) {
+      .mk-jumpbar { top: 58px; }
+      .mk-garland { opacity: .65; }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-jumpbar {
+        background: rgba(29, 19, 16, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+      }
+      [data-theme="light"] .mk-jumpbar { background: rgba(251, 245, 235, 0.98); }
+      .mk-title-glow { filter: none; animation: none; }
+      .mk-events .mk-glass-card { box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 236, 200, .07); }
+      .mk-events .mk-glass-hover:hover { transform: none; }
+      .mk-brass-plaque { box-shadow: inset 0 1px 4px rgba(0, 0, 0, .55); }
+      .mk-sheen-card::before { display: none !important; }
+      .mk-bulb { animation: none; }
+      .mk-events .nav-link.active { box-shadow: none !important; }
+      .mk-events .nav-link.active::after { box-shadow: none; }
+      .mk-events .nav-link,
+      #snow-toggle,
+      #set-btn,
+      #today-btn {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+      }
+      #set-btn {
+        min-width: 40px;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-data: reduce) {
+      #snow-canvas { display: none; }
+      .mk-bulb,
+      .mk-title-glow { animation: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .mk-sheen-card::before { display: none !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <style id="tw-static">
+    *,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-shadow:0 0 #0000}
+    .antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .border{border-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}
+    .block{display:block}.inline-flex{display:inline-flex}.flex{display:flex}.grid{display:grid}.hidden{display:none}
+    .flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.shrink-0{flex-shrink:0}
+    .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}
+    .p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}
+    .px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}
+    .py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+    .pb-4{padding-bottom:1rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}
+    .mb-0{margin-bottom:0}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-9{margin-bottom:2.25rem}.mb-10{margin-bottom:2.5rem}
+    .mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-top:3rem;margin-bottom:3rem}
+    .space-y-1 > :not([hidden]) ~ :not([hidden]){margin-top:.25rem}
+    .w-2{width:.5rem}.h-2{height:.5rem}.w-4{width:1rem}.h-4{height:1rem}.w-5{width:1.25rem}.h-5{height:1.25rem}.w-7{width:1.75rem}.h-7{height:1.75rem}.w-8{width:2rem}.h-8{height:2rem}.w-10{width:2.5rem}.h-10{height:2.5rem}.w-11{width:2.75rem}.h-11{height:2.75rem}.w-52{width:13rem}.w-full{width:100%}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}
+    .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}
+    .font-display{font-family:"Fraunces",Georgia,serif}.font-sans{font-family:"Nunito",system-ui,sans-serif}.font-mono{font-family:"JetBrains Mono",monospace}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.italic{font-style:italic}.uppercase{text-transform:uppercase}.no-underline{text-decoration-line:none}.tracking-wider{letter-spacing:.05em}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.whitespace-nowrap{white-space:nowrap}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    .text-left{text-align:left}.text-center{text-align:center}
+    .text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}
+    .text-white{color:rgb(255 244 226 / 1)}.text-slate-200{color:rgb(240 227 208 / 1)}.text-slate-300{color:rgb(226 210 187 / 1)}.text-slate-400{color:rgb(191 174 151 / 1)}
+    .text-gold{color:rgb(242 184 87 / 1)}.text-ice{color:rgb(165 201 217 / 1)}.text-pine{color:rgb(125 191 138 / 1)}.text-crimson{color:rgb(224 99 107 / 1)}
+    .bg-gold{background-color:rgb(242 184 87 / 1)}.bg-gold\/10{background-color:rgb(242 184 87 / .1)}.bg-gold\/15{background-color:rgb(242 184 87 / .15)}.bg-gold\/20{background-color:rgb(242 184 87 / .2)}
+    .bg-ice{background-color:rgb(165 201 217 / 1)}.bg-ice\/10{background-color:rgb(165 201 217 / .1)}.bg-ice\/15{background-color:rgb(165 201 217 / .15)}.bg-ice\/20{background-color:rgb(165 201 217 / .2)}
+    .bg-pine{background-color:rgb(125 191 138 / 1)}.bg-pine\/15{background-color:rgb(125 191 138 / .15)}.bg-pine\/20{background-color:rgb(125 191 138 / .2)}
+    .bg-crimson{background-color:rgb(224 99 107 / 1)}.bg-crimson\/15{background-color:rgb(224 99 107 / .15)}
+    .bg-white\/5{background-color:rgb(255 244 226 / .05)}
+    .bg-night-900{background-color:rgb(29 19 16 / 1)}.bg-night-900\/90{background-color:rgb(29 19 16 / .9)}.bg-night-950\/70{background-color:rgb(20 13 10 / .7)}.bg-night-950\/80{background-color:rgb(20 13 10 / .8)}.bg-night-950\/85{background-color:rgb(20 13 10 / .85)}
+    .border-gold{border-color:rgb(242 184 87 / 1)}.border-gold\/15{border-color:rgb(242 184 87 / .15)}.border-gold\/20{border-color:rgb(242 184 87 / .2)}.border-gold\/25{border-color:rgb(242 184 87 / .25)}.border-gold\/30{border-color:rgb(242 184 87 / .3)}.border-gold\/35{border-color:rgb(242 184 87 / .35)}.border-gold\/40{border-color:rgb(242 184 87 / .4)}
+    .border-ice\/25{border-color:rgb(165 201 217 / .25)}.border-ice\/30{border-color:rgb(165 201 217 / .3)}.border-ice\/35{border-color:rgb(165 201 217 / .35)}
+    .border-pine\/30{border-color:rgb(125 191 138 / .3)}.border-pine\/35{border-color:rgb(125 191 138 / .35)}.border-pine\/40{border-color:rgb(125 191 138 / .4)}
+    .border-crimson\/30{border-color:rgb(224 99 107 / .3)}.border-crimson\/35{border-color:rgb(224 99 107 / .35)}
+    .fixed{position:fixed}.relative{position:relative}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.right-0{right:0}.right-6{right:1.5rem}.z-40{z-index:40}.z-50{z-index:50}
+    .opacity-0{opacity:0}.pointer-events-none{pointer-events:none}.overflow-x-auto{overflow-x:auto}.scroll-mt-28{scroll-margin-top:7rem}.scroll-smooth{scroll-behavior:smooth}
+    .shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / .45)}
+    .-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+    .transition-colors{transition:color .15s ease,background-color .15s ease,border-color .15s ease}
+    .transition-\[transform\,opacity\]{transition:transform .3s ease,opacity .3s ease}.duration-300{transition-duration:.3s}
+    .hover\:bg-gold\/15:hover{background-color:rgb(242 184 87 / .15)}.hover\:bg-gold\/25:hover{background-color:rgb(242 184 87 / .25)}.hover\:bg-gold\/30:hover{background-color:rgb(242 184 87 / .3)}.hover\:bg-ice\/20:hover{background-color:rgb(165 201 217 / .2)}.hover\:bg-pine\/15:hover{background-color:rgb(125 191 138 / .15)}.hover\:bg-white\/10:hover{background-color:rgb(255 244 226 / .1)}
+    .hover\:border-gold:hover{border-color:rgb(242 184 87 / 1)}.hover\:border-gold\/60:hover{border-color:rgb(242 184 87 / .6)}.hover\:text-white:hover{color:rgb(255 244 226 / 1)}
+    .selection\:bg-gold\/30 *::selection,.selection\:bg-gold\/30::selection{background-color:rgb(242 184 87 / .3)}
+    .selection\:text-white *::selection,.selection\:text-white::selection{color:rgb(255 244 226 / 1)}
+    @media (min-width:640px){
+      .sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}
+      .sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}
+      .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}
+      .sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}
+    }
+    @media (min-width:768px){
+      .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media (min-width:1024px){
+      .lg\:grid-cols-\[1\.15fr_1fr\]{grid-template-columns:1.15fr 1fr}
+      .lg\:mx-0{margin-left:0;margin-right:0}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}
+    }
+  </style>
 </head>
 <body>
 
@@ -48,27 +564,774 @@
   <div id="sidebarSlot"></div>
 
   <main id="mainContent">
-    <div class="eyebrow">Community</div>
-    <h1>Events</h1>
-    <p class="lede">Community nights, contests and seasonal surprises are being prepared.</p>
+    <div class="mk-events font-sans antialiased selection:bg-gold/30 selection:text-white">
+      <noscript>
+        <p class="max-w-xl mx-auto my-12 p-5 text-center rounded-2xl border border-dashed border-gold/40 bg-night-900 text-slate-200">
+          🦀 Crabmas runs December 12 to January 1. Enable JavaScript to switch days on the Harbour Board and view the live countdown.
+        </p>
+      </noscript>
 
-    <section class="coming-soon">
-      <div class="coming-soon-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/></svg>
-      </div>
-      <div class="kicker">Warming up the campfire</div>
-      <h2>Coming Soon</h2>
-      <p>We are putting together build contests, tournaments, seasonal maps and more. The first announcement will land in <b>#events</b> on Discord.</p>
-      <div class="coming-soon-actions">
-        <a class="btn btn-brand" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Join the Discord</a>
-        <a class="btn btn-ghost" href="../community/ranks">Browse ranks</a>
-      </div>
-    </section>
+      <!-- Depth-Layered Warm Cream Snowfall Canvas -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="pagenav"><a class="pagenav-card prev" href="../community/staff"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span><span class="title">Staff Team</span></a></div>
+      <!-- Centered Floating Glass Toast -->
+      <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-[transform,opacity] duration-300">
+        <div class="mk-glass-card mk-no-stitch rounded-2xl px-4 py-3 flex items-center gap-3 border-pine/40 shadow-2xl">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl bg-pine/20 text-pine shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </span>
+          <span id="toast-message" class="text-sm font-medium text-white whitespace-nowrap">Updated board!</span>
+        </div>
+      </div>
+
+      <!-- Floating Back to Top Button -->
+      <button
+        id="btt"
+        type="button"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl mk-glass-card mk-no-stitch border-ice/30 text-ice hover:text-white hover:border-gold/60 flex items-center justify-center shadow-2xl opacity-0 translate-y-6 pointer-events-none transition-[transform,opacity] duration-300"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+        </svg>
+      </button>
+
+      <!-- Sticky Section Jump Pill Bar (Sits below #topbarSlot) -->
+      <div class="mk-jumpbar rounded-2xl px-3 sm:px-4 py-2 mb-4 flex items-center justify-between gap-2">
+        <nav id="desktop-nav" aria-label="Page sections" class="mk-no-scrollbar flex items-center gap-1 overflow-x-auto text-xs sm:text-sm font-medium">
+          <a href="#crabmas-sec" data-section="crabmas-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">🦀 Crabmas Event</a>
+          <a href="#board-sec" data-section="board-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">⚓ Harbour Board</a>
+          <a href="#rules-sec" data-section="rules-sec" class="nav-link px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap">📜 Rules &amp; Contracts</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Snow Toggle -->
+          <button
+            id="snow-toggle"
+            type="button"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-ice/10 hover:bg-ice/20 border border-ice/25 text-ice text-xs font-semibold transition-colors"
+            title="Toggle Snowfall"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">❄</span>
+            <span id="snow-toggle-label" class="hidden sm:inline">Snow: On</span>
+          </button>
+
+          <!-- Settings Popover -->
+          <div class="relative">
+            <button
+              id="set-btn"
+              type="button"
+              class="flex items-center justify-center w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/20 text-slate-200 text-xs font-semibold transition-colors"
+              title="Settings"
+              aria-label="Settings"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="set-menu"
+            >
+              <span aria-hidden="true">⚙️</span>
+            </button>
+            <div id="set-menu" class="absolute right-0 mt-2.5 w-52 p-2 rounded-2xl mk-glass-card mk-no-stitch border-gold/30 shadow-2xl z-50 space-y-1" hidden>
+              <button id="calm" type="button" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:bg-pine/15 hover:text-white transition-colors text-left">
+                <span id="calm-ico" class="w-5 text-center" aria-hidden="true">🍃</span>
+                <span id="calm-lab">Calm Mode: Off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SPLIT EDITORIAL HERO + CRABMAS LIVE COUNTDOWN                       -->
+      <!-- =================================================================== -->
+      <section id="crabmas-sec" class="scroll-mt-28 pt-1 pb-4">
+        <!-- Curved SVG Holiday String-Lights Garland -->
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+        </svg>
+
+        <div class="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-center mt-5 mb-8">
+          <!-- Left Column -->
+          <div class="text-center lg:text-left">
+            <div class="eyebrow mb-1">Community · Seasonal Event</div>
+            <p class="font-display italic text-lg text-gold mb-2">Harbour Board · Today’s deals</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mk-title-glow mb-4 leading-[1.08]">Events &amp; Harbour Board</h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+              Crabmas runs <strong class="text-white">December 12 to January 1</strong>. Find the crab, collect orbs, and fight the boss for the <span class="text-ice font-semibold">Snow Globe</span>—plus check daily deals at the docks.
+            </p>
+
+            <!-- 3 Crisp Spec Callout Pills -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 border border-crimson/35 text-xs font-semibold text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-crimson"></span>
+                <span class="font-mono font-bold text-crimson">Dec 12 – Jan 1</span> Crabmas Window
+              </span>
+              <a
+                href="#board-sec"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-gold/15 border border-gold/30 text-xs font-semibold text-slate-200 no-underline transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                <span class="font-mono font-bold text-gold">7</span> Daily Deal Rotations
+              </a>
+              <a
+                href="https://discord.gg/2gbfRfr4DE"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-night-900/90 hover:bg-pine/15 border border-pine/30 text-xs font-semibold text-slate-200 no-underline transition-colors"
+              >
+                <span class="w-2 h-2 rounded-full bg-pine"></span>
+                <span class="font-mono font-bold text-pine">#events</span> on Discord ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Crabmas Event Countdown Card -->
+          <div id="mk-countdown-stage">
+            <div class="mk-glass-card mk-sheen-card rounded-3xl p-5 sm:p-6 border-gold/30">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <p id="state" class="font-display font-bold text-base sm:text-lg text-crimson mb-0">Crabmas opens in</p>
+                <span class="px-2.5 py-0.5 rounded-lg bg-ice/15 border border-ice/35 font-mono text-[11px] font-bold text-ice">🦀 Snow Globe</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2.5 my-3" aria-live="off">
+                <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+                  <span id="d" class="block font-mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums">0</span>
+                  <small class="font-mono text-[10px] uppercase tracking-wider text-slate-400">days</small>
+                </div>
+                <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+                  <span id="h" class="block font-mono text-2xl sm:text-3xl font-extrabold text-gold tabular-nums">0</span>
+                  <small class="font-mono text-[10px] uppercase tracking-wider text-slate-400">hours</small>
+                </div>
+                <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+                  <span id="m" class="block font-mono text-2xl sm:text-3xl font-extrabold text-ice tabular-nums">0</span>
+                  <small class="font-mono text-[10px] uppercase tracking-wider text-slate-400">minutes</small>
+                </div>
+                <div class="mk-brass-plaque rounded-2xl p-3 text-center">
+                  <span id="s" class="block font-mono text-2xl sm:text-3xl font-extrabold text-pine tabular-nums">0</span>
+                  <small class="font-mono text-[10px] uppercase tracking-wider text-slate-400">seconds</small>
+                </div>
+              </div>
+
+              <div class="mk-tide mt-4" role="img" aria-label="Progress through the Crabmas window">
+                <i id="bar"></i>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-2">
+                <span>Dec 12</span>
+                <span>Crabmas Window</span>
+                <span>Jan 1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-ice/70 text-xs">❄</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: HARBOUR BOARD (DAILY DEALS PICKER)                       -->
+      <!-- =================================================================== -->
+      <section id="board-sec" class="scroll-mt-28">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-display italic text-lg text-gold">Daily Harbour Chalkboard</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">⚓ Harbour Board</h2>
+            <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">Pick a day to inspect orders from <strong class="text-white">The Fence</strong> and <strong class="text-white">The Tavern Keeper</strong>. A green dot marks today.</p>
+          </div>
+          <button
+            id="today-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-pine/15 hover:bg-pine/25 border border-pine/40 font-mono text-xs font-bold text-pine transition-colors"
+          >
+            📅 Jump to Today
+          </button>
+        </div>
+
+        <!-- Day Picker Bar -->
+        <div class="mk-glass-card mk-no-stitch rounded-2xl p-3 sm:p-4 border-gold/25 shadow-xl mb-6 flex flex-wrap items-center justify-between gap-3">
+          <nav class="flex flex-wrap gap-1.5" id="tabs" aria-label="Pick a day"></nav>
+          <span id="selected-day-badge" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-mono font-bold uppercase tracking-wider">Today’s Board</span>
+        </div>
+
+        <!-- Two Harbour Board Columns -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- The Fence -->
+          <section class="mk-glass-card mk-sheen-card rounded-3xl p-6 flex flex-col justify-between border-gold/25">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-2xl font-extrabold text-white mb-0">🏴‍☠️ The Fence</h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-crimson/15 border border-crimson/35 font-mono text-[11px] font-bold text-crimson">4 Deals / Day</span>
+              </div>
+              <p class="text-sm text-slate-400 mb-4">Black Market. Four deals a day, once each.</p>
+              <ul id="bm" class="mk-deal-list"></ul>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
+              <span class="font-semibold text-slate-300">Day total</span>
+              <b id="bmt" class="font-mono text-base font-extrabold text-pine"></b>
+            </div>
+          </section>
+
+          <!-- The Tavern Keeper -->
+          <section class="mk-glass-card mk-sheen-card rounded-3xl p-6 flex flex-col justify-between border-gold/25">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-2xl font-extrabold text-white mb-0">🍺 The Tavern Keeper</h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-gold/15 border border-gold/35 font-mono text-[11px] font-bold text-gold">3 Orders / Day</span>
+              </div>
+              <p class="text-sm text-slate-400 mb-4">Three food orders a day, once each.</p>
+              <ul id="tv" class="mk-deal-list"></ul>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-gold/15 text-sm">
+              <span class="font-semibold text-slate-300">Day total</span>
+              <b id="tvt" class="font-mono text-base font-extrabold text-pine"></b>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Minimalist Frost Divider -->
+      <div class="mk-frost-divider" aria-hidden="true">
+        <div class="mk-frost-divider-line"></div>
+        <span class="text-gold/80 text-xs">✦</span>
+        <div class="mk-frost-divider-line"></div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: HARBOUR RULES, CONTRACTS & COMMUNITY EVENTS              -->
+      <!-- =================================================================== -->
+      <section id="rules-sec" class="scroll-mt-28 mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-display italic text-lg text-pine">Harbour Ledger</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 mb-0">📜 Rules &amp; Weekly Contracts</h2>
+          <p class="text-sm sm:text-base text-slate-400 mt-1.5 mb-0">How daily resets, heat limits, and weekly contracts work on the Harbour Board.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-ice/15 border border-ice/35 text-ice flex items-center justify-center text-xl mb-3">🕛</div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Midnight Server Reset</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              Deals change at <strong class="text-white">midnight server time</strong>, so your local day may differ by a few hours. Each daily deal can be completed once per day.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-crimson/15 border border-crimson/35 text-crimson flex items-center justify-center text-xl mb-3">🔥</div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">The Fence &amp; Heat Cap</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              The Fence stops buying at <strong class="text-crimson">10 heat</strong> in an hour. The weekly contract needs <strong class="text-gold">25 reputation</strong> to unlock.
+            </p>
+          </div>
+
+          <div class="mk-glass-card mk-glass-hover mk-sheen-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-pine/15 border border-pine/35 text-pine flex items-center justify-center text-xl mb-3">🍲</div>
+            <h3 class="font-display font-bold text-white text-lg mb-1.5">Tavern Weekly Special</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-0">
+              The Tavern’s weekly special needs <strong class="text-pine">15 Regular points</strong>. Fulfill daily food orders to build up your standing.
+            </p>
+          </div>
+        </div>
+
+        <!-- Community Events & Discord Callout Card -->
+        <div class="mk-glass-card mk-sheen-card rounded-3xl p-6 sm:p-7 border-gold/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <span class="font-display italic text-base text-gold">Warming up the campfire</span>
+            <h3 class="font-display text-2xl font-extrabold text-white mt-0.5 mb-1">More Community Events on Discord</h3>
+            <p class="text-sm sm:text-base text-slate-300 mb-0">
+              Build contests, tournaments, and seasonal nights are announced in <strong class="text-white">#events</strong> on Discord.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a class="px-4 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold font-display font-bold text-sm text-gold no-underline transition-colors" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Join the Discord ↗</a>
+            <a class="px-4 py-2.5 rounded-xl bg-night-950/70 hover:border-gold/60 border border-gold/25 font-display font-bold text-sm text-slate-200 hover:text-white no-underline transition-colors" href="../community/ranks">Browse ranks</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Repository Page Navigation -->
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../community/staff">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Staff Team</span>
+      </a>
+    </div>
   </main>
 </div>
+
 <div id="backdropSlot"></div>
 
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // =========================================================================
+  // 1. HARBOUR BOARD DATA & DAILY RENDERER (ALL 7 DAYS VERBATIM)
+  // =========================================================================
+  const DATA = {
+    "Mon": { "bm": [["Rotten Flesh", 32, 8], ["String", 32, 12], ["Ender Pearl", 8, 30], ["Leather", 16, 16]], "tv": [["Beetroot Soup", 8, 70], ["Honey Bottle", 8, 90], ["Cookie", 32, 60]] },
+    "Tue": { "bm": [["Bone", 32, 12], ["Gunpowder", 16, 20], ["Magma Cream", 8, 24], ["Feather", 32, 10]], "tv": [["Mushroom Stew", 8, 80], ["Bread", 32, 70], ["Milk Bucket", 4, 60]] },
+    "Wed": { "bm": [["Spider Eye", 16, 12], ["Slime Ball", 16, 24], ["Blaze Rod", 8, 40], ["Ink Sac", 16, 12]], "tv": [["Rabbit Stew", 4, 100], ["Pumpkin Pie", 8, 80], ["Baked Potato", 32, 60]] },
+    "Thu": { "bm": [["Rotten Flesh", 32, 8], ["Gunpowder", 16, 20], ["Ghast Tear", 4, 50], ["Leather", 16, 16]], "tv": [["Steak", 32, 90], ["Sweet Berries", 32, 50], ["Honey Bottle", 8, 90]] },
+    "Fri": { "bm": [["String", 32, 12], ["Ender Pearl", 8, 30], ["Phantom Membrane", 8, 40], ["Feather", 32, 10]], "tv": [["Cake", 2, 120], ["Golden Carrot", 8, 100], ["Apple", 16, 60]] },
+    "Sat": { "bm": [["Bone", 32, 12], ["Slime Ball", 16, 24], ["Blaze Rod", 8, 40], ["Ghast Tear", 4, 50]], "tv": [["Cooked Cod", 16, 70], ["Pumpkin Pie", 16, 160], ["Mushroom Stew", 8, 80]] },
+    "Sun": { "bm": [["Spider Eye", 16, 12], ["Magma Cream", 8, 24], ["Phantom Membrane", 8, 40], ["Ink Sac", 16, 12]], "tv": [["Cake", 3, 180], ["Porkchop", 32, 90], ["Dried Kelp", 32, 50]] }
+  };
+
+  const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const now = new Date();
+  const todayIdx = (now.getDay() + 6) % 7;
+  let sel = todayIdx;
+
+  const esc = t => String(t)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+  const row = r => `<li><span class="n">${esc(r[0])}</span><span class="q">×${r[1]}</span><span class="dots" aria-hidden="true"></span><span class="p">${r[2]} coins</span></li>`;
+  const sum = a => `${a.reduce((t, r) => t + r[2], 0)} coins`;
+
+  function drawBoard() {
+    const D = DATA[DAYS[sel]];
+    $("bm").innerHTML = D.bm.map(row).join("");
+    $("tv").innerHTML = D.tv.map(row).join("");
+    $("bmt").textContent = sum(D.bm);
+    $("tvt").textContent = sum(D.tv);
+
+    const bs = document.querySelectorAll("#tabs button");
+    bs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === sel)));
+
+    $("selected-day-badge").textContent = sel === todayIdx
+      ? `Today · ${DAY_NAMES[sel]}`
+      : `${DAY_NAMES[sel]} Schedule`;
+  }
+
+  function buildDayTabs() {
+    const t = $("tabs");
+    t.innerHTML = "";
+    DAYS.forEach((d, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = d;
+      b.className = i === todayIdx ? "mk-day-tab today" : "mk-day-tab";
+      if (i === todayIdx) b.title = `${DAY_NAMES[i]} (Today)`;
+      b.onclick = () => {
+        sel = i;
+        drawBoard();
+      };
+      t.appendChild(b);
+    });
+  }
+
+  $("today-btn").onclick = () => {
+    sel = todayIdx;
+    drawBoard();
+    showToast(`📅 Showing today’s deals (${DAY_NAMES[todayIdx]})`);
+  };
+
+  // =========================================================================
+  // 2. LIVE CRABMAS COUNTDOWN & TIDE PROGRESS BAR
+  // =========================================================================
+  function tick() {
+    const n = new Date();
+    const y = n.getFullYear();
+    let start = new Date(y, 11, 12);
+    let end = new Date(y + 1, 0, 2);
+    if (n.getMonth() === 0 && n.getDate() < 2) {
+      start = new Date(y - 1, 11, 12);
+      end = new Date(y, 0, 2);
+    }
+    const st = $("state");
+    let target, pct;
+    if (n < start) {
+      target = start;
+      st.textContent = "Crabmas opens in";
+      pct = 0;
+    } else if (n < end) {
+      target = end;
+      st.textContent = "Crabmas is live. Ends in";
+      pct = ((n - start) / (end - start)) * 100;
+    } else {
+      target = new Date(y + 1, 11, 12);
+      st.textContent = "Crabmas is over. Next one opens in";
+      pct = 100;
+    }
+    const s = Math.max(0, Math.floor((target - n) / 1000));
+    $("d").textContent = Math.floor(s / 86400);
+    $("h").textContent = Math.floor((s % 86400) / 3600);
+    $("m").textContent = Math.floor((s % 3600) / 60);
+    $("s").textContent = s % 60;
+    $("bar").style.width = pct + "%";
+  }
+
+  // =========================================================================
+  // 3. TOAST & CANDLELIGHT CURSOR SHEEN
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = $("toast");
+    $("toast-message").textContent = msg;
+    t.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+    }, 2400);
+  }
+
+  if (matchMedia("(hover: hover)").matches) {
+    document.addEventListener("mousemove", e => {
+      if (document.documentElement.classList.contains("calm")) return;
+      const card = e.target.closest(".mk-sheen-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
+  // =========================================================================
+  // 4. SNOWFALL, CALM MODE, SETTINGS POPOVER, BACK TO TOP & SCROLL-SPY
+  // =========================================================================
+  const isTouch = matchMedia("(hover: none)").matches;
+  const snowCanvas = $("snow-canvas");
+  const snowCtx = snowCanvas.getContext("2d");
+  let flakes = [];
+  let snowAnimId = null;
+  let snowEnabled = true;
+  let lastSnowW = 0;
+  let maxSnowH = 0;
+  let snowResizeTimer = null;
+
+  function resizeSnow(force) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (h > maxSnowH) {
+      maxSnowH = h;
+      snowCanvas.height = maxSnowH;
+    }
+    if (!force && w === lastSnowW) return;
+    lastSnowW = w;
+    snowCanvas.width = w;
+    const maxCount = isTouch ? 20 : 48;
+    const count = Math.min(maxCount, Math.floor(w / 28));
+    flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.2 + 1,
+      speedY: Math.random() * 0.35 + 0.12,
+      drift: Math.random() * 0.4 - 0.2,
+      opacity: Math.random() * 0.45 + 0.15
+    }));
+  }
+
+  function animateSnow() {
+    if (!snowEnabled || document.hidden || document.documentElement.classList.contains("calm")) {
+      snowAnimId = null;
+      return;
+    }
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255, 244, 226, ${f.opacity})`;
+      snowCtx.fill();
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.01) * 0.2;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+    }
+    snowAnimId = requestAnimationFrame(animateSnow);
+  }
+
+  function updateSnowUI() {
+    const visible = snowEnabled && !document.documentElement.classList.contains("calm");
+    $("snow-toggle").setAttribute("aria-pressed", String(visible));
+    $("snow-toggle-label").textContent = visible ? "Snow: On" : "Snow: Off";
+  }
+
+  function setSnow(on) {
+    snowEnabled = on;
+    updateSnowUI();
+    if (on && !document.documentElement.classList.contains("calm")) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      if (!document.hidden) animateSnow();
+    } else {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      snowCanvas.style.display = "none";
+    }
+  }
+
+  $("snow-toggle").onclick = () => {
+    const root = document.documentElement;
+    if (root.classList.contains("calm")) {
+      root.classList.remove("calm");
+      try { localStorage.setItem("mk-calm", "0"); } catch (e) {}
+      updateCalmUI();
+      setSnow(true);
+    } else {
+      setSnow(!snowEnabled);
+    }
+  };
+
+  window.addEventListener("resize", () => {
+    clearTimeout(snowResizeTimer);
+    snowResizeTimer = setTimeout(() => resizeSnow(false), 150);
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!snowEnabled || document.documentElement.classList.contains("calm")) return;
+    if (document.hidden) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (!snowAnimId) {
+      animateSnow();
+    }
+  });
+
+  // Calm Mode
+  const calmBtn = $("calm");
+  function updateCalmUI() {
+    const on = document.documentElement.classList.contains("calm");
+    calmBtn.setAttribute("aria-pressed", String(on));
+    $("calm-ico").textContent = on ? "🌿" : "🍃";
+    $("calm-lab").textContent = on ? "Calm Mode: On" : "Calm Mode: Off";
+    if (on) {
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = null;
+    } else if (snowEnabled) {
+      if (!flakes.length) resizeSnow(true);
+      snowCanvas.style.display = "block";
+      if (!document.hidden && !snowAnimId) animateSnow();
+    }
+    updateSnowUI();
+  }
+  try {
+    const c = localStorage.getItem("mk-calm");
+    if (c === "1" || (c === null && matchMedia("(prefers-reduced-motion:reduce)").matches)) {
+      document.documentElement.classList.add("calm");
+    }
+  } catch (e) {}
+  calmBtn.onclick = () => {
+    document.documentElement.classList.toggle("calm");
+    try { localStorage.setItem("mk-calm", document.documentElement.classList.contains("calm") ? "1" : "0"); } catch (e) {}
+    updateCalmUI();
+  };
+
+  // Settings Popover
+  const setBtn = $("set-btn"), setMenu = $("set-menu");
+  function closeSettingsMenu() {
+    if (!setMenu.hidden) {
+      setMenu.hidden = true;
+      setBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+  setBtn.onclick = e => {
+    e.stopPropagation();
+    const open = setMenu.hidden;
+    setMenu.hidden = !open;
+    setBtn.setAttribute("aria-expanded", String(open));
+  };
+  document.addEventListener("click", e => {
+    if (!setMenu.hidden && !setMenu.contains(e.target) && e.target !== setBtn) closeSettingsMenu();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeSettingsMenu();
+  });
+
+  // Back to Top
+  const btt = $("btt");
+  let bttShown = false;
+  window.addEventListener("scroll", () => {
+    const show = window.scrollY > 360;
+    if (show === bttShown) return;
+    bttShown = show;
+    btt.classList.toggle("opacity-0", !show);
+    btt.classList.toggle("translate-y-6", !show);
+    btt.classList.toggle("pointer-events-none", !show);
+  }, { passive: true });
+  btt.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  // Jump Bar Scroll-Spy
+  function initScrollSpy() {
+    const navContainer = $("desktop-nav");
+    const desktopLinks = Array.from(document.querySelectorAll("#desktop-nav .nav-link[href^='#']"));
+    const sectionIds = desktopLinks.map(l => l.dataset.section).filter(Boolean);
+    const sections = sectionIds.map(id => $(id)).filter(Boolean);
+    if (!sections.length) return;
+
+    const lastHref = "#" + sections[sections.length - 1].id;
+    let activeHref = undefined;
+    let currentSectionHref = null;
+    let footerInView = false;
+    let spyLocked = false;
+    let lockTimer = null;
+    let secObserver = null;
+    let lastSpyW = window.innerWidth;
+    let spyResizeTimer = null;
+
+    const setActiveHref = href => {
+      if (href === activeHref) return;
+      activeHref = href;
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute("href") === href;
+        link.classList.toggle("active", isMatch);
+        if (isMatch) {
+          link.setAttribute("aria-current", "true");
+          if (navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+            const targetLeft = link.offsetLeft - (navContainer.clientWidth - link.offsetWidth) / 2;
+            navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const syncActive = () => {
+      if (spyLocked) return;
+      setActiveHref(footerInView ? lastHref : currentSectionHref);
+    };
+
+    const buildSectionObserver = () => {
+      if (secObserver) secObserver.disconnect();
+      const bottomMargin = Math.max(0, window.innerHeight - 176);
+      secObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const href = "#" + entry.target.id;
+          if (entry.isIntersecting) {
+            currentSectionHref = href;
+          } else if (currentSectionHref === href && entry.boundingClientRect.top > 175) {
+            const idx = sections.indexOf(entry.target);
+            currentSectionHref = idx > 0 ? "#" + sections[idx - 1].id : null;
+          }
+        }
+        syncActive();
+      }, { rootMargin: `-175px 0px -${bottomMargin}px 0px`, threshold: 0 });
+      sections.forEach(sec => secObserver.observe(sec));
+    };
+
+    const pagenav = document.querySelector(".pagenav");
+    if (pagenav) {
+      const footerObserver = new IntersectionObserver(entries => {
+        footerInView = entries[0].isIntersecting;
+        syncActive();
+      }, { threshold: 0 });
+      footerObserver.observe(pagenav);
+    }
+
+    desktopLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        const targetHref = link.getAttribute("href");
+        currentSectionHref = targetHref;
+        setActiveHref(targetHref);
+        spyLocked = true;
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(() => {
+          spyLocked = false;
+          syncActive();
+        }, 900);
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      clearTimeout(spyResizeTimer);
+      spyResizeTimer = setTimeout(() => {
+        if (window.innerWidth === lastSpyW) return;
+        lastSpyW = window.innerWidth;
+        buildSectionObserver();
+      }, 150);
+    }, { passive: true });
+
+    buildSectionObserver();
+    setActiveHref(null);
+  }
+
+  // Strip any inline box styles injected on the countdown stage during theme switches
+  function clearCountdownStageBox() {
+    const el = $("mk-countdown-stage");
+    if (!el) return;
+    el.style.setProperty("background", "transparent", "important");
+    el.style.setProperty("background-color", "transparent", "important");
+    el.style.setProperty("background-image", "none", "important");
+    el.style.setProperty("border", "0 none transparent", "important");
+    el.style.setProperty("outline", "none", "important");
+    el.style.setProperty("box-shadow", "none", "important");
+    el.style.setProperty("backdrop-filter", "none", "important");
+    el.style.setProperty("-webkit-backdrop-filter", "none", "important");
+  }
+
+  // Boot
+  function initEventsPage() {
+    clearCountdownStageBox();
+    const themeObs = new MutationObserver(clearCountdownStageBox);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    if (document.body) {
+      themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    }
+
+    buildDayTabs();
+    drawBoard();
+    tick();
+    setInterval(tick, 1000);
+    initScrollSpy();
+    resizeSnow(true);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (reducedMotion || reducedData || lowEndTouch) {
+      setSnow(false);
+    }
+    updateCalmUI();
+  }
+
+  if (document.readyState === "complete") {
+    initEventsPage();
+  } else {
+    window.addEventListener("load", initEventsPage);
+  }
+})();
+</script>
 </body>
 </html>
