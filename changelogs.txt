@@ -19,60 +19,53 @@ Announcement from Ryvern,
 atleast from the txt
 file jay created.
 ---
-name: Mokoko
-user: mokoko
-avatar: https://cdn.discordapp.com/embed/avatars/0.png
-time: 2026-12-09 12:51
-Changelog v1.3 (Phase 1)
+name: Ryvern
+user: Ryyvern
+time: 2026-12-09 12:54
+**Changelog v1.3 (Phase 1)**
 This update brings the Christmas season to Mokoko: an advent calendar, new pets and emotes, a new way to get keys, and the Halloween build contest results.
 
-__Advent Calendar__
-Open /calendar to claim a present every day until Dec 31!
-Rewards include money, claim blocks, crate keys, emote keys and three exclusive pets.
+**Advent Calendar**
+• Open `/calendar` to claim a present every day until Dec 31!
+• **Rewards:** Money, claim blocks, crate keys, emote keys, and three exclusive pets.
+• **Catch-up Mechanic:** Missed the start? Claim any presents from Day 1 to Day 10 right away—just be sure to claim them before Dec 11!
+• **Daily Login:** From Day 11 onwards, you must log in every day to claim that day's present. Missed days cannot be claimed later.
+• **Requirements:** 2 hours of playtime required; limited to one account per IP.
 
-Missed the start? You can claim any presents from Day 1 to Day 10 right away—just be sure to claim them before Dec 11!
-From Day 11 onwards, you need to log in every day to claim that day's present. If you miss a day, you can't claim it later!
+**Christmas Pets**
+Three new pets are available as calendar rewards (use `/pets` to summon them):
+• **Day 1:** Blue Gnome
+• **Day 10:** Reindeer
+• **Day 25:** Santa Claus
 
-You need 2 hours of playtime to claim, and each present can be claimed by one account per IP.
+**Emotes**
+• **Calendar Rewards:** 8 Emote Keys are now included in the advent calendar.
+• **How to Open:** Use your Emote Keys at `/emote`.
+• **Vote Shop:** Purchase additional Emote Keys for 8 vote points.
 
-__Christmas Pets__
-Three new pets are available as calendar rewards:
-- Blue Gnome (Day 1)
-- Reindeer (Day 10)
-- Santa Claus (Day 25)
-Use /pets to summon them.
+**Mystery Dust Exchanger**
+• The Mystery Dust NPC exchanger is now live at `/warp crates`—trade your dust for keys!
 
-__Emotes__
-Emote keys are now part of the calendar rewards (8 in total)! Open your emote key at /emote.
-You can also buy an Emote Key from the Vote Shop for 8 vote points.
+**Halloween Build Contest Winners**
+Congratulations to everyone who took part! Winners, please create a ticket to claim your rewards:
+• **1st Place:** anibisa and bbsk
+  ◦ 3x Radiant Keys
+  ◦ 1x Chibi Pet
+  ◦ 5x Emote Keys
+  ◦ $100k
+• **2nd Place:** BaBaBishTa, DrageAglet, lalalala, and nicasia
+  ◦ 2x Radiant Keys
+  ◦ 1x Chibi Pet
+  ◦ 3x Emote Keys
+  ◦ $50k
 
-__Mystery Dust Exchanger__
-The Mystery Dust NPC exchanger is now available at /warp crates. Trade your dust for keys!
+**Fixes**
+• Fixed an issue where chat colors were not unlocking at Rank XI.
+• *Note:* If you already reached Rank XI and still lack access to custom colors, please open a ticket and we will sort it out.
 
-__Halloween Build Contest Winners__
-Congratulations to everyone who took part! Here are the winners:
-
-1st Place: anibisa and bbsk
-3x Radiant Keys
-1x Chibi Pet
-5x Emote Keys
-$100k
-
-2nd Place: BaBaBishTa, DrageAglet, lalalala and nicasia
-2x Radiant Keys
-1x Chibi Pet
-3x Emote Keys
-$50k
-
-Winners, please create a ticket to claim your rewards!
-
-__Fixes__
-Fixed chat colors not unlocking at Rank XI.
-If you reached Rank XI but still don't have access to custom colors, create a ticket and we will sort it out.
-
-__Upcoming: Phase 2 of v1.3__
-» Mokoko! Crates Rework
-» Fishing Tournament and Market Updates
-» New Dark Auctions
-» Christmas Crate
-» Grappling Hook
+**Upcoming: Phase 2 of v1.3**
+• Mokoko! Crates Rework
+• Fishing Tournament and Market Updates
+• New Dark Auctions
+• Christmas Crate
+• Grappling Hook
