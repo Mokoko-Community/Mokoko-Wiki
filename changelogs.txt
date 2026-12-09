@@ -1,7 +1,7 @@
 ---
 name: Mokoko
 user: mokoko
-avatar: https://cdn.discordapp.com/embed/avatars/0.png
+avatar: 
 time: 2026-12-08 21:00
 Welcome to the changelog. Edit this file to post an update. Each post starts with --- on its own line.
 ---
@@ -21,6 +21,7 @@ file jay created.
 ---
 name: Ryvern
 user: Ryyvern
+avatar: https://cdn.discordapp.com/embed/avatars/674267260394799104.png
 time: 2026-12-09 12:54
 🎄 CHANGELOG v1.3 (PHASE 1)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
