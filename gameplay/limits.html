@@ -2743,58 +2743,80 @@
   }
 
   // Boot
+  let initDone = false;
   function initLimitsPage() {
-    clearCatStageBox();
-    const themeObs = new MutationObserver(clearCatStageBox);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
-    if (document.body) {
-      themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
-    }
-    populateCheckerSelect();
-    renderGroupCalculator();
-    try {
-      const sv = JSON.parse(localStorage.getItem("mk-chk") || "null");
-      const idx = sv ? CHECKER_ITEMS.findIndex(i => i.n === sv.n) : -1;
-      if (idx !== -1) {
-        quietCat = true;
-        sel.value = String(idx);
-        $("cn").value = Math.max(0, Math.floor(+sv.c || 0));
-        updateSingleChecker();
-        quietCat = false;
+    if (initDone) return;
+    initDone = true;
+    // Each step is isolated so one failure can never stop the entity cards from rendering.
+    const step = (name, fn) => { try { fn(); } catch (err) { console.error("[limits init] " + name, err); } };
+
+    // 1. Entity cards first, so they always appear
+    const initQ = (() => { try { return new URLSearchParams(location.search).get("q"); } catch (e) { return null; } })();
+    step("entity grid", () => {
+      renderFilterButtons();
+      if (initQ) $("q").value = initQ;
+      renderGrid();
+    });
+
+    // 2. Everything else
+    step("cat stage", () => {
+      clearCatStageBox();
+      const themeObs = new MutationObserver(clearCatStageBox);
+      themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+      if (document.body) {
+        themeObs.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
       }
-    } catch (e) {}
-    chkReady = true;
+    });
+    step("checker", () => {
+      populateCheckerSelect();
+      renderGroupCalculator();
+      try {
+        const sv = JSON.parse(localStorage.getItem("mk-chk") || "null");
+        const idx = sv ? CHECKER_ITEMS.findIndex(i => i.n === sv.n) : -1;
+        if (idx !== -1) {
+          quietCat = true;
+          sel.value = String(idx);
+          $("cn").value = Math.max(0, Math.floor(+sv.c || 0));
+          updateSingleChecker();
+          quietCat = false;
+        }
+      } catch (e) { quietCat = false; }
+      chkReady = true;
+    });
+    step("scroll spy", initScrollSpy);
+    step("snow", () => {
+      resizeSnow(true);
+      updateCalmUI();
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
+      const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+      if (reducedMotion || reducedData || lowEndTouch) {
+        setSnow(false);
+      } else if (!document.documentElement.classList.contains("calm")) {
+        animateSnow();
+      }
+    });
 
-    renderFilterButtons();
-    initScrollSpy();
-    resizeSnow(true);
-    updateCalmUI();
-
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reducedData = matchMedia("(prefers-reduced-data: reduce)").matches;
-    const lowEndTouch = isTouch && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
-
-    if (reducedMotion || reducedData || lowEndTouch) {
-      setSnow(false);
-    } else if (!document.documentElement.classList.contains("calm")) {
-      animateSnow();
-    }
-
-    const initQ = new URLSearchParams(location.search).get("q");
     if (initQ) {
-      $("q").value = initQ;
-      renderGrid();
-      setTimeout(() => $("entities-sec").scrollIntoView({ behavior: "smooth" }), 120);
-    } else {
-      renderGrid();
+      setTimeout(() => { const el = $("entities-sec"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 120);
     }
   }
 
-  if (document.readyState === "complete") {
-    initLimitsPage();
+  // Safety net: if the cards are ever missing (late shell scripts, back/forward cache), draw them again.
+  const ensureGrid = () => {
+    try {
+      if (!initDone) initLimitsPage();
+      else if ($("grid") && !$("grid").children.length) renderGrid();
+    } catch (err) { console.error("[limits ensureGrid]", err); }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLimitsPage);
   } else {
-    window.addEventListener("load", initLimitsPage);
+    initLimitsPage();
   }
+  window.addEventListener("load", () => { ensureGrid(); setTimeout(ensureGrid, 400); });
+  window.addEventListener("pageshow", ensureGrid);
 })();
 </script>
 </body>
