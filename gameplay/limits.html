@@ -1292,7 +1292,7 @@
               <span>⚖️ Is there more than one limit for animals and monsters?</span>
             </summary>
             <p class="mt-3 pt-3 border-t border-gold/15 text-sm text-slate-300 leading-relaxed mb-0">
-              Yes, <b class="text-white">two limits apply at once</b>: the cap for each mob and the combined cap for its group. Animals allow {animals} in total, so even though Pigs can reach {pig} and Cows {cow}, a farm with {pig} pigs and {cow} cows already uses {pigcow} of {animals}. Only {left} more animals of any kind would fit. Whichever limit you hit first stops new spawns.
+              Yes, <b class="text-white">two limits apply at once</b>: the cap for each mob and the combined cap for its group. Animals allow {animals} in total, so even though Pigs can reach {pig} and Cows {cow}, a farm with {pig} pigs already uses {pig} of {animals}. Only {left} more animals of any kind would fit, so {cow} cows would not. Whichever limit you hit first stops new spawns.
             </p>
           </details>
 
@@ -1381,13 +1381,13 @@
     {
       n: "Animals",
       e: "🐾",
-      m: 35,
+      m: 25,
       note: "Stops spawning/breeding at cap — won't delete existing",
       mobs: ["Pig", "Cow", "Horse", "Sheep", "Chicken", "Wolf", "Rabbit"],
-      worlds: ["Overworld", "Nether", "End", "Resource World"],
+      worlds: ["Overworld", "Nether", "End", "Spawn", "Resource World", "Resource Nether"],
       presets: [
         { label: "🏡 Cozy Barn", counts: { Pig: 6, Cow: 6, Sheep: 6, Chicken: 6 } },
-        { label: "🧶 Wool & Eggs", counts: { Sheep: 14, Chicken: 12 } },
+        { label: "🧶 Wool & Eggs", counts: { Sheep: 13, Chicken: 10 } },
         { label: "⚠️ Overstuffed!", counts: { Pig: 15, Cow: 15, Sheep: 10 } }
       ]
     },
@@ -1396,8 +1396,8 @@
       e: "👾",
       m: 15,
       note: "Excess removed during 60s auto-clean",
-      mobs: ["Zombie", "Skeleton", "Slime", "Creeper", "Enderman"],
-      worlds: ["Overworld", "Nether", "End"],
+      mobs: ["Zombie", "Skeleton", "Slime", "Creeper"],
+      worlds: ["Overworld", "Nether", "End", "Spawn", "Resource World", "Resource Nether"],
       presets: [
         { label: "🌑 Dark Room", counts: { Zombie: 5, Skeleton: 5, Creeper: 4 } },
         { label: "🟢 Slime Chunk", counts: { Slime: 10, Zombie: 4 } },
@@ -1408,8 +1408,8 @@
 
   const CFG = { interval: 60, maxRemoved: 10, wolf: 3 };
   const AUTOCLEAN = new Set([
-    "Blaze","Cave Spider","Chicken","Cow","Creeper","Drowned","Enderman","Husk",
-    "Magma Cube","Sheep","Skeleton","Slime","Spider","Stray","Witch","Zombie","Zombified Piglin"
+    "Axolotl","Blaze","Cave Spider","Chicken","Cow","Creeper","Drowned","Enderman","Husk",
+    "Magma Cube","Sheep","Skeleton","Slime","Spider","Stray","Villager","Witch","Zombie","Zombified Piglin"
   ]);
   const WOODS = ["Acacia", "Birch", "Cherry", "Dark Oak", "Jungle", "Mangrove", "Oak", "Pale Oak", "Poplar", "Spruce"];
 
@@ -1464,21 +1464,21 @@
   const RAW_LIMITS = {
     0: "Bat",
     1: "Giant",
-    2: "Fox,Ghast,Glow Squid,Nautilus,Polar Bear,Ravager,Squid,Zombie Horse",
+    2: "Fox,Glow Squid,Nautilus,Polar Bear,Ravager,Squid,Zombie Horse",
     3: "Creaking,Happy Ghast,Iron Golem,Llama,Tadpole,Warden,Wither",
-    4: "Elder Guardian,Goat",
+    4: "Elder Guardian,Ghast,Goat",
     5: "Armor Stand,Camel,Dolphin,Donkey,Ender Dragon,Endermite,Frog,Panda,Parched,Pufferfish,Stray,Strider,Tropical Fish,Zombie Nautilus",
     6: "Sulfur Cube",
     7: "Drowned,Hoglin,Husk,Illusioner,Wither Skeleton",
-    8: "Copper Golem,Evoker,Guardian,Rabbit,Vindicator",
-    10: "Armadillo,Arrow,Axolotl,Ender Pearl,Fireball,Parrot,Skeleton Horse,Wolf",
-    12: "Allay,Bee,Blaze,Bogged,Breeze,Camel Husk,Cave Spider,Chest Minecart,Glow Item Frame,Horse,Magma Cube,Mooshroom,Ocelot,Phantom,Piglin,Piglin Brute,Pillager,Salmon,Shulker,Skeleton,Slime,Sniffer,Spider,Turtle,Vex,Witch,Zoglin,Zombie Villager",
-    14: "Zombie",
-    15: "Chicken,Cod,Cow,Creeper,Enderman,Mule,Zombified Piglin",
+    8: "Axolotl,Copper Golem,Creeper,Evoker,Guardian,Rabbit,Skeleton,Vindicator,Zombie",
+    10: "Armadillo,Arrow,Ender Pearl,Fireball,Parrot,Skeleton Horse,Wolf",
+    12: "Allay,Bee,Blaze,Bogged,Breeze,Camel Husk,Cave Spider,Chest Minecart,Glow Item Frame,Horse,Magma Cube,Mooshroom,Ocelot,Phantom,Piglin,Piglin Brute,Pillager,Salmon,Shulker,Slime,Sniffer,Spider,Turtle,Vex,Witch,Zoglin,Zombie Villager",
+    15: "Chicken,Cod,Cow,Mule,Zombified Piglin",
     16: "Hopper Minecart,Villager",
     17: "Pig,Sheep",
     18: "Snow Golem",
     20: "Cat,Silverfish,Small Fireball",
+    25: "Enderman",
     30: "Mannequin",
     40: "Item Frame",
     999: "Bamboo Chest Raft,Bamboo Raft,Breeze Wind Charge,Command Block Minecart,Cushion,Dragon Fireball,Egg,End Crystal,Experience Bottle,Experience Orb,Eye Of Ender,Falling Block,Firework Rocket,Fishing Bobber,Furnace Minecart,Item,Lightning Bolt,Lingering Potion,Marker,Minecart,Ominous Item Spawner,Painting,Player,Shulker Bullet,Snowball,Spawner Minecart,Spectral Arrow,Splash Potion,Tnt,Tnt Minecart,Trader Llama,Trident,Wandering Trader,Wind Charge,Wither Skull"
@@ -2116,7 +2116,6 @@
               <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold border ${tc.badge}">${TIER_NAMES[tier]}</span>
               ${e.auto ? `<span class="text-[11px] text-slate-400 font-semibold" title="Auto-cleaned every 60s if over limit">🧹 Auto-cleaned</span>` : ""}
             </div>
-            <button type="button" data-share="${e.n}" title="Copy direct link for ${e.n}" aria-label="Copy direct link for ${e.n}" class="px-1.5 py-1 rounded-lg text-xs text-slate-400 hover:text-gold hover:bg-gold/10 transition-colors shrink-0">🔗</button>
           </div>
         </div>
       `;
@@ -2190,15 +2189,6 @@
 
   $("grid").addEventListener("click", e => {
     if (e.target.id === "reset-filters") { resetAllFilters(); return; }
-    const shareBtn = e.target.closest("[data-share]");
-    if (shareBtn) {
-      e.stopPropagation();
-      const name = shareBtn.dataset.share;
-      const url = new URL(location.href);
-      url.searchParams.set("q", name);
-      copyText(url.toString(), `🔗 Copied direct link for ${name}`);
-      return;
-    }
     const card = e.target.closest("[data-check]");
     if (card) openInChecker(card.dataset.check);
   });
@@ -2393,13 +2383,9 @@
 8. COMPACT UPDATES CHANGELOG
      ========================================================= */
   const UPD_OLD = {
-    chunk: { "Hopper": 12, "Observer": 12, "Piston": 12, "Sticky Piston": 12 },
-    group: { "Animals": 25 },
-    area: {
-      "Breeze": 999, "Cat": 999, "Copper Golem": 3, "Frog": 2, "Item Frame": 20, "Rabbit": 10,
-      "Silverfish": 10, "Small Fireball": 999, "Stray": 12, "Strider": 12, "Sulfur Cube": 12,
-      "Tadpole": 12, "Villager": 12, "Wolf": 15
-    }
+    chunk: {},
+    group: { "Animals": 35 },
+    area: { "Axolotl": 10, "Creeper": 15, "Enderman": 15, "Ghast": 2, "Skeleton": 12, "Zombie": 14 }
   };
 
   (() => {
@@ -2415,17 +2401,7 @@
       const en = ENTITY_MAP[n], o = UPD_OLD.area[n];
       if (en && en.m !== o) items.push(mk(en.e, n, "per 3×3 area", o, en.m));
     });
-    const boatCap = ENTITY_MAP["Boat (any wood)"].m;
-    items.push(
-      { e: "⛵", n: "Boats (all woods except Acacia)", note: "per 3×3 area", from: "5–8", to: boatCap, dir: "down", tag: "Reduced" },
-      { e: "⛵", n: "Acacia Boat", note: "still unlimited in Nether, End & Spawn", from: "∞", to: boatCap, dir: "down", tag: "Now limited" },
-      { e: "📦", n: "Chest Boats (any wood)", note: "per 3×3 area", from: "∞", to: ENTITY_MAP["Chest Boat (any wood)"].m, dir: "down", tag: "Now limited" }
-    );
-    const added = [
-      { e: "⛵", n: "Poplar Boat", note: "per 3×3 area", to: boatCap, dir: "new", tag: "New" },
-      { e: "📦", n: "Poplar Chest Boat", note: "per 3×3 area", to: ENTITY_MAP["Chest Boat (any wood)"].m, dir: "new", tag: "New" },
-      { e: ENTITY_MAP["Cushion"].e, n: "Cushion", note: "technical entity", to: fmt(ENTITY_MAP["Cushion"].m), dir: "new", tag: "New" }
-    ];
+    const added = [];
 
     const up = items.filter(i => i.dir === "up");
     const down = items.filter(i => i.dir === "down");
@@ -2744,7 +2720,7 @@
   const FV = {
     interval: CFG.interval, max: CFG.maxRemoved, wolf: CFG.wolf, autoN: AUTOCLEAN.size,
     hopper: blk("Hopper"), piston: blk("Piston"), observer: blk("Observer"),
-    animals: anim, pig: pigN, cow: cowN, pigcow: pigN + cowN, left: anim - pigN - cowN,
+    animals: anim, pig: pigN, cow: cowN, left: anim - pigN,
     techN: ENTITIES.filter(e => e.tech).length
   };
   document.querySelectorAll(".mk-faq-item p").forEach(el => {
