@@ -60,11 +60,3 @@ Congratulations to everyone who took part! Winners, please create a ticket to cl
 » New Dark Auctions
 » Christmas Crate
 » Grappling Hook
----
-name: Ryvern
-user: ryyvern
-avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
-time: 2026-12-11 10:36
-Hotfix for v1.3
-
-Cosmetics fixed players being kicked with “Invalid move player packet received” when they started moving on Minecraft 26.3. . /warp Wardrobe
