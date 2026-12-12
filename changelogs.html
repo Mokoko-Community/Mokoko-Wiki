@@ -173,18 +173,26 @@
     });
   }
 
+  // Separator line: ---, ----, ***, ___, or em/en dashes (phone autocorrect)
+  var SEP = /^\s*(-{3,}|\*{3,}|_{3,}|[\u2014\u2013]{1,2})\s*$/;
+
   function parseTxt(text){
-    var chunks = ("\n" + text.replace(/^\uFEFF/, "")).split(/\n---[ \t]*\r?(?=\n|$)/);
-    return chunks.map(function(chunk){
-      chunk = chunk.trim();
-      if(!chunk) return null;
-      var lines = chunk.split(/\r?\n/);
+    var lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+    var chunks = [], cur = [];
+    lines.forEach(function(line){
+      if(SEP.test(line)){ chunks.push(cur); cur = []; }
+      else cur.push(line);
+    });
+    chunks.push(cur);
+
+    return chunks.map(function(chunkLines){
       var author = { name: "Mokoko", username: "" };
-      var time = "";
-      var avatar = "";
-      var bodyStart = 0;
-      for(var i = 0; i < lines.length; i++){
-        var header = /^(name|user|username|avatar|time)\s*:\s*(.*)$/i.exec(lines[i]);
+      var time = "", avatar = "", bodyStart = 0;
+
+      while(bodyStart < chunkLines.length && !chunkLines[bodyStart].trim()) bodyStart++;
+
+      for(var i = bodyStart; i < chunkLines.length; i++){
+        var header = /^\s*(name|user|username|avatar|time)\s*:\s*(.*)$/i.exec(chunkLines[i]);
         if(!header){ bodyStart = i; break; }
         var key = header[1].toLowerCase();
         var value = header[2].trim();
@@ -195,8 +203,8 @@
         bodyStart = i + 1;
       }
       if(avatar) author.avatar_url = avatar;
-      return { author: author, timestamp: time, content: lines.slice(bodyStart).join("\n").trim() };
-    }).filter(function(message){ return message && message.content; });
+      return { author: author, timestamp: time, content: chunkLines.slice(bodyStart).join("\n").trim() };
+    }).filter(function(m){ return m.content; });
   }
 
   function fail(){
@@ -211,7 +219,7 @@
   function load(){
     setStatus("Loading…");
     refreshBtn.disabled = true;
-    fetch(TEXT_URL, { cache: "no-store" })
+    fetch(TEXT_URL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function(res){
         if(!res.ok) throw new Error("txt " + res.status);
         return res.text();
