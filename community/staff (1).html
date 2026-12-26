@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{background:#140d0a}</style>
+  <script>(function(){if('scrollRestoration' in history){try{history.scrollRestoration='manual';}catch(e){}}})();</script>
+  <title>Staff Team · Mokoko! Community Wiki</title>
+  <meta name="description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mokoko! Community Wiki">
+  <meta property="og:title" content="Staff Team · Mokoko! Community Wiki">
+  <meta property="og:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta property="og:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+  <meta property="og:image:type" content="image/gif">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Mokoko! Community Wiki animated banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Staff Team · Mokoko! Community Wiki">
+  <meta name="twitter:description" content="Meet the Mokoko! Community staff team, their roles, and how they help the server.">
+  <meta name="twitter:image" content="https://mokoko-community.github.io/Mokoko-Wiki/assets/embed-banner.gif">
+
+  <!-- Shared Repository Icons, Manifest & Theme Meta -->
+  <link rel="icon" href="../logo.gif?v=2" type="image/gif">
+  <link rel="manifest" href="../assets/manifest.json">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mokoko! Community Wiki">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" id="themeColorMeta" content="#140d0a">
+
+  <!-- Google Fonts: Fraunces (Display), Nunito (Body), JetBrains Mono (Code/Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,0..100&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"></noscript>
+
+  <!-- Shared Mokoko! Wiki Shell & Styles -->
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="preload" href="../assets/shell.js" as="script">
+  <link rel="preload" href="../assets/app.js" as="script">
+  <script src="../assets/shell.js" defer></script>
+  <script src="../assets/app.js" defer></script>
+
+  <style>
+    /* =========================================================
+       MOKOKO STAFF TEAM — CLEAN EDITORIAL ROSTER
+       Cocoa & Candlelight palette, static & high-readability.
+       ========================================================= */
+    :root {
+      --mk-cocoa-950: #140d0a;
+      --mk-cocoa-900: #1d1310;
+      --mk-cocoa-850: #261a15;
+      --mk-cocoa-800: #33241c;
+      --mk-gold: #f2b857;
+      --mk-pine: #7dbf8a;
+      --mk-ice: #a5c9d9;
+      --mk-lavender: #b39eeb;
+      --mk-cream: #fff4e2;
+      --mk-sand: #e2d2bb;
+      --mk-muted: #bfae97;
+    }
+
+    :root[data-theme="frost"] {
+      --mk-cocoa-950: #08131d;
+      --mk-cocoa-900: #0b1c29;
+      --mk-cocoa-850: #112737;
+      --mk-cocoa-800: #183448;
+      --mk-gold: #8edcf5;
+      --mk-pine: #79cde5;
+      --mk-ice: #a7e7fa;
+      --mk-lavender: #c4e7f2;
+      --mk-cream: #eaf7ff;
+      --mk-sand: #d2e7f2;
+      --mk-muted: #b6cedc;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background-image:
+        radial-gradient(ellipse 65% 35% at 18% 0%, rgba(242, 184, 87, .13), transparent 60%),
+        radial-gradient(ellipse 55% 38% at 88% 12%, rgba(125, 191, 138, .09), transparent 58%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(179, 158, 235, .09), transparent 62%);
+    }
+    [data-theme="light"] body::before {
+      display: none;
+    }
+    .mk-roster,
+    .mk-roster *,
+    .mk-roster *::before,
+    .mk-roster *::after {
+      box-sizing: border-box;
+    }
+
+    .mk-roster {
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--mk-cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mk-roster a,
+    .mk-roster button,
+    .pagenav a {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .mk-roster [hidden] {
+      display: none !important;
+    }
+
+    /* ---------------- 1. Editorial Masthead ---------------- */
+    .mk-masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.4rem 0 1.85rem;
+      border-bottom: 1px solid rgba(242, 184, 87, .22);
+      margin-bottom: 2.35rem;
+    }
+
+    .mk-masthead-copy {
+      max-width: 38rem;
+    }
+
+    .mk-roster-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--mk-cream);
+      margin: 0.25rem 0 0.65rem;
+    }
+
+    .mk-roster-title span {
+      background: linear-gradient(100deg, #ffd479 0%, #f2b857 55%, #ff9a8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .mk-roster-lede {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--mk-sand);
+    }
+
+    .mk-masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .mk-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(29, 19, 16, .88);
+      border: 1px solid rgba(242, 184, 87, .24);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--mk-sand);
+    }
+
+    .mk-meta-pill strong {
+      color: var(--mk-gold);
+      font-weight: 700;
+    }
+
+    /* ---------------- 2. Division Headers ---------------- */
+    .mk-division {
+      margin-bottom: 2.85rem;
+    }
+
+    .mk-div-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .mk-div-accent {
+      width: 4px;
+      height: 1.65rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .mk-div-accent--gold { background: var(--mk-gold); box-shadow: 0 0 12px rgba(242, 184, 87, .45); }
+    .mk-div-accent--pine { background: var(--mk-pine); box-shadow: 0 0 12px rgba(125, 191, 138, .4); }
+    .mk-div-accent--lavender { background: var(--mk-lavender); box-shadow: 0 0 12px rgba(179, 158, 235, .4); }
+
+    .mk-div-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--mk-cream);
+      margin: 0;
+    }
+
+    .mk-div-caption {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--mk-muted);
+      margin-left: auto;
+    }
+    @media (max-width: 620px) {
+      .mk-div-caption { display: none; }
+    }
+
+    /* Shared Role Pills & IGN Tag */
+    .mk-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .mk-role-pill--gold {
+      background: rgba(242, 184, 87, .16);
+      border: 1px solid rgba(242, 184, 87, .42);
+      color: var(--mk-gold);
+    }
+    .mk-role-pill--pine {
+      background: rgba(125, 191, 138, .15);
+      border: 1px solid rgba(125, 191, 138, .38);
+      color: var(--mk-pine);
+    }
+    .mk-role-pill--lavender {
+      background: rgba(179, 158, 235, .16);
+      border: 1px solid rgba(179, 158, 235, .4);
+      color: var(--mk-lavender);
+    }
+
+    .mk-ign-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(20, 13, 10, .82);
+      border: 1px solid rgba(242, 184, 87, .18);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--mk-muted);
+    }
+    .mk-ign-tag strong {
+      color: var(--mk-cream);
+      font-weight: 700;
+    }
+
+    .mk-avatar-initials {
+      color: var(--mk-gold);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* ---------------- 3. TIER 1: Administration Spotlight Card ---------------- */
+    .mk-admin-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .mk-admin-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      padding: 1.65rem;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(242, 184, 87, .15), transparent 55%),
+        linear-gradient(160deg, rgba(54, 37, 28, .9), rgba(29, 19, 16, .96));
+      border: 1px solid rgba(242, 184, 87, .36);
+      outline: 1px dashed rgba(242, 184, 87, .16);
+      outline-offset: -7px;
+      box-shadow: 0 20px 42px -20px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 236, 200, .09);
+    }
+    @media (min-width: 720px) {
+      .mk-admin-card {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        padding: 1.85rem 2rem;
+      }
+    }
+
+    .mk-medallion {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(242, 184, 87, .65), rgba(242, 184, 87, .16));
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .75);
+      flex-shrink: 0;
+    }
+
+    .mk-medallion-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #140d0a;
+      display: grid;
+      place-items: center;
+    }
+
+    .mk-medallion-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    .mk-card-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .mk-member-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--mk-cream);
+      margin: 0 0 0.4rem;
+      line-height: 1.15;
+    }
+
+    .mk-member-duties {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--mk-sand);
+      max-width: 42rem;
+    }
+
+    .mk-scope-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+    }
+
+    .mk-detail-list { margin: -0.3rem 0 1.05rem; }
+
+    .mk-scope-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 7px;
+      background: rgba(20, 13, 10, .78);
+      border: 1px solid rgba(242, 184, 87, .2);
+      color: var(--mk-muted);
+    }
+
+    /* ---------------- 4. TIER 2: Server Staff Cards ---------------- */
+    .mk-staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+      gap: 1.1rem;
+    }
+
+    .mk-staff-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(46, 32, 24, .88), rgba(29, 19, 16, .95));
+      border: 1px solid rgba(125, 191, 138, .26);
+      border-top: 3px solid var(--mk-pine);
+      padding: 1.35rem;
+      box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 236, 200, .06);
+    }
+
+    .mk-staff-header {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .mk-staff-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #140d0a;
+      border: 1px solid rgba(125, 191, 138, .42);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mk-staff-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    .mk-staff-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--mk-cream);
+      margin: 0.3rem 0 0;
+      line-height: 1.15;
+    }
+
+    .mk-staff-duties {
+      margin: 0 0 1.05rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(242, 184, 87, .12);
+      font-size: 0.9rem;
+      line-height: 1.62;
+      color: var(--mk-sand);
+    }
+
+    .mk-staff-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--mk-muted);
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(125, 191, 138, .22);
+    }
+    .mk-staff-footer strong {
+      color: var(--mk-pine);
+      font-weight: 700;
+    }
+
+    /* ---------------- 5. TIER 3: Discord Moderation Banner ---------------- */
+    .mk-discord-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .mk-discord-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+      padding: 1.55rem 1.75rem;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 95% 20%, rgba(179, 158, 235, .17), transparent 55%),
+        linear-gradient(160deg, rgba(46, 33, 38, .88), rgba(29, 19, 16, .95));
+      border: 1px solid rgba(179, 158, 235, .34);
+      border-left: 4px solid var(--mk-lavender);
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 236, 200, .06);
+    }
+    @media (min-width: 720px) {
+      .mk-discord-card {
+        grid-template-columns: auto 1fr;
+        align-items: center;
+      }
+    }
+
+    .mk-discord-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #140d0a;
+      border: 1px solid rgba(179, 158, 235, .48);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mk-discord-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+    }
+
+    .mk-discord-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1rem;
+      border-radius: 11px;
+      background: rgba(179, 158, 235, .18);
+      border: 1px solid rgba(179, 158, 235, .5);
+      color: var(--mk-lavender);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .mk-discord-link:hover {
+      background: rgba(179, 158, 235, .28);
+      transform: translateY(-1px);
+    }
+
+    /* ---------------- 6. Static "Reaching the Team" Reference ---------------- */
+    .mk-guide-section {
+      margin-top: 3.15rem;
+      margin-bottom: 1.5rem;
+      padding: 1.75rem;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 30, 23, .85), rgba(26, 17, 14, .94));
+      border: 1px solid rgba(242, 184, 87, .24);
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .75);
+    }
+
+    .mk-guide-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .mk-guide-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--mk-cream);
+      margin: 0 0 0.3rem;
+    }
+
+    .mk-guide-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--mk-muted);
+    }
+
+    .mk-guide-section { container-type: inline-size; }
+    .mk-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @container (min-width: 500px) {
+      .mk-guide-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @container (min-width: 720px) {
+      .mk-guide-grid { grid-template-columns: repeat(3, 1fr); }
+      .mk-guide-grid > .mk-guide-item--center { grid-column: 2; }
+    }
+
+    .mk-guide-item {
+      padding: 1.15rem 1.2rem;
+      border-radius: 15px;
+      background: rgba(20, 13, 10, .82);
+      border: 1px solid rgba(242, 184, 87, .18);
+    }
+
+    .mk-guide-kicker {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.45rem;
+    }
+
+    .mk-guide-item h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--mk-cream);
+      margin: 0 0 0.4rem;
+    }
+
+    .mk-guide-item p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--mk-sand);
+    }
+
+    .mk-guide-item a {
+      color: var(--mk-gold);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .15s ease;
+    }
+    .mk-guide-item a:hover {
+      color: var(--mk-cream);
+    }
+
+    .mk-guide-item code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      padding: 0.1rem 0.38rem;
+      border-radius: 5px;
+      background: rgba(242, 184, 87, .14);
+      color: var(--mk-gold);
+    }
+
+    :root[data-theme="frost"] .mk-masthead { border-bottom-color: rgba(158, 218, 242, .24); }
+    :root[data-theme="frost"] .mk-roster-title span {
+      background: none;
+      background-clip: border-box;
+      -webkit-background-clip: border-box;
+      color: var(--mk-cream);
+      -webkit-text-fill-color: var(--mk-cream);
+    }
+    :root[data-theme="frost"] .mk-div-accent--gold { box-shadow: 0 0 12px rgba(142, 220, 245, .38); }
+    :root[data-theme="frost"] .mk-div-accent--pine { box-shadow: 0 0 12px rgba(121, 205, 229, .34); }
+    :root[data-theme="frost"] .mk-div-accent--lavender { box-shadow: 0 0 12px rgba(196, 231, 242, .34); }
+
+    :root[data-theme="frost"] .mk-meta-pill,
+    :root[data-theme="frost"] .mk-ign-tag,
+    :root[data-theme="frost"] .mk-scope-chip {
+      background: rgba(8, 19, 29, .82);
+      border-color: rgba(158, 218, 242, .24);
+      color: var(--mk-sand);
+    }
+    :root[data-theme="frost"] .mk-role-pill--gold {
+      background: rgba(142, 220, 245, .14);
+      border-color: rgba(142, 220, 245, .38);
+      color: var(--mk-gold);
+    }
+    :root[data-theme="frost"] .mk-role-pill--pine {
+      background: rgba(121, 205, 229, .13);
+      border-color: rgba(121, 205, 229, .34);
+      color: var(--mk-pine);
+    }
+    :root[data-theme="frost"] .mk-role-pill--lavender {
+      background: rgba(196, 231, 242, .12);
+      border-color: rgba(196, 231, 242, .34);
+      color: var(--mk-lavender);
+    }
+    :root[data-theme="frost"] .mk-ign-tag strong { color: var(--mk-cream); }
+
+    :root[data-theme="frost"] .mk-admin-card {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(142, 220, 245, .13), transparent 55%),
+        linear-gradient(160deg, rgba(17, 39, 55, .92), rgba(8, 19, 29, .97));
+      border-color: rgba(158, 218, 242, .34);
+      outline-color: rgba(158, 218, 242, .18);
+      box-shadow: 0 20px 42px -20px rgba(0, 5, 12, .72), inset 0 1px 0 rgba(228, 248, 255, .08);
+    }
+    :root[data-theme="frost"] .mk-medallion {
+      background: linear-gradient(145deg, rgba(142, 220, 245, .7), rgba(121, 205, 229, .18));
+      box-shadow: 0 10px 24px -10px rgba(0, 5, 12, .66);
+    }
+    :root[data-theme="frost"] .mk-medallion-inner,
+    :root[data-theme="frost"] .mk-staff-avatar,
+    :root[data-theme="frost"] .mk-discord-avatar { background: #08131d; }
+
+    :root[data-theme="frost"] .mk-staff-card {
+      background: linear-gradient(180deg, rgba(17, 39, 55, .9), rgba(8, 19, 29, .96));
+      border-color: rgba(121, 205, 229, .28);
+      border-top-color: var(--mk-pine);
+      box-shadow: 0 14px 30px -18px rgba(0, 5, 12, .7), inset 0 1px 0 rgba(228, 248, 255, .06);
+    }
+    :root[data-theme="frost"] .mk-staff-avatar {
+      border-color: rgba(121, 205, 229, .4);
+    }
+    :root[data-theme="frost"] .mk-staff-duties { border-top-color: rgba(158, 218, 242, .18); }
+    :root[data-theme="frost"] .mk-staff-footer { border-top-color: rgba(121, 205, 229, .24); }
+
+    :root[data-theme="frost"] .mk-discord-card {
+      background:
+        radial-gradient(circle at 95% 20%, rgba(196, 231, 242, .14), transparent 55%),
+        linear-gradient(160deg, rgba(17, 39, 55, .9), rgba(8, 19, 29, .96));
+      border-color: rgba(196, 231, 242, .32);
+      border-left-color: var(--mk-lavender);
+      box-shadow: 0 16px 36px -18px rgba(0, 5, 12, .7), inset 0 1px 0 rgba(228, 248, 255, .06);
+    }
+    :root[data-theme="frost"] .mk-discord-avatar { border-color: rgba(196, 231, 242, .42); }
+    :root[data-theme="frost"] .mk-discord-link {
+      background: rgba(142, 220, 245, .14);
+      border-color: rgba(142, 220, 245, .4);
+      color: var(--mk-gold);
+    }
+    :root[data-theme="frost"] .mk-discord-link:hover { background: rgba(142, 220, 245, .22); }
+
+    :root[data-theme="frost"] .mk-guide-section {
+      background: linear-gradient(180deg, rgba(17, 39, 55, .94), rgba(8, 19, 29, .97));
+      border-color: rgba(158, 218, 242, .3);
+      box-shadow: 0 18px 40px -20px rgba(0, 5, 12, .72);
+      color: var(--mk-cream);
+    }
+    :root[data-theme="frost"] .mk-guide-title,
+    :root[data-theme="frost"] .mk-guide-item h3 { color: var(--mk-cream); }
+    :root[data-theme="frost"] .mk-guide-sub { color: var(--mk-muted); }
+    :root[data-theme="frost"] .mk-guide-item {
+      background: rgba(8, 19, 29, .82);
+      border-color: rgba(158, 218, 242, .2);
+      color: var(--mk-sand);
+    }
+    :root[data-theme="frost"] .mk-guide-item p { color: var(--mk-sand); }
+    :root[data-theme="frost"] .mk-guide-item a { color: var(--mk-gold); }
+    :root[data-theme="frost"] .mk-guide-item code {
+      background: rgba(142, 220, 245, .14);
+      color: var(--mk-gold);
+    }
+
+    :root[data-theme="frost"] .mk-empty-card {
+      background: rgba(8, 19, 29, .9);
+      border-color: rgba(158, 218, 242, .34);
+    }
+
+    .mk-empty-card {
+      padding: 2rem 1.5rem;
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(29, 19, 16, .9);
+      border: 1px dashed rgba(242, 184, 87, .35);
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    /* ---------------- 7. Light Theme Compatibility ---------------- */
+    [data-theme="light"] .mk-roster { color: #23160f; }
+    [data-theme="light"] .mk-roster-title,
+    [data-theme="light"] .mk-div-title,
+    [data-theme="light"] .mk-member-name,
+    [data-theme="light"] .mk-staff-name,
+    [data-theme="light"] .mk-guide-title,
+    [data-theme="light"] .mk-guide-item h3 { color: #23160f; }
+    [data-theme="light"] .mk-roster-title span {
+      background: linear-gradient(100deg, #9c5e08 0%, #b56c12 55%, #a8323e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    [data-theme="light"] .mk-roster-lede,
+    [data-theme="light"] .mk-member-duties,
+    [data-theme="light"] .mk-staff-duties,
+    [data-theme="light"] .mk-guide-item p { color: #4a3525; }
+    [data-theme="light"] .mk-div-caption,
+    [data-theme="light"] .mk-guide-sub { color: #6e5440; }
+    [data-theme="light"] .mk-admin-card,
+    [data-theme="light"] .mk-staff-card,
+    [data-theme="light"] .mk-discord-card,
+    [data-theme="light"] .mk-guide-section,
+    [data-theme="light"] .mk-empty-card {
+      background: linear-gradient(180deg, rgba(255, 250, 242, .96), rgba(246, 237, 224, .97));
+      border-color: rgba(166, 114, 28, .28);
+      box-shadow: 0 12px 28px -14px rgba(60, 40, 20, .14);
+    }
+    [data-theme="light"] .mk-meta-pill,
+    [data-theme="light"] .mk-ign-tag,
+    [data-theme="light"] .mk-scope-chip,
+    [data-theme="light"] .mk-guide-item {
+      background: #f5ead8;
+      border-color: rgba(166, 114, 28, .3);
+      color: #4a3525;
+    }
+    [data-theme="light"] .mk-ign-tag strong { color: #23160f; }
+    [data-theme="light"] .mk-role-pill--gold { color: #8a5406; }
+    [data-theme="light"] .mk-role-pill--pine,
+    [data-theme="light"] .mk-staff-footer strong { color: #2b6a3d; }
+    [data-theme="light"] .mk-role-pill--lavender,
+    [data-theme="light"] .mk-discord-link { color: #6344a6; }
+    [data-theme="light"] .mk-guide-item a { color: #8a5406; }
+
+    @media (hover: none), (max-width: 760px) {
+      .mk-div-accent--gold,
+      .mk-div-accent--pine,
+      .mk-div-accent--lavender {
+        box-shadow: none;
+      }
+      .mk-admin-card,
+      .mk-medallion {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 236, 200, .09);
+      }
+      .mk-staff-card,
+      .mk-discord-card,
+      .mk-guide-section {
+        box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 236, 200, .06);
+      }
+      [data-theme="light"] .mk-admin-card,
+      [data-theme="light"] .mk-staff-card,
+      [data-theme="light"] .mk-discord-card,
+      [data-theme="light"] .mk-guide-section,
+      [data-theme="light"] .mk-empty-card {
+        box-shadow: 0 6px 14px -10px rgba(60, 40, 20, .14);
+      }
+      .mk-discord-link:hover {
+        transform: none;
+      }
+      .mk-discord-link {
+        min-height: 40px;
+      }
+    }
+
+    @media (hover: none), (max-width: 760px) {
+      :root[data-theme="frost"] .mk-admin-card,
+      :root[data-theme="frost"] .mk-medallion {
+        box-shadow: 0 8px 18px -12px rgba(0, 5, 12, .64), inset 0 1px 0 rgba(228, 248, 255, .08);
+      }
+      :root[data-theme="frost"] .mk-staff-card,
+      :root[data-theme="frost"] .mk-discord-card,
+      :root[data-theme="frost"] .mk-guide-section {
+        box-shadow: 0 8px 18px -12px rgba(0, 5, 12, .64), inset 0 1px 0 rgba(228, 248, 255, .06);
+      }
+    }
+
+    /* ---------------- Masthead glow (title, aura, string lights) ---------------- */
+    @keyframes mkGlow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @keyframes mkAuraBreath { from { opacity: .72; transform: scale(.96); } to { opacity: 1; transform: scale(1.06); } }
+
+    .mk-masthead { position: relative; isolation: isolate; border-bottom-color: transparent; }
+
+    .mk-garland { flex: 0 0 100%; width: 100%; height: auto; display: block; pointer-events: none; margin: -0.4rem 0 0.1rem; }
+    .mk-bulb { animation: mkGlow 4.5s infinite ease-in-out; transform-box: fill-box; transform-origin: center; }
+    .mk-bulb:nth-of-type(3n+1) { animation-delay: -1.5s; }
+    .mk-bulb:nth-of-type(3n+2) { animation-delay: -3s; }
+
+    .mk-masthead::before {
+      content: "";
+      position: absolute;
+      left: -2rem;
+      top: 3rem;
+      width: min(38rem, 100%);
+      height: 15rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(242, 184, 87, .26) 0%, rgba(165, 201, 217, .14) 48%, transparent 74%);
+      filter: blur(22px);
+      z-index: -1;
+      pointer-events: none;
+      animation: mkAuraBreath 5s ease-in-out infinite alternate;
+    }
+    .mk-masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 184, 87, .6) 20%, rgba(242, 184, 87, .6) 80%, transparent);
+      box-shadow: 0 0 14px 1px rgba(242, 184, 87, .3);
+    }
+
+    .mk-roster-title {
+      background: linear-gradient(100deg, #fff4e2 0%, #ffd479 35%, #ff9a8a 65%, #a8e6b0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 0 9px rgba(242, 184, 87, .28)) drop-shadow(0 0 22px rgba(224, 99, 107, .13));
+    }
+    .mk-roster-title span,
+    :root[data-theme="frost"] .mk-roster-title span,
+    [data-theme="light"] .mk-roster-title span {
+      background: none;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: none;
+    }
+    .mk-meta-pill { box-shadow: 0 0 18px -4px rgba(242, 184, 87, .28); }
+
+    :root[data-theme="frost"] .mk-roster-title {
+      background: linear-gradient(100deg, #eaf7ff 0%, #a7e7fa 38%, #8edcf5 68%, #c4e7f2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 9px rgba(142, 220, 245, .3)) drop-shadow(0 0 22px rgba(121, 205, 229, .14));
+    }
+    :root[data-theme="frost"] .mk-masthead::before {
+      background: radial-gradient(circle, rgba(142, 220, 245, .26) 0%, rgba(165, 201, 217, .13) 48%, transparent 74%);
+    }
+    :root[data-theme="frost"] .mk-masthead::after {
+      background: linear-gradient(90deg, transparent, rgba(142, 220, 245, .6) 20%, rgba(142, 220, 245, .6) 80%, transparent);
+      box-shadow: 0 0 14px 1px rgba(142, 220, 245, .3);
+    }
+    :root[data-theme="frost"] .mk-meta-pill { box-shadow: 0 0 18px -4px rgba(142, 220, 245, .3); }
+
+    [data-theme="light"] .mk-roster-title {
+      background: linear-gradient(100deg, #5c3214 0%, #b56c12 40%, #a8323e 72%, #266b43 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: none;
+    }
+    [data-theme="light"] .mk-masthead::before { display: none; }
+    [data-theme="light"] .mk-masthead::after {
+      background: linear-gradient(90deg, transparent, rgba(166, 114, 28, .5) 20%, rgba(166, 114, 28, .5) 80%, transparent);
+      box-shadow: none;
+    }
+    [data-theme="light"] .mk-meta-pill { box-shadow: none; }
+
+    @media (max-width: 760px) {
+      .mk-garland { opacity: .65; }
+    }
+    @media (hover: none), (max-width: 760px) {
+      .mk-roster-title,
+      :root[data-theme="frost"] .mk-roster-title { filter: none; }
+      .mk-masthead::before { animation: none; filter: blur(14px); height: 11rem; }
+    }
+
+    /* Compact "Roles at a Glance" */
+    .mk-roles { margin-top: 0; margin-bottom: 1rem; padding: 1rem 1.15rem; border-radius: 18px; }
+    .mk-roles .mk-guide-header { margin-bottom: 0.7rem; }
+    .mk-roles .mk-guide-title { font-size: 1.1rem; margin: 0; }
+    .mk-roles .mk-guide-grid { gap: 0.7rem; }
+    .mk-roles .mk-guide-item { padding: 0.7rem 0.85rem; border-radius: 12px; }
+    .mk-roles .mk-guide-kicker { margin-bottom: 0.25rem; }
+    .mk-roles .mk-guide-item p { font-size: 0.82rem; line-height: 1.5; }
+
+    @media (prefers-reduced-data: reduce) {
+      body::before, .mk-masthead::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <style id="tw-static">*,::before,::after{--tw-translate-x:0;--tw-translate-y:0;--tw-shadow:0 0 #0000}.scroll-smooth{scroll-behavior:smooth}</style>
+</head>
+<body>
+
+<div id="topbarSlot"></div>
+
+<div class="shell">
+  <div id="sidebarSlot"></div>
+
+  <main id="mainContent">
+    <div class="mk-roster">
+      <noscript>
+        <p class="mk-empty-card">
+          🌲 Meet the Mokoko! Community team: Ryvern (Server Admin), FantaSG, Xec, BukanApis (Staff), and bbsk (Server Technician).
+        </p>
+      </noscript>
+
+      <!-- =================================================================== -->
+      <!-- 1. EDITORIAL GUILD MASTHEAD                                         -->
+      <!-- =================================================================== -->
+      <header class="mk-masthead">
+        <svg class="mk-garland" viewBox="0 0 1200 80" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path fill="none" stroke="#5a4636" stroke-width="1.6" d="M0,6 Q75,56 150,6 Q225,56 300,6 Q375,56 450,6 Q525,56 600,6 Q675,56 750,6 Q825,56 900,6 Q975,56 1050,6 Q1125,56 1200,6 "/>
+          <g class="mk-bulb"><rect x="28" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="30" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="30" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="73" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="75" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="75" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="118" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="120" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="120" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="178" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="180" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="180" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="223" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="225" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="225" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="268" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="270" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="270" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="328" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="330" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="330" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="373" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="375" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="375" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="418" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="420" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="420" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="478" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="480" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="480" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="523" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="525" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="525" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="568" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="570" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="570" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="628" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="630" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="630" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="673" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="675" cy="42" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="675" cy="42" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="718" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="720" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="720" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="778" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="780" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="780" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="823" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="825" cy="42" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="825" cy="42" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="868" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="870" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="870" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="928" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="930" cy="33" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="930" cy="33" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="973" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="975" cy="42" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="975" cy="42" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1018" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1020" cy="33" rx="4.5" ry="6.5" fill="#f6e7c8"/><ellipse cx="1020" cy="33" rx="9" ry="11" fill="#f6e7c8" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1078" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1080" cy="33" rx="4.5" ry="6.5" fill="#e0636b"/><ellipse cx="1080" cy="33" rx="9" ry="11" fill="#e0636b" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1123" y="31" width="4" height="5" fill="#5a4636"/><ellipse cx="1125" cy="42" rx="4.5" ry="6.5" fill="#f2b857"/><ellipse cx="1125" cy="42" rx="9" ry="11" fill="#f2b857" opacity=".22"/></g>
+          <g class="mk-bulb"><rect x="1168" y="22" width="4" height="5" fill="#5a4636"/><ellipse cx="1170" cy="33" rx="4.5" ry="6.5" fill="#7dbf8a"/><ellipse cx="1170" cy="33" rx="9" ry="11" fill="#7dbf8a" opacity=".22"/></g>
+        </svg>
+
+        <div class="mk-masthead-copy">
+          <h1 class="mk-roster-title">Meet the <span>Staff Team</span></h1>
+          <p class="mk-roster-lede">These are the people behind Mokoko! They keep things friendly, fair and relaxed, both in-game and on Discord.</p>
+        </div>
+
+        <div class="mk-masthead-meta" aria-label="Team summary">
+          <span class="mk-meta-pill"><strong id="stat-total">5</strong> Team Members</span>
+          <span class="mk-meta-pill"><strong id="stat-divisions">3</strong> Divisions</span>
+          <a class="mk-discord-link" href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Join Discord ↗</a>
+        </div>
+      </header>
+
+      <!-- Fallback Empty State (only shown if STAFF_MEMBERS is emptied) -->
+      <div id="staff-empty" class="mk-empty-card" hidden>
+        <h2 style="font-family:'Fraunces',Georgia,serif;margin:0 0 .4rem;color:var(--mk-gold)">Staff profiles coming soon</h2>
+        <p style="margin:0;color:var(--mk-sand);font-size:.92rem">Our team roster is being prepared. Join the Discord to meet the community in the meantime.</p>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 2. DIVISION I: ADMINISTRATION                                       -->
+      <!-- =================================================================== -->
+      <section id="sec-admin" class="mk-division" aria-label="Administration">
+        <div class="mk-div-head">
+          <span class="mk-div-accent mk-div-accent--gold" aria-hidden="true"></span>
+          <h2 class="mk-div-title">Administration</h2>
+          <span class="mk-div-caption">Operations · Decisions · Staff Lead</span>
+        </div>
+        <div id="list-admin" class="mk-admin-stack"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. DIVISION II: SERVER STAFF                                        -->
+      <!-- =================================================================== -->
+      <section id="sec-staff" class="mk-division" aria-label="Server Staff">
+        <div class="mk-div-head">
+          <span class="mk-div-accent mk-div-accent--pine" aria-hidden="true"></span>
+          <h2 class="mk-div-title">Server Staff</h2>
+          <span class="mk-div-caption">In-Game Reports · Rules · Community Care</span>
+        </div>
+        <div id="list-staff" class="mk-staff-grid"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. DIVISION III: TECHNICAL & DISCORD                                -->
+      <!-- =================================================================== -->
+      <section id="sec-discord" class="mk-division" aria-label="Technical and Discord">
+        <div class="mk-div-head">
+          <span class="mk-div-accent mk-div-accent--lavender" aria-hidden="true"></span>
+          <h2 class="mk-div-title">Technical &amp; Discord</h2>
+          <span class="mk-div-caption">Discord · Rank Roles</span>
+        </div>
+        <div id="list-discord" class="mk-discord-stack"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ROLES AT A GLANCE                                                   -->
+      <!-- =================================================================== -->
+      <section class="mk-guide-section mk-roles" aria-label="What each role does">
+        <div class="mk-guide-header">
+          <h2 class="mk-guide-title">Roles at a Glance</h2>
+        </div>
+        <div class="mk-guide-grid">
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-gold)">👑 Admin</span>
+            <p>Contact an admin for big-picture matters, like server decisions or concerns about the staff team.</p>
+          </div>
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-pine)">🛡️ Staff</span>
+            <p>The best people to ask about rules or to report a player, whether you are in-game or on Discord.</p>
+          </div>
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-lavender)">🛠️ Server Technician</span>
+            <p>Ranked up in-game? Ping @bbsk on Discord and your matching role will be added.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. STATIC "REACHING THE TEAM" REFERENCE                             -->
+      <!-- =================================================================== -->
+      <section class="mk-guide-section" aria-label="How to reach the staff team">
+        <div class="mk-guide-header">
+          <h2 class="mk-guide-title">Reaching the Team</h2>
+          <p class="mk-guide-sub">A quick guide on where to go depending on what you need help with.</p>
+        </div>
+
+        <div class="mk-guide-grid">
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-pine)">🛡️ In-Game Support</span>
+            <h3>Ask Online Staff</h3>
+            <p>For player reports or rule questions while playing, message an online <strong>Staff</strong> member in chat using <code>/msg &lt;name&gt;</code>.</p>
+          </div>
+
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-lavender)">💬 Discord & Reports</span>
+            <h3>Message Us on Discord</h3>
+            <p>Need help when no one is online in-game, or have a Discord channel question? Reach out on the <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Mokoko! Discord</a>. Got a new in-game rank? Ping <strong>@bbsk</strong> to get your Discord role updated.</p>
+          </div>
+
+          <div class="mk-guide-item">
+            <span class="mk-guide-kicker" style="color:var(--mk-gold)">📜 Community Guidelines</span>
+            <h3>Check the Server Rules</h3>
+            <p>Unsure about griefing, land claims, or trading guidelines? Read the <a href="../getting-started/rules">Server Rules</a> before getting started.</p>
+          </div>
+
+          <div class="mk-guide-item mk-guide-item--center">
+            <span class="mk-guide-kicker" style="color:var(--mk-pine)">🌱 Join the Team</span>
+            <h3>Want to Help Out?</h3>
+            <p>Interested in joining the staff? Say hi on the <a href="https://discord.gg/2gbfRfr4DE" target="_blank" rel="noopener">Mokoko! Discord</a> and let us know.</p>
+          </div>
+        </div>
+        <p class="mk-guide-sub" style="margin-top:1.1rem">Our team are volunteers, so replies may take a little while. Thanks for your patience!</p>
+      </section>
+    </div>
+
+    <div class="pagenav">
+      <a class="pagenav-card prev" href="../community/ranks">
+        <span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> Previous</span>
+        <span class="title">Ranks & Perks</span>
+      </a>
+      <a class="pagenav-card next" href="../community/events">
+        <span class="label">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="title">Events</span>
+      </a>
+    </div>
+  </main>
+</div>
+
+<div id="backdropSlot"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  // ADD STAFF HERE. role: "admin" | "staff" | "technician"
+  // Required: name, minecraftusername, role
+  // Optional: minecraftuserskin (head only), duties, scopes (admin/technician), details (staff)
+  const STAFF_MEMBERS = [
+    { name: "Ryvern", minecraftusername: "Ryvern", minecraftuserskin: "", role: "admin",
+      scopes: ["Server Operations", "Admin Decisions", "Staff Management"] },
+    { name: "FantaSG", minecraftusername: "FantaSG", minecraftuserskin: "", role: "admin" },
+    { name: "Xec", minecraftusername: "Xec", minecraftuserskin: "", role: "staff" },
+    { name: "BukanApis", minecraftusername: "BukanApis", minecraftuserskin: "", role: "staff" },
+    { name: "heyojayy", minecraftusername: "heyojayy", minecraftuserskin: "sosmol", role: "staff" },
+    { name: "nicasia", minecraftusername: "nicasia", minecraftuserskin: "", role: "staff" },
+    { name: "bbsk", minecraftusername: "bbsk", minecraftuserskin: "", role: "technician",
+      duties: "Supports the server behind the scenes by managing the Discord and giving players the Discord role that matches their in-game rank.",
+      scopes: ["Discord Administration", "Rank Roles"] }
+  ];
+
+  const ROLES = {
+    admin: { list: "admin", title: "Server Admin",
+      duties: "Oversees server operations, handles administrative decisions, and manages staff" },
+    staff: { list: "staff", title: "Staff",
+      duties: "Handles player reports, enforces rules, and helps maintain a healthy community" },
+    technician: { list: "discord", title: "Server Technician",
+      duties: "Supports the server behind the scenes and manages the Discord" }
+  };
+
+  function getInitials(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(p => p[0] || "").join("").toUpperCase();
+  }
+
+  function buildAvatar(name, username) {
+    const clean = typeof username === "string" ? username.trim() : "";
+    if (!clean) {
+      const span = document.createElement("span");
+      span.className = "mk-avatar-initials";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = getInitials(name);
+      return span;
+    }
+    const enc = encodeURIComponent(clean);
+    const img = document.createElement("img");
+    img.src = `https://mc-heads.net/avatar/${enc}/128`;
+    img.alt = `${name}'s Minecraft head`;
+    img.width = 128;
+    img.height = 128;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.onerror = () => {
+      if (img.dataset.fallbackUsed !== "true") {
+        img.dataset.fallbackUsed = "true";
+        img.src = `https://minotar.net/avatar/${enc}/128`;
+        return;
+      }
+      const span = document.createElement("span");
+      span.className = "mk-avatar-initials";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = getInitials(name);
+      img.replaceWith(span);
+    };
+    return img;
+  }
+
+  function appendIgn(el, username) {
+    el.append("IGN ");
+    const strong = document.createElement("strong");
+    strong.textContent = username;
+    el.appendChild(strong);
+  }
+
+  function renderChips(items, extraClass) {
+    const wrap = document.createElement("div");
+    wrap.className = "mk-scope-list" + (extraClass ? " " + extraClass : "");
+    items.forEach(t => {
+      const chip = document.createElement("span");
+      chip.className = "mk-scope-chip";
+      chip.textContent = t;
+      wrap.appendChild(chip);
+    });
+    return wrap;
+  }
+
+  function renderAdminCard(member) {
+    const card = document.createElement("article");
+    card.className = "mk-admin-card";
+
+    const medallion = document.createElement("div");
+    medallion.className = "mk-medallion";
+    const inner = document.createElement("div");
+    inner.className = "mk-medallion-inner";
+    inner.appendChild(buildAvatar(member.name, member.minecraftuserskin || member.minecraftusername));
+    medallion.appendChild(inner);
+
+    const body = document.createElement("div");
+    const topRow = document.createElement("div");
+    topRow.className = "mk-card-top-row";
+
+    const pill = document.createElement("span");
+    pill.className = "mk-role-pill mk-role-pill--gold";
+    pill.textContent = `👑 ${member.role}`;
+    topRow.appendChild(pill);
+
+    if (member.minecraftusername) {
+      const ign = document.createElement("span");
+      ign.className = "mk-ign-tag";
+      appendIgn(ign, member.minecraftusername);
+      topRow.appendChild(ign);
+    }
+
+    const h3 = document.createElement("h3");
+    h3.className = "mk-member-name";
+    h3.textContent = member.name;
+
+    const p = document.createElement("p");
+    p.className = "mk-member-duties";
+    p.textContent = member.duties;
+
+    body.append(topRow, h3, p);
+
+    if (Array.isArray(member.scopes) && member.scopes.length) {
+      const scopes = document.createElement("div");
+      scopes.className = "mk-scope-list";
+      member.scopes.forEach(s => {
+        const chip = document.createElement("span");
+        chip.className = "mk-scope-chip";
+        chip.textContent = s;
+        scopes.appendChild(chip);
+      });
+      body.appendChild(scopes);
+    }
+
+    card.append(medallion, body);
+    return card;
+  }
+
+  function renderStaffCard(member) {
+    const card = document.createElement("article");
+    card.className = "mk-staff-card";
+
+    const top = document.createElement("div");
+    const header = document.createElement("div");
+    header.className = "mk-staff-header";
+
+    const avatar = document.createElement("div");
+    avatar.className = "mk-staff-avatar";
+    avatar.appendChild(buildAvatar(member.name, member.minecraftuserskin || member.minecraftusername));
+
+    const meta = document.createElement("div");
+    const pill = document.createElement("span");
+    pill.className = "mk-role-pill mk-role-pill--pine";
+    pill.textContent = `🛡️ ${member.role}`;
+
+    const h3 = document.createElement("h3");
+    h3.className = "mk-staff-name";
+    h3.textContent = member.name;
+
+    meta.append(pill, h3);
+    header.append(avatar, meta);
+
+    const p = document.createElement("p");
+    p.className = "mk-staff-duties";
+    p.textContent = member.duties;
+
+    top.append(header, p);
+    if (Array.isArray(member.details) && member.details.length) {
+      top.appendChild(renderChips(member.details, "mk-detail-list"));
+    }
+    card.appendChild(top);
+
+    if (member.minecraftusername) {
+      const foot = document.createElement("div");
+      foot.className = "mk-staff-footer";
+      const label = document.createElement("span");
+      label.textContent = "Minecraft IGN";
+      const val = document.createElement("strong");
+      val.textContent = member.minecraftusername;
+      foot.append(label, val);
+      card.appendChild(foot);
+    }
+
+    return card;
+  }
+
+  function renderDiscordCard(member) {
+    const card = document.createElement("article");
+    card.className = "mk-discord-card";
+
+    const avatar = document.createElement("div");
+    avatar.className = "mk-discord-avatar";
+    avatar.appendChild(buildAvatar(member.name, member.minecraftuserskin || member.minecraftusername));
+
+    const body = document.createElement("div");
+    const topRow = document.createElement("div");
+    topRow.className = "mk-card-top-row";
+
+    const pill = document.createElement("span");
+    pill.className = "mk-role-pill mk-role-pill--lavender";
+    pill.textContent = `🛠️ ${member.role}`;
+    topRow.appendChild(pill);
+
+    if (member.minecraftusername) {
+      const ign = document.createElement("span");
+      ign.className = "mk-ign-tag";
+      appendIgn(ign, member.minecraftusername);
+      topRow.appendChild(ign);
+    }
+
+    const h3 = document.createElement("h3");
+    h3.className = "mk-member-name";
+    h3.textContent = member.name;
+
+    const p = document.createElement("p");
+    p.className = "mk-member-duties";
+    p.textContent = member.duties;
+
+    body.append(topRow, h3, p);
+
+    if (Array.isArray(member.scopes) && member.scopes.length) {
+      const scopes = document.createElement("div");
+      scopes.className = "mk-scope-list";
+      member.scopes.forEach(s => {
+        const chip = document.createElement("span");
+        chip.className = "mk-scope-chip";
+        chip.textContent = s;
+        scopes.appendChild(chip);
+      });
+      body.appendChild(scopes);
+    }
+
+    card.append(avatar, body);
+    return card;
+  }
+
+  const counts = { admin: 0, staff: 0, discord: 0 };
+  const RENDER = { admin: renderAdminCard, staff: renderStaffCard, discord: renderDiscordCard };
+  for (const entry of STAFF_MEMBERS) {
+    if (!entry || !entry.name) continue;
+    const role = ROLES[String(entry.role || "").trim().toLowerCase()] || ROLES.staff;
+    const member = {
+      ...entry,
+      minecraftusername: String(entry.minecraftusername || "").trim(),
+      minecraftuserskin: String(entry.minecraftuserskin || "").trim(),
+      role: role.title,
+      duties: entry.duties || role.duties
+    };
+    $("list-" + role.list).appendChild(RENDER[role.list](member));
+    counts[role.list] += 1;
+  }
+
+  const total = counts.admin + counts.staff + counts.discord;
+  $("stat-total").textContent = String(total);
+  $("stat-divisions").textContent = String(Object.values(counts).filter(n => n > 0).length);
+  $("sec-admin").hidden = counts.admin === 0;
+  $("sec-staff").hidden = counts.staff === 0;
+  $("sec-discord").hidden = counts.discord === 0;
+  $("staff-empty").hidden = total > 0;
+})();
+</script>
+
+</body>
+</html>
