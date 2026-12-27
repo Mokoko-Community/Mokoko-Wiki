@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.gif" alt="Mokoko! Community logo" width="140">
+</p>
+
 # Mokoko! Community Wiki
 
 Welcome to the official player wiki for the **Mokoko! Community** Minecraft server — a cozy survival server where you can build your dream base, fish for rare catches, run a restaurant, climb the ranks, and make friends along the way.
@@ -30,5 +34,9 @@ Can't find what you're looking for, or think a page is out of date? Come ask in 
 ## Want to help improve the wiki?
 
 Spotted a typo, a missing detail, or have an idea for a new guide? Feel free to open an issue or pull request in this repository, or let us know in Discord. Every little contribution helps make the wiki better for everyone.
+
+## Credits
+
+Made by **bbsk** and **replyingtojay**.
 
 Happy playing, and welcome to Mokoko! 💚
