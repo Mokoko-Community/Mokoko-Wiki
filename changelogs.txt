@@ -1,4 +1,3 @@
----
 name: Ryvern
 user: ryyvern
 avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
@@ -72,8 +71,37 @@ Cosmetics fixed players being kicked with “Invalid move player packet received
 name: Ryvern
 user: ryyvern
 avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
+time: 2026-12-13 12:05
+**⚠️ TO THE LITTLE BOYS WITH ZERO IRL GAME ⚠️**
+
+@everyone
+Let’s get one thing straight. This is a Minecraft server, and nobody here is above the rules.
+
+Having a higher level, money, rank, playtime, or staff friends does not give you a pass to disrespect people or act like you own the place. Leave your ego at the door.
+
+We have ZERO tolerance for:
+• Disrespect, insults, or bullying
+• Harassing or bothering players who want to be left alone
+• Sexual remarks, jokes, or behavior
+• Unwanted flirting or pet names (Like bro who even are you, this is block game not a dating app. Please dont make me giggle with your disgusting jokes) 
+• Threats or leaking private information (doxxing)
+• Acting like the rules don't apply to you
+
+This applies everywhere—in-game, on Discord, in VC, and in DMs—and to everyone, including players and staff.
+⛔ Sexual remarks or harassment = INSTANT PERMANENT BAN.
+
+Any other disrespect will get you punished, up to a permanent ban. Saying "I was just joking" will not save you. Keep your ego and weird behavior to yourself. If you can't treat people with basic respect, you are not welcome here.
+
+If someone crosses the line, open a ticket or DM staff immediately. Everything stays 100% confidential.
+
+If you little boys want to be funny, be funny in my DMs. 
+Full Rules: https://wiki.mokoko.org/getting-started/rules
+---
+name: Ryvern
+user: ryyvern
+avatar: https://cdn.discordapp.com/avatars/674267260394799104/563746512489c9f0da7700d7ca18fce8.png?size=4096
 time: 2026-12-26 19:09
-Staff Announcement
+**Staff Announcement**
 
 Hey @everyone, Santa left one more gift under the Mokoko tree this year! Please give a warm welcome to our newest staff members:
 
@@ -88,19 +116,29 @@ avatar: https://cdn.discordapp.com/avatars/253877340117925898/1b5ae1a3bd2a24d004
 time: 2026-12-26 19:11
 # 🎄 MOKOKO CHRISTMAS SPECIAL 2026 🎄
 ## 🎅 The Lost Santa — A Christmas Mystery: Winners Announcement
+
 The relics have finally been found and the mystery has been solved! , and Santa has safely returned to Mokoko!
+
 After an exciting adventure filled with hidden clues, challenging riddles and mysterious discoveries, we are proud to announce our four winners!
-🏆 CONGRATULATIONS TO:
-- Heyojayy
-- imOutOfMoney
-- destinatedbyfate
-- Ivycakes
-🎁 EXCLUSIVE WINNER REWARDS
+
+🏆 **CONGRATULATIONS TO:**
+
+- **Heyojayy**
+- **imOutOfMoney**
+- **destinybyfate**
+- **Ivycakes**
+
+🎁 **EXCLUSIVE WINNER REWARDS**
 - Special Christmas Armour Set
 - Pet Keys
 - Emote Keys
-All four winners are required to create a support ticket on our Discord server to redeem their rewards.
+
+All four winners are required to **create a support ticket on our Discord server** to redeem their rewards.
+
 A huge thank you to everyone who participated in this Christmas mystery. Your teamwork, determination and festive spirit made this event truly memorable.
+
 Stay tuned for more exciting events, mysterious rumours and adventures coming to Mokoko!
-Merry Christmas and Happy Holidays from the Mokoko Staff Team! 🎄❤️
-@everyone 
+
+**Merry Christmas and Happy Holidays from the Mokoko Staff Team!** 🎄❤️
+
+||@everyone||
