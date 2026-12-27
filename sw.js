@@ -1,4 +1,4 @@
-const CACHE_NAME = "mokoko-wiki-v84";
+const CACHE_NAME = "mokoko-wiki-v85";
 const CORE_ASSETS = [
   "/",
   "/getting-started/joining", "/getting-started/rules",
@@ -39,8 +39,36 @@ function cleanResponse(response){
   });
 }
 
+function isChangelogRequest(url){
+  return url.pathname === "/changelogs.txt" || url.pathname.endsWith("/changelogs.txt")
+    || url.pathname === "/changelogs" || url.pathname === "/changelogs.html"
+    || url.pathname.endsWith("/changelogs.html");
+}
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin === self.location.origin && isChangelogRequest(requestUrl)) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then((response) => {
+          if (event.request.mode === "navigate" && response.redirected &&
+              new URL(response.url).origin === self.location.origin) {
+            return Response.redirect(response.url, 301);
+          }
+          const clean = cleanResponse(response);
+          if (clean && clean.status === 200) {
+            const copy = clean.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return clean;
+        })
+        .catch(() => caches.match(event.request).then((cached) => cached ? cleanResponse(cached) : Response.error()))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)

@@ -47,7 +47,32 @@
     .cl-handle{ color:var(--muted-2); font-size:.82rem; }
     .cl-time{ margin-left:auto; color:var(--muted-2); font-size:.78rem; font-variant-numeric:tabular-nums; text-decoration:none; }
     .cl-time:hover{ color:var(--accent-2); }
-    .cl-body{ margin:8px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; color:var(--text); }
+    .cl-body{ margin:8px 0 0; min-width:0; overflow-wrap:anywhere; line-height:1.55; color:var(--text); }
+    .cl-body > :first-child{ margin-top:0; }
+    .cl-body > :last-child{ margin-bottom:0; }
+    .cl-body p{ margin:0 0 .65em; white-space:pre-wrap; }
+    .cl-body .cl-h1, .cl-body .cl-h2, .cl-body .cl-h3{ color:var(--text); font-weight:800; line-height:1.2; margin:.8em 0 .35em; }
+    .cl-body .cl-h1{ font-family:"Fraunces",Georgia,serif; font-size:1.55rem; }
+    .cl-body .cl-h2{ font-size:1.22rem; }
+    .cl-body .cl-h3{ font-size:1.05rem; }
+    .cl-body .cl-subtext{ margin:.2em 0 .5em; color:var(--muted); font-size:.8rem; }
+    .cl-body blockquote{ margin:.45em 0 .7em; padding:2px 0 2px 12px; border-left:3px solid var(--border-strong); color:var(--muted); white-space:pre-wrap; }
+    .cl-body ul, .cl-body ol{ margin:.25em 0 .7em; padding-left:1.45em; }
+    .cl-body li{ margin:.13em 0; white-space:pre-wrap; }
+    .cl-body code{ font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em; }
+    .cl-body .cl-inline-code{ padding:1px 5px; border-radius:6px; border:1px solid var(--border); background:rgba(0,0,0,.22); }
+    .cl-body pre{ margin:.5em 0 .75em; padding:11px 13px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.28); overflow-x:auto; }
+    .cl-body pre code{ font-size:.82rem; line-height:1.5; white-space:pre; }
+    .cl-body .cl-link{ color:var(--accent-2); text-decoration:underline; text-underline-offset:2px; }
+    .cl-body .cl-link:hover{ color:var(--accent); }
+    .cl-body .cl-mention{ display:inline-block; padding:0 4px; margin:0 1px; border-radius:4px; background:rgba(88,101,242,.30); color:#c9cdfb; font-weight:700; line-height:1.35; text-decoration:none; }
+    .cl-body a.cl-mention:hover{ background:#5865f2; color:#fff; }
+    [data-theme="frost"] .cl-body .cl-mention{ background:rgba(88,101,242,.38); color:#dbe4ff; }
+    [data-theme="light"] .cl-body .cl-mention{ background:#e5e8ff; color:#3442c8; }
+    .cl-body .cl-emoji{ display:inline-block; width:1.35em; height:1.35em; vertical-align:-.3em; margin:0 1px; }
+    .cl-body .cl-spoiler{ padding:0 3px; border-radius:4px; background:var(--surface-3); color:transparent; cursor:pointer; }
+    .cl-body .cl-spoiler.is-revealed{ background:var(--accent-soft); color:inherit; }
+    .cl-body .cl-timestamp{ color:var(--muted); }
     .cl-empty{ padding:22px 18px; border-radius:18px; border:1px dashed var(--border-strong); background:var(--surface); color:var(--muted); line-height:1.55; }
     .cl-garland{ display:block; width:100%; height:54px; margin:0 0 8px; }
     @media (max-width:640px){
@@ -56,6 +81,8 @@
       .cl-card{ grid-template-columns:42px minmax(0,1fr); gap:10px; }
       .cl-avatar{ width:42px; height:42px; }
       .cl-time{ margin-left:0; }
+      .cl-body .cl-h1{ font-size:1.32rem; }
+      .cl-body .cl-h2{ font-size:1.12rem; }
     }
   </style>
 </head>
@@ -92,7 +119,19 @@
   var statusEl = document.getElementById("clStatus");
   var refreshBtn = document.getElementById("clRefresh");
 
+  // Discord user IDs -> display names for mentions. Unknown IDs fall back to @<id>.
+  var MENTION_NAMES = {
+    "1243768320264769616": "heyojayy",
+    "793085270970990622": "papoi"
+  };
+
   function setStatus(text){ statusEl.textContent = text; }
+
+  function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g, function(ch){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
 
   function avatarUrl(author){
     if(author && author.avatar_url) return author.avatar_url;
@@ -107,21 +146,221 @@
     return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
   }
 
-  function appendText(parent, text){
-    var re = /(https?:\/\/[^\s<]+)/g;
-    var last = 0;
-    var match;
-    while((match = re.exec(text))){
-      if(match.index > last) parent.appendChild(document.createTextNode(text.slice(last, match.index)));
-      var a = document.createElement("a");
-      a.href = match[1];
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = match[1];
-      parent.appendChild(a);
-      last = match.index + match[1].length;
+  function formatDiscordTimestamp(seconds, style){
+    var d = new Date(Number(seconds) * 1000);
+    if(isNaN(d.getTime())) return seconds;
+    switch(style){
+      case "t": return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      case "T": return d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+      case "d": return d.toLocaleDateString(undefined, { year: "numeric", month: "2-digit", day: "2-digit" });
+      case "D": return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+      case "R": {
+        var diff = Math.round((d.getTime() - Date.now()) / 1000);
+        var abs = Math.abs(diff);
+        var units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60], ["second", 1]];
+        for(var i = 0; i < units.length; i++){
+          var unit = units[i][0], size = units[i][1];
+          if(abs >= size || unit === "second"){
+            var amount = Math.round(diff / size);
+            if(typeof Intl !== "undefined" && Intl.RelativeTimeFormat){
+              return new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }).format(amount, unit);
+            }
+            var suffix = amount < 0 ? " ago" : (amount > 0 ? " from now" : "");
+            return Math.abs(amount) + " " + unit + (Math.abs(amount) === 1 ? "" : "s") + suffix;
+          }
+        }
+        return "";
+      }
+      default: return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
     }
-    if(last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function linkHtml(url, labelHtml){
+    if(!/^https?:\/\//i.test(url)) return labelHtml;
+    return '<a class="cl-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + labelHtml + '</a>';
+  }
+
+  function bareLinkHtml(raw){
+    var url = raw, trail = "";
+    while(/[.,;:!?]$/.test(url)){
+      trail = url.slice(-1) + trail;
+      url = url.slice(0, -1);
+    }
+    while(url.slice(-1) === ")" && (url.match(/\(/g) || []).length < (url.match(/\)/g) || []).length){
+      trail = ")" + trail;
+      url = url.slice(0, -1);
+    }
+    return linkHtml(url, escapeHtml(url)) + escapeHtml(trail);
+  }
+
+  function userMention(id){
+    var name = MENTION_NAMES[id] || id;
+    return '<a class="cl-mention" href="https://discord.com/users/' + id + '" target="_blank" rel="noopener" title="Discord user ' + id + '">@' + escapeHtml(name) + '</a>';
+  }
+
+  var INLINE_PATTERNS = [
+    { re: /(`+)([\s\S]*?)\1/g, render: function(m){
+        var code = m[2];
+        if(/^ .* $/.test(code) && !/^ +$/.test(code)) code = code.slice(1, -1);
+        return '<code class="cl-inline-code">' + escapeHtml(code) + '</code>';
+      } },
+    { re: /\*\*\*([\s\S]+?)\*\*\*/g, render: function(m){ return '<strong><em>' + renderInline(m[1]) + '</em></strong>'; } },
+    { re: /\*\*([\s\S]+?)\*\*/g, render: function(m){ return '<strong>' + renderInline(m[1]) + '</strong>'; } },
+    { re: /__([\s\S]+?)__/g, render: function(m){ return '<u>' + renderInline(m[1]) + '</u>'; } },
+    { re: /~~([\s\S]+?)~~/g, render: function(m){ return '<s>' + renderInline(m[1]) + '</s>'; } },
+    { re: /\|\|([\s\S]+?)\|\|/g, render: function(m){ return '<span class="cl-spoiler" role="button" tabindex="0">' + renderInline(m[1]) + '</span>'; } },
+    { re: /\*([^*\n]+?)\*/g, render: function(m){ return '<em>' + renderInline(m[1]) + '</em>'; } },
+    { re: /(?<![A-Za-z0-9_])_([^_\n]+?)_(?![A-Za-z0-9_])/g, render: function(m){ return '<em>' + renderInline(m[1]) + '</em>'; } },
+    { re: /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, render: function(m){ return linkHtml(m[2], renderInline(m[1])); } },
+    { re: /<(a)?:([A-Za-z0-9_~]+):(\d+)>/g, render: function(m){
+        var ext = m[1] ? "gif" : "png";
+        return '<img class="cl-emoji" src="https://cdn.discordapp.com/emojis/' + m[3] + '.' + ext + '?size=48" alt="' + escapeHtml(m[2]) + '" title=":' + escapeHtml(m[2]) + ':" loading="lazy">';
+      } },
+    { re: /<@!?(\d+)>/g, render: function(m){ return userMention(m[1]); } },
+    { re: /<@&(\d+)>/g, render: function(m){ return '<span class="cl-mention" title="Role ' + m[1] + '">@role</span>'; } },
+    { re: /<#(\d+)>/g, render: function(m){ return '<span class="cl-mention" title="Channel ' + m[1] + '">#channel</span>'; } },
+    { re: /<t:(\d+)(?::([tTdDfFR]))?>/g, render: function(m){ return '<span class="cl-timestamp">' + escapeHtml(formatDiscordTimestamp(m[1], m[2])) + '</span>'; } },
+    { re: /<(https?:\/\/[^>\s]+)>/g, render: function(m){ return linkHtml(m[1], escapeHtml(m[1])); } },
+    { re: /https?:\/\/[^\s<>"']+/g, render: function(m){ return bareLinkHtml(m[0]); } },
+    { re: /(?<![A-Za-z0-9_@])@(everyone|here)\b/g, render: function(m){ return '<span class="cl-mention">@' + m[1] + '</span>'; } },
+    { re: /\\([\\`*_{}\[\]()#+\-.!~|>])/g, render: function(m){ return escapeHtml(m[1]); } }
+  ];
+
+  function renderInline(text){
+    text = String(text);
+    var out = "";
+    var index = 0;
+    while(index < text.length){
+      var best = null;
+      for(var i = 0; i < INLINE_PATTERNS.length; i++){
+        var pattern = INLINE_PATTERNS[i];
+        pattern.re.lastIndex = index;
+        var match = pattern.re.exec(text);
+        if(match && (best === null || match.index < best.match.index)){
+          best = { pattern: pattern, match: match };
+        }
+      }
+      if(!best) break;
+      if(best.match.index > index) out += escapeHtml(text.slice(index, best.match.index));
+      out += best.pattern.render(best.match);
+      var consumed = best.match[0].length;
+      index = best.match.index + (consumed || 1);
+    }
+    if(index < text.length) out += escapeHtml(text.slice(index));
+    return out;
+  }
+
+  function isBlockStart(line){
+    return /^\s*```/.test(line)
+      || /^\s{0,3}#{1,3}\s+/.test(line)
+      || /^\s{0,3}-#\s+/.test(line)
+      || /^\s{0,3}>\s?/.test(line)
+      || /^\s*[-*+]\s+/.test(line)
+      || /^\s*\d+[.)]\s+/.test(line);
+  }
+
+  function appendInline(parent, text){
+    parent.insertAdjacentHTML("beforeend", renderInline(text));
+  }
+
+  function renderBlocks(source, parent){
+    var lines = String(source).replace(/\r\n?/g, "\n").split("\n");
+    var i = 0;
+    while(i < lines.length){
+      var line = lines[i];
+
+      if(/^\s*$/.test(line)){ i++; continue; }
+
+      var fence = /^\s*```(.*)$/.exec(line);
+      if(fence){
+        var codeLines = [];
+        i++;
+        while(i < lines.length && !/^\s*```\s*$/.test(lines[i])){
+          codeLines.push(lines[i]);
+          i++;
+        }
+        if(i < lines.length) i++;
+        var pre = document.createElement("pre");
+        var code = document.createElement("code");
+        code.textContent = codeLines.join("\n");
+        pre.appendChild(code);
+        parent.appendChild(pre);
+        continue;
+      }
+
+      var heading = /^\s{0,3}(#{1,3})\s+(.+?)\s*#*\s*$/.exec(line);
+      if(heading){
+        var h = document.createElement("div");
+        h.className = "cl-h" + heading[1].length;
+        appendInline(h, heading[2]);
+        parent.appendChild(h);
+        i++;
+        continue;
+      }
+
+      var subtext = /^\s{0,3}-#\s+(.+)$/.exec(line);
+      if(subtext){
+        var sub = document.createElement("div");
+        sub.className = "cl-subtext";
+        appendInline(sub, subtext[1]);
+        parent.appendChild(sub);
+        i++;
+        continue;
+      }
+
+      if(/^\s{0,3}>\s?/.test(line)){
+        var quote = document.createElement("blockquote");
+        var firstQuote = true;
+        while(i < lines.length && /^\s{0,3}>\s?/.test(lines[i])){
+          if(!firstQuote) quote.appendChild(document.createElement("br"));
+          appendInline(quote, lines[i].replace(/^\s{0,3}>\s?/, ""));
+          firstQuote = false;
+          i++;
+        }
+        parent.appendChild(quote);
+        continue;
+      }
+
+      if(/^\s*[-*+]\s+/.test(line)){
+        var ul = document.createElement("ul");
+        while(i < lines.length && /^\s*[-*+]\s+/.test(lines[i])){
+          var li = document.createElement("li");
+          appendInline(li, lines[i].replace(/^\s*[-*+]\s+/, ""));
+          ul.appendChild(li);
+          i++;
+        }
+        parent.appendChild(ul);
+        continue;
+      }
+
+      if(/^\s*\d+[.)]\s+/.test(line)){
+        var ol = document.createElement("ol");
+        while(i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){
+          var oli = document.createElement("li");
+          appendInline(oli, lines[i].replace(/^\s*\d+[.)]\s+/, ""));
+          ol.appendChild(oli);
+          i++;
+        }
+        parent.appendChild(ol);
+        continue;
+      }
+
+      var paragraphLines = [];
+      while(i < lines.length && !/^\s*$/.test(lines[i]) && !isBlockStart(lines[i])){
+        paragraphLines.push(lines[i]);
+        i++;
+      }
+      if(!paragraphLines.length){
+        paragraphLines.push(lines[i]);
+        i++;
+      }
+      var p = document.createElement("p");
+      paragraphLines.forEach(function(text, idx){
+        if(idx) p.appendChild(document.createElement("br"));
+        appendInline(p, text);
+      });
+      parent.appendChild(p);
+    }
   }
 
   function render(messages){
@@ -137,6 +376,7 @@
       var author = message.author || {};
       var card = document.createElement("article");
       card.className = "cl-card";
+
       var img = document.createElement("img");
       img.className = "cl-avatar";
       img.alt = "";
@@ -144,6 +384,7 @@
       img.height = 52;
       img.src = avatarUrl(author);
       card.appendChild(img);
+
       var body = document.createElement("div");
       var head = document.createElement("div");
       head.className = "cl-head";
@@ -162,11 +403,12 @@
       time.textContent = formatTime(message.timestamp);
       head.appendChild(time);
       body.appendChild(head);
+
       if(message.content){
-        var p = document.createElement("p");
-        p.className = "cl-body";
-        appendText(p, message.content);
-        body.appendChild(p);
+        var content = document.createElement("div");
+        content.className = "cl-body";
+        renderBlocks(message.content, content);
+        body.appendChild(content);
       }
       card.appendChild(body);
       list.appendChild(card);
@@ -174,17 +416,30 @@
   }
 
   function parseTxt(text){
-    var chunks = ("\n" + text.replace(/^\uFEFF/, "")).split(/\n---[ \t]*\r?(?=\n|$)/);
+    var raw = String(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+
+    // Pick up display names from patterns like "<@123...> (heyojayy)".
+    var annotation = /<@!?(\d+)>\s*\(@?([^()\n]{1,40})\)/g;
+    var am;
+    while((am = annotation.exec(raw))){
+      var label = am[2].trim();
+      if(label && !MENTION_NAMES[am[1]]) MENTION_NAMES[am[1]] = label;
+    }
+
+    // Repair a separator that was accidentally glued to the previous line.
+    raw = raw.replace(/([^\n])[ \t]*---[ \t]*(?=\n(?:name|user|username|avatar|time)\s*:)/gi, "$1\n---");
+
+    var chunks = raw.split(/^[ \t]*---[ \t]*$/m);
     return chunks.map(function(chunk){
       chunk = chunk.trim();
       if(!chunk) return null;
-      var lines = chunk.split(/\r?\n/);
+      var lines = chunk.split("\n");
       var author = { name: "Mokoko", username: "" };
       var time = "";
       var avatar = "";
       var bodyStart = 0;
       for(var i = 0; i < lines.length; i++){
-        var header = /^(name|user|username|avatar|time)\s*:\s*(.*)$/i.exec(lines[i]);
+        var header = /^\s*(name|user|username|avatar|time)\s*:\s*(.*)$/i.exec(lines[i]);
         if(!header){ bodyStart = i; break; }
         var key = header[1].toLowerCase();
         var value = header[2].trim();
@@ -225,6 +480,19 @@
       })
       .catch(function(){ fail(); });
   }
+
+  list.addEventListener("click", function(event){
+    var spoiler = event.target.closest ? event.target.closest(".cl-spoiler") : null;
+    if(spoiler) spoiler.classList.toggle("is-revealed");
+  });
+  list.addEventListener("keydown", function(event){
+    if(event.key !== "Enter" && event.key !== " ") return;
+    var spoiler = event.target.closest ? event.target.closest(".cl-spoiler") : null;
+    if(spoiler){
+      event.preventDefault();
+      spoiler.classList.toggle("is-revealed");
+    }
+  });
 
   refreshBtn.addEventListener("click", load);
   load();
