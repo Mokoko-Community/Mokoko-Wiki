@@ -28,8 +28,8 @@
   <script src="assets/shell.js" defer></script>
   <script src="assets/app.js" defer></script>
   <style>
-    body.changelog-page.home .shell{ display:block; padding:0; gap:0; }
-    body.changelog-page main.home-main{ max-width:860px; margin:0 auto; padding:calc(var(--topbar-h) + 28px) 0 80px; }
+    body.changelog-page.home .shell{ display:block !important; grid-template-columns:none !important; padding:0 !important; gap:0 !important; }
+    body.changelog-page main.home-main{ width:100%; max-width:860px; margin:0 auto; padding:calc(var(--topbar-h) + 28px) 24px 80px; }
     .back-home{ display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; margin-left:6px; min-height:34px; padding:6px 12px; border-radius:999px; border:1px solid var(--btn-ghost-border); background:var(--btn-ghost-bg); color:var(--text); font-family:"Nunito",system-ui,sans-serif; font-weight:800; font-size:.78rem; letter-spacing:.01em; text-decoration:none; white-space:nowrap; }
     .back-home:hover{ background:var(--btn-ghost-bg-hover); color:var(--accent-2); }
     .cl-kicker{ display:inline-flex; align-items:center; gap:8px; margin:0 0 10px; color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
