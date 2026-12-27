@@ -770,6 +770,7 @@
       + '    height: calc(100vh - 90px) !important;'
       + '    max-height: calc(100vh - 90px) !important;'
       + '    margin: 0 !important;'
+      + '    padding-top: 24px !important;'
       + '    border-radius: 30px !important;'
       + '    will-change: width;'
       + '    transition: width .28s cubic-bezier(.22, 1, .36, 1), border-radius .28s cubic-bezier(.22, 1, .36, 1) !important;'
