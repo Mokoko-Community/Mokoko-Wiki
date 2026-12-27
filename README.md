@@ -1,67 +1,34 @@
 # Mokoko! Community Wiki
 
-A small static documentation site for the **Mokoko! Community** Minecraft server.
+Welcome to the official player wiki for the **Mokoko! Community** Minecraft server — a cozy survival server where you can build your dream base, fish for rare catches, run a restaurant, climb the ranks, and make friends along the way.
 
-## Structure
+Everything here is written for players, by the community. Whether you're joining for the very first time or you've been around since the start, you'll find guides, tips, rules, and updates to help you make the most of your time on Mokoko.
 
-```
-assets/        shared CSS, JS, icons, and animated embed banner
-logo.gif       animated browser-tab favicon
-getting-started/
-gameplay/
-fishing/
-tycoon/
-community/
-rankup/        rankup ladder, costs and milestone rewards
-index.html     welcome page (served at /)
-_redirects     Legacy welcome URL redirects
-sw.js          service worker (offline cache)
-```
+## Quick links
 
-The welcome content lives at `/` (`index.html`). The old
-`/getting-started/welcome.html` URL redirects to the root, so the main page URL
-stays `https://playmokoko.pages.dev/`.
-Other pages use extensionless URLs, such as `/getting-started/rules`, through
-Cloudflare Pages' built-in clean URLs. No custom per-page rewrite rules are
-needed. The old `/getting-started/welcome` path redirects to the homepage.
+- **🌐 Wiki:** [wiki.mokoko.org](https://wiki.mokoko.org)
+- **🎮 Server address:** `play.mokoko.org`
+- **💬 Discord:** [Join the Mokoko! Community Discord](https://discord.gg/2gbfRfr4DE)
+- **📢 Announcements and Updates:** [wiki.mokoko.org/changelogs](https://wiki.mokoko.org/changelogs)
 
-Every content page loads `assets/style.css`, the shared topbar/sidebar from
-`assets/shell.js`, and the shared behaviour from `assets/app.js`.
+## What's inside
 
-## Design and theme
+- **Getting Started** — how to join the server, supported platforms, and the server rules.
+- **Gameplay** — survival basics, the economy and shops, land claims, enchantments, server limits, and time/weather voting.
+- **Fishing** — everything fishing: selling your catch, augments, and baits.
+- **Restaurant Tycoon** — how the Restaurant Tycoon game mode works.
+- **Rankup Guide** — the full rank ladder, costs, and milestone rewards.
+- **Community** — ranks and perks, the staff team, and community events.
+- **Announcements and Updates** — the latest news, changelogs, and announcements from our Discord.
 
-The sidebar theme selector offers the original warm holiday-night palette and a
-frosty blue-and-ice palette. The selection is saved in the browser and shared
-across pages. Both themes keep the frosted-glass panels. The
-shared snowflake mark lives in
-`assets/brand-mark.svg` and is used by the installable app icon.
+## Have a question?
 
-The animated `assets/embed-banner.gif` is used for Open Graph and Twitter link
-previews. The animated `logo.gif` in the repository root is used only as the
-browser-tab favicon. The navigation and sidebar use text branding without a
-logo image.
+Can't find what you're looking for, or think a page is out of date? Come ask in our Discord — our staff and community are always happy to help.
 
-Falling snow has been removed. The homepage pairs a floating glass navigation
-bar and full-width glowing string lights, ending at their raised points, with
-a centered single-column welcome hero and the pixel-art holiday tree from the ranks
-wiki design. Content pages share that tree and a matching branded intro while
-keeping their own section label, title and description.
+👉 **[Join the Mokoko! Community Discord](https://discord.gg/2gbfRfr4DE)**
 
-The welcome page now uses a single-column hero. Typing `mokoko` shows a
-message; `santa` summons a custom winter friend.
-The homepage's “Mokoko!” heading uses a smoothly blended gold-to-pine gradient.
-The welcome and joining pages show live Java server availability and player
-count, plus copy buttons for the Java address and Bedrock port. Status is polled
-once per minute and reports unavailable separately from offline.
+## Want to help improve the wiki?
 
-The site also uses progressive motion: a short cross-document View Transition
-between internal pages, scroll reveals and card hover effects. Browsers without
-View Transition support use normal navigation without a scripted fade or delay.
-Reveals reset once they leave the bottom of the viewport while scrolling up, so
-the same section fades in again on the next pass. Everything respects
-`prefers-reduced-motion`; decorative animations also pause while the tab is
-hidden. `MOKOKO_WIKI.revealAll()` reveals any content still waiting below the
-fold.
+Spotted a typo, a missing detail, or have an idea for a new guide? Feel free to open an issue or pull request in this repository, or let us know in Discord. Every little contribution helps make the wiki better for everyone.
 
-The topbar and sidebar labels live in `assets/shell.js`. Events is currently
-marked **Soon** in the sidebar and links to its coming-soon page.
+Happy playing, and welcome to Mokoko! 💚
